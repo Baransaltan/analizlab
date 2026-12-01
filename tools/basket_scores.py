@@ -25,6 +25,18 @@ for i in (2, 1, 0):  # ABD tarihine göre son 3 gün
                     'teams': {'home': {'name': tm['home']['team']['displayName']}, 'away': {'name': tm['away']['team']['displayName']}},
                     'scores': {'home': sc(tm['home']), 'away': sc(tm['away'])}})
     json.dump({'kaynak': 'espn', 'response': out}, open(f'af/bk__espn_{d}.json', 'w'))
+    # sezon arşivini güncelle (NBA takım modeli bunu kullanır)
+    ap = 'af/nba_espn_2026-27.json'
+    try: arc = json.load(open(ap))
+    except Exception: arc = []
+    have = {(r[0], r[1]) for r in arc}
+    for x in out:
+        sh, sa = x['scores']['home'], x['scores']['away']
+        qh = [sh[f'quarter_{k}'] or 0 for k in range(1, 5)] + ([sh['over_time']] if sh['over_time'] else [])
+        qa = [sa[f'quarter_{k}'] or 0 for k in range(1, 5)] + ([sa['over_time']] if sa['over_time'] else [])
+        row = [x['date'][:16] + 'Z', x['teams']['home']['name'], x['teams']['away']['name'], qh, qa, sh['total'], sa['total']]
+        if (row[0], row[1]) not in have: arc.append(row); have.add((row[0], row[1]))
+    arc.sort(key=lambda r: r[0]); json.dump(arc, open(ap, 'w'))
     print('NBA', d, len(out), 'maç')
 y = now.year if now.month >= 8 else now.year - 1
 try:

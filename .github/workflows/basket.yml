@@ -1,0 +1,22 @@
+name: Basketbol skorlari
+on:
+  schedule:
+    - cron: '20 7 * * *'    # 10:20 TR (sabah güncellemesinden önce)
+    - cron: '50 13 * * *'   # 16:50 TR (akşam güncellemesinden önce)
+    - cron: '20 22 * * *'   # 01:20 TR (gece raporundan önce)
+  workflow_dispatch:
+  push:
+    paths: ['tools/basket_scores.py', '.github/workflows/basket.yml']
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/basket_scores.py
+      - run: |
+          git config user.name "oran-analiz-bot"
+          git config user.email "oran-analiz-bot@users.noreply.github.com"
+          git add af/
+          git diff --cached --quiet || (git commit -m "Basketbol skorlari" && (git push || (git pull --rebase && git push)))

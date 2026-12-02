@@ -1,0 +1,21 @@
+name: NBA oyuncu
+on:
+  schedule:
+    - cron: '35 7 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/nba_players.py']
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ "${{ github.event_name }}" = "schedule" ]; then python3 tools/nba_players.py gunluk; else python3 tools/nba_players.py; fi
+      - run: |
+          git config user.name "oran-analiz-bot"
+          git config user.email "oran-analiz-bot@users.noreply.github.com"
+          git add af/
+          git diff --cached --quiet || (git commit -m "NBA oyuncu" && (git push || (git pull --rebase && git push)))

@@ -1,4 +1,4 @@
-name: Basketbol skorlari
+name: Basketbol skorlari (zamanlama yenilendi)
 on:
   schedule:
     - cron: '20 7 * * *'    # 10:20 TR (sabah güncellemesinden önce)

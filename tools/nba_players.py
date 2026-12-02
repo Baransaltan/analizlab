@@ -20,7 +20,9 @@ def lines(box, hid):
                 st = dict(zip(keys, a.get('stats', [])))
                 mn = st.get('minutes', st.get('MIN', '0'))
                 if a.get('didNotPlay') or not a.get('stats'): mn = '0'
-                out[side].append([a['athlete']['displayName'], num(mn), num(st.get('points', st.get('PTS', 0))),
+                ath=a.get('athlete') or {}; nm=ath.get('displayName') or ath.get('shortName') or ath.get('id')
+                if not nm: continue
+                out[side].append([nm, num(mn), num(st.get('points', st.get('PTS', 0))),
                                   num(st.get('plusMinus', st.get('+/-', 0))), 1 if a.get('starter') else 0])
     return out
 os.makedirs('af', exist_ok=True)
@@ -40,10 +42,13 @@ for name, a, b in seasons:
             tm = {x['homeAway']: x for x in c['competitors']}
             key = (ev['date'], tm['home']['team']['displayName'])
             if key in have: continue
-            sm = get(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev["id"]}')
-            L = lines(sm.get('boxscore', {}), tm['home']['team']['id'])
+            try:
+              sm = get(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev["id"]}')
+              L = lines(sm.get('boxscore', {}), tm['home']['team']['id'])
+            except Exception: continue
             if not L['h']: continue
             rows.append([ev['date'], key[1], tm['away']['team']['displayName'], L]); have.add(key)
             time.sleep(0.25)
         d += dt.timedelta(days=1)
+        if d.day == 1: json.dump(rows, open(p, 'w'))
     rows.sort(key=lambda r: r[0]); json.dump(rows, open(p, 'w')); print(name, len(rows))

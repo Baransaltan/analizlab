@@ -99,4 +99,6 @@ if __name__=='__main__':
         if s: out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
     try: out['karne']=json.load(open('af/sim_karne.json'))
     except Exception: pass
+    try: out['guven']=json.load(open('af/sim_guven.json'))
+    except Exception: pass
     json.dump(out,open('af/sim.json','w'),ensure_ascii=False); print(len(out['maclar']),'maç simüle edildi')

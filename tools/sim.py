@@ -1,0 +1,99 @@
+# Oran kullanmayan maç simülasyonu: takım güçleri (gol, xG, korner, kart) -> Monte Carlo
+import csv, glob, os, json, math, datetime as dt, numpy as np, sys
+LIG={'E0':'İngiltere Premier Lig','E1':'İngiltere Championship','E2':'İng League One','E3':'İng League Two','EC':'İng National',
+'SC0':'İskoçya Premiership','SP1':'İspanya La Liga','SP2':'İspanya La Liga 2','I1':'İtalya Serie A','I2':'İtalya Serie B',
+'D1':'Almanya Bundesliga','D2':'Almanya 2. Bundesliga','F1':'Fransa Ligue 1','F2':'Fransa Ligue 2','N1':'Hollanda Eredivisie',
+'B1':'Belçika Pro Lig','P1':'Portekiz Liga','T1':'Türkiye Süper Lig','G1':'Yunanistan Süper Lig'}
+def num(v):
+    try: return float(v)
+    except: return None
+def pdate(s):
+    for f in ('%d/%m/%Y','%d/%m/%y'):
+        try: return dt.datetime.strptime(s,f).date()
+        except: pass
+def load(D='af/fd'):
+    R={}
+    for p in glob.glob(f'{D}/*_*.csv'):
+        d,s=os.path.basename(p)[:-4].split('_')
+        for r in csv.DictReader(open(p,encoding='utf-8-sig',errors='ignore')):
+            if not r.get('HomeTeam') or num(r.get('FTHG')) is None: continue
+            R.setdefault(d,[]).append(dict(d=pdate(r['Date']),h=r['HomeTeam'],a=r['AwayTeam'],
+              g=(num(r['FTHG']),num(r['FTAG'])),hg=(num(r.get('HTHG')),num(r.get('HTAG'))),
+              x=(num(r.get('HxG')),num(r.get('AxG'))),st=(num(r.get('HST')),num(r.get('AST'))),
+              c=(num(r.get('HC')),num(r.get('AC'))),k=(num(r.get('HY')),num(r.get('AY'))),rk=(num(r.get('HR')),num(r.get('AR')))))
+    for d in R: R[d].sort(key=lambda m:m['d'])
+    return R
+def fit(M, key, now, hl=150, lam=4.0):
+    """log λ = μ + ev + hücum(takım) - savunma(rakip); zaman ağırlıklı, ridge ile ortalamaya çekilmiş"""
+    rows=[m for m in M if m[key][0] is not None and m[key][1] is not None and m['d']<now]
+    if len(rows)<60: return None
+    T=sorted({m['h'] for m in rows}|{m['a'] for m in rows}); ix={t:i for i,t in enumerate(T)}; n=len(T)
+    y=[];X=[];w=[]
+    for m in rows:
+        wt=0.5**((now-m['d']).days/hl)
+        for side,(t,o) in enumerate(((m['h'],m['a']),(m['a'],m['h']))):
+            v=m[key][side]
+            if key=='k': v=v+2*(m['rk'][side] or 0)
+            X.append((1-side,ix[t],ix[o])); y.append(v); w.append(wt)
+    y=np.array(y);w=np.array(w); P=np.zeros(2+2*n); P[0]=math.log(max(y.mean(),.05))
+    hi=np.array([x[0] for x in X]); ti=np.array([x[1] for x in X]); oi=np.array([x[2] for x in X])
+    for it in range(120):   # sönümlü Newton (poisson GLM, ridge)
+        eta=P[0]+P[1]*hi+P[2+ti]-P[2+n+oi]; mu=np.exp(eta); r=w*(y-mu); h=w*mu
+        g=np.zeros_like(P); H=np.zeros_like(P)
+        g[0]=r.sum(); H[0]=h.sum(); g[1]=(r*hi).sum(); H[1]=(h*hi).sum()
+        np.add.at(g,2+ti,r); np.add.at(H,2+ti,h); np.add.at(g,2+n+oi,-r); np.add.at(H,2+n+oi,h)
+        g[2:]-=lam*P[2:]; H[2:]+=lam
+        P+=0.5*np.clip(g/np.maximum(H,1e-9),-0.5,0.5)
+    disp=float(np.sum(w*(y-mu)**2/np.maximum(mu,1e-9))/np.sum(w))   # aşırı yayılım (>1 => negatif binom)
+    return dict(P=P,ix=ix,n=n,disp=max(1.0,disp))
+def lam(F,h,a):
+    if not F or h not in F['ix'] or a not in F['ix']: return None
+    P,ix,n=F['P'],F['ix'],F['n']
+    return (math.exp(P[0]+P[1]+P[2+ix[h]]-P[2+n+ix[a]]), math.exp(P[0]+P[2+ix[a]]-P[2+n+ix[h]]))
+def draw(rng,l,disp,N):
+    if disp<=1.05: return rng.poisson(l,N)
+    k=l/(disp-1); return rng.poisson(rng.gamma(k,l/k,N))
+def models(M,now):
+    F={k:fit(M,k,now) for k in ('g','x','c','k')}
+    hs=[m['hg'][0]+m['hg'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]; gs=[m['g'][0]+m['g'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]
+    F['ht']=sum(hs)/max(sum(gs),1); return F
+def simulate(F,h,a,N=20000,seed=1):
+    lg=lam(F['g'],h,a); lx=lam(F['x'],h,a)
+    if not lg: return None
+    l=[(lg[i]+lx[i])/2 if lx else lg[i] for i in (0,1)]
+    rng=np.random.default_rng(seed); s=F['ht']
+    H1=rng.poisson(l[0]*s,N);A1=rng.poisson(l[1]*s,N);H2=rng.poisson(l[0]*(1-s),N);A2=rng.poisson(l[1]*(1-s),N)
+    H=H1+H2;A=A1+A2;T=H+A;p=lambda c:round(float(np.mean(c)),3)
+    o=dict(l=[round(l[0],2),round(l[1],2)],ms=[p(H>A),p(H==A),p(H<A)],kg=p((H>0)&(A>0)),
+      ust={str(b):p(T>b) for b in (0.5,1.5,2.5,3.5,4.5)},iy_ust={str(b):p(H1+A1>b) for b in (0.5,1.5,2.5)},
+      iy=[p(H1>A1),p(H1==A1),p(H1<A1)],ev_ust={str(b):p(H>b) for b in (0.5,1.5,2.5)},dep_ust={str(b):p(A>b) for b in (0.5,1.5,2.5)},
+      hnd={str(b):p(H-A>b) for b in (-1.5,-0.5,0.5,1.5)})
+    sk={};[sk.__setitem__(f'{i}-{j}',0) for i in range(6) for j in range(6)]
+    for i in range(6):
+        for j in range(6): sk[f'{i}-{j}']=float(np.mean((H==i)&(A==j)))
+    o['skor']=[[k,round(v,3)] for k,v in sorted(sk.items(),key=lambda x:-x[1])[:5]]
+    o['iyms']={f'{x}/{y}':p((np.sign(H1-A1)==sx)&(np.sign(H-A)==sy)) for x,sx in (('1',1),('X',0),('2',-1)) for y,sy in (('1',1),('X',0),('2',-1))}
+    lc=lam(F['c'],h,a)
+    if lc:
+        dc=F['c']['disp']*1.6+0.6;CH=draw(rng,lc[0],dc,N);CA=draw(rng,lc[1],dc,N);C=CH+CA
+        o['korner']=dict(e=[round(lc[0],1),round(lc[1],1)],ust={str(b):p(C>b) for b in (7.5,8.5,9.5,10.5,11.5,12.5)},
+          ev_ust={str(b):p(CH>b) for b in (3.5,4.5,5.5)},dep_ust={str(b):p(CA>b) for b in (3.5,4.5,5.5)},ev_fazla=p(CH>CA))
+    lk=lam(F['k'],h,a)
+    if lk:
+        dk=F['k']['disp']*1.25+0.2;KH=draw(rng,lk[0],dk,N);KA=draw(rng,lk[1],dk,N);K=KH+KA
+        o['kart']=dict(e=[round(lk[0],1),round(lk[1],1)],ust={str(b):p(K>b) for b in (2.5,3.5,4.5,5.5,6.5)})
+    return o
+if __name__=='__main__':
+    R=load(); today=dt.date.today(); out=dict(t=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),maclar=[])
+    FX=[r for r in csv.DictReader(open('af/fd/fixtures.csv',encoding='utf-8-sig',errors='ignore')) if r.get('Div') in LIG]
+    cache={}
+    for r in FX:
+        d=pdate(r['Date']); 
+        if not d or d<today or d>today+dt.timedelta(days=6): continue
+        dv=r['Div']
+        if dv not in cache: cache[dv]=models(R.get(dv,[]),today)
+        s=simulate(cache[dv],r['HomeTeam'],r['AwayTeam'])
+        if s: out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
+    try: out['karne']=json.load(open('af/sim_karne.json'))
+    except Exception: pass
+    json.dump(out,open('af/sim.json','w'),ensure_ascii=False); print(len(out['maclar']),'maç simüle edildi')

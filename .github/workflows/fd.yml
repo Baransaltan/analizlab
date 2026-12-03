@@ -1,15 +1,15 @@
 name: Futbol istatistik (football-data)
 on:
   workflow_dispatch:
-  schedule: [{cron: '20 6 * * *'}]
-  push: {paths: ['tools/fd_fetch.py']}
+  schedule: [{cron: '20 6 * * *'}, {cron: '20 13 * * *'}]
+  push: {paths: ['tools/fd_fetch.py','tools/sim.py','tools/sim_karne.py']}
 permissions: {contents: write}
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python tools/fd_fetch.py
+      - run: pip install -q numpy && python tools/fd_fetch.py && python tools/sim_karne.py && python tools/sim.py
       - run: |
           git config user.name "oran-bot"; git config user.email "bot@users.noreply.github.com"
-          git add af/fd && git commit -qm "football-data istatistik" && git pull -q --rebase && git push -q || echo degisiklik yok
+          git add af/fd af/sim.json af/sim_karne.json && git commit -qm "football-data istatistik" && git pull -q --rebase && git push -q || echo degisiklik yok

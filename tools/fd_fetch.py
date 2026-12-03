@@ -13,7 +13,7 @@ for s in ('2425','2526','2627'):
         p=f'af/fd/{d}_{s}.csv'
         if s!='2627' and os.path.exists(p): continue
         b=get(f'https://www.football-data.co.uk/mmz4281/{s}/{d}.csv')
-        if b and b[:3] in (b'Div',b'\xef\xbb\xbfD'): open(p,'wb').write(b)
+        if b and b'Div' in b[:10]: open(p,'wb').write(b)
 b=get('https://www.football-data.co.uk/fixtures.csv')
 if b: open('af/fd/fixtures.csv','wb').write(b)
 print(len(os.listdir('af/fd')),'dosya')

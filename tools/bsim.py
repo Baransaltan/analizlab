@@ -70,6 +70,8 @@ if __name__=='__main__':
     now=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None); out=dict(t=now.strftime('%Y-%m-%dT%H:%M')+'Z',maclar=[])
     try: out['karne']=json.load(open('af/bsim_karne.json'))
     except Exception: pass
+    try: out['guven']=json.load(open('af/bsim_guven.json'))
+    except Exception: pass
     NB=load_nba(); FN=fit(NB,now); names={r['h'] for r in NB}
     seen=set()
     for f in sorted(glob.glob('af/bk__games_*.json'))[-3:]:

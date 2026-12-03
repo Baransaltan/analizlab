@@ -20,7 +20,7 @@ def load(D='af/fd'):
             R.setdefault(d,[]).append(dict(d=pdate(r['Date']),h=r['HomeTeam'],a=r['AwayTeam'],
               g=(num(r['FTHG']),num(r['FTAG'])),hg=(num(r.get('HTHG')),num(r.get('HTAG'))),
               x=(num(r.get('HxG')),num(r.get('AxG'))),st=(num(r.get('HST')),num(r.get('AST'))),
-              c=(num(r.get('HC')),num(r.get('AC'))),k=(num(r.get('HY')),num(r.get('AY'))),rk=(num(r.get('HR')),num(r.get('AR')))))
+              c=(num(r.get('HC')),num(r.get('AC'))),s=(num(r.get('HS')),num(r.get('AS'))),k=(num(r.get('HY')),num(r.get('AY'))),rk=(num(r.get('HR')),num(r.get('AR')))))
     for d in R: R[d].sort(key=lambda m:m['d'])
     return R
 def fit(M, key, now, hl=150, lam=4.0):
@@ -54,7 +54,9 @@ def draw(rng,l,disp,N):
     if disp<=1.05: return rng.poisson(l,N)
     k=l/(disp-1); return rng.poisson(rng.gamma(k,l/k,N))
 def models(M,now):
-    F={k:fit(M,k,now) for k in ('g','x','c','k')}
+    F={k:fit(M,k,now) for k in ('g','x','c','k','s')}
+    past=[m for m in M if m['d']<now and m['c'][0] is not None and m['s'][0] is not None][-500:]
+    F['cs']=sum(sum(m['c']) for m in past)/max(1,sum(sum(m['s']) for m in past))
     hs=[m['hg'][0]+m['hg'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]; gs=[m['g'][0]+m['g'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]
     F['ht']=sum(hs)/max(sum(gs),1); return F
 def simulate(F,h,a,N=20000,seed=1):
@@ -73,7 +75,8 @@ def simulate(F,h,a,N=20000,seed=1):
         for j in range(6): sk[f'{i}-{j}']=float(np.mean((H==i)&(A==j)))
     o['skor']=[[k,round(v,3)] for k,v in sorted(sk.items(),key=lambda x:-x[1])[:5]]
     o['iyms']={f'{x}/{y}':p((np.sign(H1-A1)==sx)&(np.sign(H-A)==sy)) for x,sx in (('1',1),('X',0),('2',-1)) for y,sy in (('1',1),('X',0),('2',-1))}
-    lc=lam(F['c'],h,a)
+    lc=lam(F['c'],h,a); ls_=lam(F['s'],h,a)
+    if lc and ls_: lc=((lc[0]+F['cs']*ls_[0])/2,(lc[1]+F['cs']*ls_[1])/2)
     if lc:
         dc=F['c']['disp']*1.6+0.6;CH=draw(rng,lc[0],dc,N);CA=draw(rng,lc[1],dc,N);C=CH+CA
         o['korner']=dict(e=[round(lc[0],1),round(lc[1],1)],ust={str(b):p(C>b) for b in (7.5,8.5,9.5,10.5,11.5,12.5)},

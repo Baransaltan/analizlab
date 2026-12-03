@@ -17,6 +17,11 @@ for dv,M in R.items():
             if m['c'][0] is not None and 'korner' in s:
                 C=sum(m['c'])
                 for b,p in s['korner']['ust'].items(): out['Korner '+b].append((max(p,1-p),(C>float(b))==(p>=.5)))
+                if m['c'][0]!=m['c'][1]:
+                    p=s['korner']['ev_fazla']; out['En çok korner'].append((max(p,1-p),(m['c'][0]>m['c'][1])==(p>=.5)))
+                for side,lab in ((0,'ev'),(1,'dep')):
+                    for b in ('3.5','4.5','5.5'):
+                        p=s['korner'][lab+'_ust'][b]; out['Takım korner '+b].append((max(p,1-p),(m['c'][side]>float(b))==(p>=.5)))
             if m['k'][0] is not None and 'kart' in s:
                 K=m['k'][0]+m['k'][1]+2*((m['rk'][0] or 0)+(m['rk'][1] or 0))
                 for b,p in s['kart']['ust'].items(): out['Kart '+b].append((max(p,1-p),(K>float(b))==(p>=.5)))

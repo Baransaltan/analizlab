@@ -74,6 +74,19 @@ if __name__=='__main__':
     except Exception: pass
     NB=load_nba(); FN=fit(NB,now); names={r['h'] for r in NB}
     seen=set()
+    # NBA fikstürü doğrudan ESPN'den (bilgisayar verisine bağlı kalmasın)
+    import urllib.request
+    for k in range(0,3):
+        dd=(now-dt.timedelta(hours=10)+dt.timedelta(days=k)).strftime('%Y%m%d')
+        try: sb=json.load(urllib.request.urlopen(urllib.request.Request(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={dd}',headers={'User-Agent':'Mozilla/5.0'}),timeout=30))
+        except Exception as e: print('ESPN alınamadı',dd,e); continue
+        for ev in sb.get('events',[]):
+            c=ev['competitions'][0]
+            if c.get('status',{}).get('type',{}).get('state')!='pre': continue
+            tm={x['homeAway']:x['team']['displayName'] for x in c['competitors']}; h,a=tm['home'],tm['away']; t=T(ev['date'])
+            if t<now or t>now+dt.timedelta(days=2) or (h,a) in seen or h not in names or a not in names: continue
+            seen.add((h,a)); s=sim(FN,h,a)
+            if s: out['maclar'].append(dict(lig='NBA',t=ev['date'],ev=h,dep=a,**s))
     for f in sorted(glob.glob('af/bk__games_*.json'))[-3:]:
         for g in json.load(open(f)).get('response',[]):
             if g['league']['id']!=12 or g['status']['short']!='NS': continue

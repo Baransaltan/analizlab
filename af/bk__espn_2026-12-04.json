@@ -1,1 +1,1 @@
-{"kaynak": "espn", "response": []}
+{"kaynak": "espn", "response": [{"date": "2026-12-05T00:00Z", "status": {"short": "FT"}, "league": {"id": 12, "name": "NBA"}, "teams": {"home": {"name": "Atlanta Hawks"}, "away": {"name": "Philadelphia 76ers"}}, "scores": {"home": {"quarter_1": 28, "quarter_2": 23, "quarter_3": 26, "quarter_4": 30, "over_time": null, "total": 107}, "away": {"quarter_1": 28, "quarter_2": 31, "quarter_3": 23, "quarter_4": 16, "over_time": null, "total": 98}}}]}

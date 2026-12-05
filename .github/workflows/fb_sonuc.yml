@@ -1,0 +1,17 @@
+name: Futbol sonuclari
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/fb_sonuc.py','.github/workflows/fb_sonuc.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fb_sonuc.py 20261205 20261206
+      - run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add af/fb_sonuc.json; git commit -m "Futbol sonuclari" || true
+          git pull --rebase -q; git push

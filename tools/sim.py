@@ -58,14 +58,34 @@ def models(M,now):
     past=[m for m in M if m['d']<now and m['c'][0] is not None and m['s'][0] is not None][-500:]
     F['cs']=sum(sum(m['c']) for m in past)/max(1,sum(sum(m['s']) for m in past))
     hs=[m['hg'][0]+m['hg'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]; gs=[m['g'][0]+m['g'][1] for m in M if m['hg'][0] is not None and m['d']<now][-600:]
-    F['ht']=sum(hs)/max(sum(gs),1); return F
+    F['ht']=sum(hs)/max(sum(gs),1)
+    # lig ortalamaları (son 400 maç): toplam beklentiler buraya doğru çekilir
+    P4=[m for m in M if m['d']<now][-400:]
+    F['mg']=float(np.mean([m['g'][0]+m['g'][1] for m in P4])) if P4 else None
+    Pc=[sum(m['c']) for m in P4 if m['c'][0] is not None]; F['mc']=float(np.mean(Pc)) if Pc else None
+    Pk=[m['k'][0]+m['k'][1]+2*((m['rk'][0] or 0)+(m['rk'][1] or 0)) for m in P4 if m['k'][0] is not None]; F['mk']=float(np.mean(Pk)) if Pk else None
+    return F
+# Geriye dönük testle (2025-26'da ayarlanıp 2026-27'de doğrulandı) bulunan düzeltmeler:
+# model maçların toplamını (gol/korner/kart) olduğundan ~2 kat farklı görüyordu (gerçek/tahmin eğimi 0.5-0.6),
+# takımın gol atamama ihtimalini fazla veriyordu ve korner dağılımını fazla geniş tutuyordu.
+AYAR=dict(gol_s=0.6,gol_z=0.94,kor_s=0.55,kor_sd=0.7,kor_d=1.25,kart_s=0.5,kart_d=1.3)
+def cek(l,m,s,sd=1.0):
+    """toplamı lig ortalamasına s oranında yaklaştır, taraf farkını sd ile ölçekle"""
+    if not m: return l
+    T=l[0]+l[1]; D=(l[0]-l[1])*sd; T2=m+s*(T-m); D2=D*T2/T if T>0 else 0
+    return (max((T2+D2)/2,.05),max((T2-D2)/2,.05))
+def golpmf(x,z):
+    G=np.arange(13); p=np.exp(-x)*x**G/np.array([math.factorial(int(i)) for i in G]); p/=p.sum()
+    q=p.copy(); q[0]*=z; q[1:]*=(1-q[0])/p[1:].sum(); return q
 def simulate(F,h,a,N=20000,seed=1):
     lg=lam(F['g'],h,a); lx=lam(F['x'],h,a)
     if not lg: return None
     l=[(lg[i]+lx[i])/2 if lx else lg[i] for i in (0,1)]
-    rng=np.random.default_rng(seed); s=F['ht']
-    H1=rng.poisson(l[0]*s,N);A1=rng.poisson(l[1]*s,N);H2=rng.poisson(l[0]*(1-s),N);A2=rng.poisson(l[1]*(1-s),N)
-    H=H1+H2;A=A1+A2;T=H+A;p=lambda c:round(float(np.mean(c)),3)
+    l=cek(l,F.get('mg'),AYAR['gol_s'])
+    rng=np.random.default_rng(seed); s=F['ht']; G=np.arange(13)
+    H=rng.choice(G,N,p=golpmf(l[0],AYAR['gol_z']));A=rng.choice(G,N,p=golpmf(l[1],AYAR['gol_z']))
+    H1=rng.binomial(H,s);A1=rng.binomial(A,s)
+    T=H+A;p=lambda c:round(float(np.mean(c)),3)
     o=dict(l=[round(l[0],2),round(l[1],2)],ms=[p(H>A),p(H==A),p(H<A)],kg=p((H>0)&(A>0)),
       ust={str(b):p(T>b) for b in (0.5,1.5,2.5,3.5,4.5)},iy_ust={str(b):p(H1+A1>b) for b in (0.5,1.5,2.5)},
       iy=[p(H1>A1),p(H1==A1),p(H1<A1)],ev_ust={str(b):p(H>b) for b in (0.5,1.5,2.5)},dep_ust={str(b):p(A>b) for b in (0.5,1.5,2.5)},
@@ -77,13 +97,15 @@ def simulate(F,h,a,N=20000,seed=1):
     o['iyms']={f'{x}/{y}':p((np.sign(H1-A1)==sx)&(np.sign(H-A)==sy)) for x,sx in (('1',1),('X',0),('2',-1)) for y,sy in (('1',1),('X',0),('2',-1))}
     lc=lam(F['c'],h,a); ls_=lam(F['s'],h,a)
     if lc and ls_: lc=((lc[0]+F['cs']*ls_[0])/2,(lc[1]+F['cs']*ls_[1])/2)
+    if lc: lc=cek(lc,F.get('mc'),AYAR['kor_s'],AYAR['kor_sd'])
     if lc:
-        dc=F['c']['disp']*1.6+0.6;CH=draw(rng,lc[0],dc,N);CA=draw(rng,lc[1],dc,N);C=CH+CA
+        dc=AYAR['kor_d'];CH=draw(rng,lc[0],dc,N);CA=draw(rng,lc[1],dc,N);C=CH+CA
         o['korner']=dict(e=[round(lc[0],1),round(lc[1],1)],ust={str(b):p(C>b) for b in (7.5,8.5,9.5,10.5,11.5,12.5)},
           ev_ust={str(b):p(CH>b) for b in (3.5,4.5,5.5)},dep_ust={str(b):p(CA>b) for b in (3.5,4.5,5.5)},ev_fazla=p(CH>CA))
     lk=lam(F['k'],h,a)
+    if lk: lk=cek(lk,F.get('mk'),AYAR['kart_s'])
     if lk:
-        dk=F['k']['disp']*1.25+0.2;KH=draw(rng,lk[0],dk,N);KA=draw(rng,lk[1],dk,N);K=KH+KA
+        dk=AYAR['kart_d'];KH=draw(rng,lk[0],dk,N);KA=draw(rng,lk[1],dk,N);K=KH+KA
         o['kart']=dict(e=[round(lk[0],1),round(lk[1],1)],ust={str(b):p(K>b) for b in (2.5,3.5,4.5,5.5,6.5)})
     return o
 if __name__=='__main__':

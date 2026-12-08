@@ -69,7 +69,7 @@ def bk_picks(m,G):
 try:
     S=json.load(open('af/sim.json')); KA=(S.get('karne') or {}).get('pazar',{})
     for m in S['maclar']:
-        t=dt.datetime.fromisoformat(m['tarih']+'T'+(m.get('saat') or '12:00'))-dt.timedelta(hours=0)
+        t=dt.datetime.fromisoformat(m['t'].replace('Z','')) if m.get('t') else dt.datetime.fromisoformat(m['tarih']+'T'+(m.get('saat') or '12:00'))
         key=f"fb|{m['tarih']}|{m['ev']}|{m['dep']}"
         if key in K and K[key].get('kilit'): continue
         if t<=now: continue

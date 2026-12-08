@@ -18,6 +18,13 @@ def oran(r):
     if not (h and d and a and o and u): return None
     s=1/h+1/d+1/a; t=1/o+1/u
     return dict(ms=[1/h/s,1/d/s,1/a/s],o25=(1/o)/t)
+def zaman(d,saat):
+    """football-data saati İngiltere yerel saatidir: UTC (ISO) ve Türkiye saati döndürür"""
+    try:
+        from zoneinfo import ZoneInfo
+        hh,mm=map(int,saat.split(':')); ld=dt.datetime(d.year,d.month,d.day,hh,mm,tzinfo=ZoneInfo('Europe/London'))
+        return ld.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), ld.astimezone(ZoneInfo('Europe/Istanbul')).strftime('%Y-%m-%dT%H:%M')
+    except Exception: return None,None
 def load(D='af/fd'):
     R={}
     for p in glob.glob(f'{D}/*_*.csv'):
@@ -151,7 +158,9 @@ if __name__=='__main__':
         dv=r['Div']
         if dv not in cache: cache[dv]=models(R.get(dv,[]),today)
         s=simulate(cache[dv],r['HomeTeam'],r['AwayTeam'],od=oran(r))
-        if s: out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
+        if s:
+            tu,ttr=zaman(d,r.get('Time',''))
+            out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),t=tu,tr_tarih=ttr[:10] if ttr else d.isoformat(),tr_saat=ttr[11:16] if ttr else r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
     try: out['karne']=json.load(open('af/sim_karne.json'))
     except Exception: pass
     try: out['guven']=json.load(open('af/sim_guven.json'))

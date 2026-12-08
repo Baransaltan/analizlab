@@ -8,7 +8,7 @@ for dv,M in R.items():
     for d in days:
         if last is None or (d-last).days>=7: F=models(M,d); last=d
         for m in [x for x in S if x['d']==d]:
-            s=simulate(F,m['h'],m['a'],N=6000)
+            s=simulate(F,m['h'],m['a'],od=m.get('od'),N=6000)
             if not s: continue
             H,A=m['g']; T=H+A
             out['MS'].append((max(s['ms']), ['1','X','2'][s['ms'].index(max(s['ms']))]==('1' if H>A else 'X' if H==A else '2')))

@@ -11,6 +11,13 @@ def pdate(s):
     for f in ('%d/%m/%Y','%d/%m/%y'):
         try: return dt.datetime.strptime(s,f).date()
         except: pass
+def oran(r):
+    """maç öncesi ortalama oranlardan marjsız piyasa olasılıkları (MS ve 2.5 Üst); yoksa None"""
+    g=lambda *k: next((v for v in (num(r.get(x)) for x in k) if v and v>1), None)
+    h,d,a=g('AvgH','B365H'),g('AvgD','B365D'),g('AvgA','B365A'); o,u=g('Avg>2.5','B365>2.5'),g('Avg<2.5','B365<2.5')
+    if not (h and d and a and o and u): return None
+    s=1/h+1/d+1/a; t=1/o+1/u
+    return dict(ms=[1/h/s,1/d/s,1/a/s],o25=(1/o)/t)
 def load(D='af/fd'):
     R={}
     for p in glob.glob(f'{D}/*_*.csv'):
@@ -20,7 +27,7 @@ def load(D='af/fd'):
             R.setdefault(d,[]).append(dict(d=pdate(r['Date']),h=r['HomeTeam'],a=r['AwayTeam'],
               g=(num(r['FTHG']),num(r['FTAG'])),hg=(num(r.get('HTHG')),num(r.get('HTAG'))),
               x=(num(r.get('HxG')),num(r.get('AxG'))),st=(num(r.get('HST')),num(r.get('AST'))),
-              c=(num(r.get('HC')),num(r.get('AC'))),s=(num(r.get('HS')),num(r.get('AS'))),k=(num(r.get('HY')),num(r.get('AY'))),rk=(num(r.get('HR')),num(r.get('AR')))))
+              c=(num(r.get('HC')),num(r.get('AC'))),s=(num(r.get('HS')),num(r.get('AS'))),k=(num(r.get('HY')),num(r.get('AY'))),rk=(num(r.get('HR')),num(r.get('AR'))),od=oran(r)))
     for d in R: R[d].sort(key=lambda m:m['d'])
     return R
 def fit(M, key, now, hl=150, lam=4.0):
@@ -77,11 +84,33 @@ def cek(l,m,s,sd=1.0):
 def golpmf(x,z):
     G=np.arange(13); p=np.exp(-x)*x**G/np.array([math.factorial(int(i)) for i in G]); p/=p.sum()
     q=p.copy(); q[0]*=z; q[1:]*=(1-q[0])/p[1:].sum(); return q
-def simulate(F,h,a,N=20000,seed=1):
+# Piyasa beslemesi (2 sezon testi: piyasadan çıkarılan gol beklentisi istatistik modelinden belirgin iyi; en iyi karışım ~%90 piyasa)
+PIYASA_W=0.9
+def _pz(l,z):
+    a=golpmf(l[0],z);b=golpmf(l[1],z);M=np.outer(a,b);T=np.add.outer(np.arange(13),np.arange(13))
+    return np.array([np.tril(M,-1).sum(),np.triu(M,1).sum(),M[T>2.5].sum()])
+def piyasa_l(od,l0):
+    """piyasanın MS ve 2.5 Üst olasılıklarını en iyi açıklayan (ev, dep) gol beklentisi (Gauss-Newton)"""
+    hedef=np.array([od['ms'][0],od['ms'][2],od['o25']]); x=np.log(np.maximum(np.array(l0,float),.15))
+    for _ in range(30):
+        f=_pz(np.exp(x),AYAR['gol_z'])-hedef; J=np.zeros((3,2))
+        for j in range(2):
+            dx=np.zeros(2); dx[j]=1e-4; J[:,j]=(_pz(np.exp(x+dx),AYAR['gol_z'])-hedef-f)/1e-4
+        st=np.linalg.lstsq(J,-f,rcond=None)[0]; x+=np.clip(st,-.5,.5)
+        if np.abs(st).max()<1e-5: break
+    return [float(v) for v in np.exp(x)]
+def harman(ls,lm,w=None):
+    w=PIYASA_W if w is None else w; ls,lm=np.array(ls),np.array(lm)
+    T=np.exp(w*np.log(lm.sum())+(1-w)*np.log(ls.sum())); R=np.exp(w*np.log(lm[0]/lm[1])+(1-w)*np.log(ls[0]/ls[1]))
+    return [float(T*R/(1+R)),float(T/(1+R))]
+def simulate(F,h,a,N=20000,seed=1,od=None):
     lg=lam(F['g'],h,a); lx=lam(F['x'],h,a)
     if not lg: return None
     l=[(lg[i]+lx[i])/2 if lx else lg[i] for i in (0,1)]
-    l=cek(l,F.get('mg'),AYAR['gol_s'])
+    l=cek(l,F.get('mg'),AYAR['gol_s']); l_ist=[float(l[0]),float(l[1])]; l_piy=None
+    if od:
+        try: l_piy=piyasa_l(od,l); l=harman(l,l_piy)
+        except Exception: l_piy=None
     rng=np.random.default_rng(seed); s=F['ht']; G=np.arange(13)
     H=rng.choice(G,N,p=golpmf(l[0],AYAR['gol_z']));A=rng.choice(G,N,p=golpmf(l[1],AYAR['gol_z']))
     H1=rng.binomial(H,s);A1=rng.binomial(A,s)
@@ -90,6 +119,8 @@ def simulate(F,h,a,N=20000,seed=1):
       ust={str(b):p(T>b) for b in (0.5,1.5,2.5,3.5,4.5)},iy_ust={str(b):p(H1+A1>b) for b in (0.5,1.5,2.5)},
       iy=[p(H1>A1),p(H1==A1),p(H1<A1)],ev_ust={str(b):p(H>b) for b in (0.5,1.5,2.5)},dep_ust={str(b):p(A>b) for b in (0.5,1.5,2.5)},
       hnd={str(b):p(H-A>b) for b in (-1.5,-0.5,0.5,1.5)})
+    o['l_ist']=[round(l_ist[0],2),round(l_ist[1],2)]
+    if l_piy: o['l_piy']=[round(l_piy[0],2),round(l_piy[1],2)]; o['piy']=dict(ms=[round(x,3) for x in od['ms']],o25=round(od['o25'],3))
     o['aralik']={'0-1':p(T<=1),'2-3':p((T>=2)&(T<=3)),'4-5':p((T>=4)&(T<=5)),'6+':p(T>=6)}
     o['iy_e']=round(float(np.mean(H1+A1)),2)
     sk={};[sk.__setitem__(f'{i}-{j}',0) for i in range(6) for j in range(6)]
@@ -119,7 +150,7 @@ if __name__=='__main__':
         if not d or d<today or d>today+dt.timedelta(days=6): continue
         dv=r['Div']
         if dv not in cache: cache[dv]=models(R.get(dv,[]),today)
-        s=simulate(cache[dv],r['HomeTeam'],r['AwayTeam'])
+        s=simulate(cache[dv],r['HomeTeam'],r['AwayTeam'],od=oran(r))
         if s: out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
     try: out['karne']=json.load(open('af/sim_karne.json'))
     except Exception: pass

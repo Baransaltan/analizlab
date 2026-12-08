@@ -6,7 +6,7 @@ for dv,M in R.items():
     for d in days:
         if last is None or (d-last).days>=7: F=models(M,d); last=d
         for m in [x for x in S if x['d']==d]:
-            s=simulate(F,m['h'],m['a'],N=4000)
+            s=simulate(F,m['h'],m['a'],od=m.get('od'),N=4000)
             if not s: continue
             H,A=m['g']; T=H+A; fav=max(s['ms']); lt=s['l'][0]+s['l'][1]
             tip=('dengeli' if fav<.45 else 'orta favori' if fav<.6 else 'güçlü favori')

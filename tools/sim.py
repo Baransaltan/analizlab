@@ -90,6 +90,8 @@ def simulate(F,h,a,N=20000,seed=1):
       ust={str(b):p(T>b) for b in (0.5,1.5,2.5,3.5,4.5)},iy_ust={str(b):p(H1+A1>b) for b in (0.5,1.5,2.5)},
       iy=[p(H1>A1),p(H1==A1),p(H1<A1)],ev_ust={str(b):p(H>b) for b in (0.5,1.5,2.5)},dep_ust={str(b):p(A>b) for b in (0.5,1.5,2.5)},
       hnd={str(b):p(H-A>b) for b in (-1.5,-0.5,0.5,1.5)})
+    o['aralik']={'0-1':p(T<=1),'2-3':p((T>=2)&(T<=3)),'4-5':p((T>=4)&(T<=5)),'6+':p(T>=6)}
+    o['iy_e']=round(float(np.mean(H1+A1)),2)
     sk={};[sk.__setitem__(f'{i}-{j}',0) for i in range(6) for j in range(6)]
     for i in range(6):
         for j in range(6): sk[f'{i}-{j}']=float(np.mean((H==i)&(A==j)))

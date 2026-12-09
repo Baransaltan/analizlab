@@ -32,13 +32,13 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;margin-top:8px}
 <main>
 <div id="live"></div>
 <section class="c" id="upc" hidden><h3>Bugün başlayacaklar</h3><div id="upl"></div></section>
-<p class="note">Maç öncesi beklenti: simülasyondaki maçlarda kendi modelimiz (piyasa oranları %90 + istatistik %10), diğerlerinde ESPN'in maç öncesi oranı. Canlı veri ESPN'den, her 60 saniyede kendiliğinden yenilenir. Canlı kurallar deneme sürümüdür; yüzdeler yaklaşık okunmalı. Öneriler yalnızca %72–97 arası ve her türde en zor çizgi.</p>
+<p class="note">Maç öncesi beklenti: simülasyondaki maçlarda kendi modelimiz (piyasa oranları %90 + istatistik %10), diğerlerinde ESPN'in maç öncesi oranı. Canlı veri ESPN'den, her 60 saniyede kendiliğinden yenilenir. Tahmin skor, süre, kırmızı kart ve maç öncesi beklentiye dayanır; şut ve korner sayıları bilgi amaçlı gösterilir (bu sezonun 720 maçlık geçmiş testinde isabetli şut tahmini iyileştirmedi). Aynı testte %72–97 önerilerin %84,9'u tuttu (model %85,8 diyordu). Öneriler her türde en zor çizgi.</p>
 </main>
 <script>
 {
 const LIG={'uefa.champions':'Şampiyonlar Ligi','uefa.europa':'Avrupa Ligi','uefa.europa.conf':'Konferans Ligi','tur.1':'Süper Lig','eng.1':'Premier Lig','eng.2':'Championship','eng.3':'League One','eng.4':'League Two','eng.5':'National League','ger.1':'Bundesliga','ger.2':'2. Bundesliga','ita.1':'Serie A','ita.2':'Serie B','esp.1':'La Liga','esp.2':'La Liga 2','fra.1':'Ligue 1','fra.2':'Ligue 2','ned.1':'Eredivisie','por.1':'Portekiz','sco.1':'İskoçya','bel.1':'Belçika','gre.1':'Yunanistan'};
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/',LAM='https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/canli_lam.json';
-const CM={DK:95,N0:60,N0C:45,GS:.15,RO:.67,RP:1.25};
+const CM={DK:95,N0:1e9,N0C:1200,GS:.15,RO:.67,RP:1.25}; // geçmiş 720 maç testi: isabetli şut tahmine katkı yapmadı
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pz=(l,n)=>{const a=[];let p=Math.exp(-l);for(let k=0;k<n;k++){a.push(p);p=p*l/(k+1)}return a};
 const carp=(g,bek,t,n0)=>{if(t<=0)return 1;const r=bek/CM.DK,p=(g+r*n0)/(t+n0);return Math.min(2.2,Math.max(.5,p/r))};
@@ -82,8 +82,8 @@ function kart(e){const S=SUMS[e.id]||{},hc=S.header&&S.header.competitions&&S.he
  const LM=LAMD[e.id];let l=LM&&LM.l,kayn=LM&&LM.kaynak;if(!l){l=[1.45,1.15];kayn='lig ortalaması (maç öncesi kayıt yok)'}
  const o=motor(l,t,sk,sot,kor,kr,LM&&LM.kor),ev=kisa(e.ev),dp=kisa(e.dep),by=x=>t/CM.DK*x,oku=[];
  for(const[i,ad]of[[0,ev],[1,dp]]){const se=by(o.sb[i]),ke=by(o.kb[i]);if(t>=10){
-  if(sot[i]>=se*1.6&&sot[i]-se>=1.5)oku.push(`${ad} isabetli şutta beklentinin üstünde (${sot[i]}, beklenen ${f1(se)}) — gol temposu yükseltildi.`);
-  else if(sot[i]<=se*.5&&se-sot[i]>=1.5)oku.push(`${ad} isabetli şutta beklentinin altında (${sot[i]}, beklenen ${f1(se)}) — gol temposu düşürüldü.`);
+  if(sot[i]>=se*1.6&&sot[i]-se>=1.5)oku.push(`${ad} isabetli şutta beklentinin üstünde (${sot[i]}, beklenen ${f1(se)}) `);
+  else if(sot[i]<=se*.5&&se-sot[i]>=1.5)oku.push(`${ad} isabetli şutta beklentinin altında (${sot[i]}, beklenen ${f1(se)}) `);
   if(kor[i]>=ke*1.6&&kor[i]-ke>=2)oku.push(`${ad} kornerde baskılı (${kor[i]}, beklenen ${f1(ke)}).`)}}
  if(kr[0]||kr[1])oku.push(`Kırmızı kart: ${ev} ${kr[0]}, ${dp} ${kr[1]}.`);
  const on=oner(o,ev,dp),bar=(a,b,lab,hot)=>`<div class="bar"><span class="${hot===0?'hot':''}">${a}</span><i>${lab}</i><span class="${hot===1?'hot':''}">${b}</span></div>`;

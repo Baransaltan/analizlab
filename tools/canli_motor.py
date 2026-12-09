@@ -2,7 +2,8 @@
 Sabitler 3 sezonluk 19 lig verisinden: isabetli şut = 1.03 + 2.43*λ, korner = 1.86 + 2.25*λ (takım, maç başı)."""
 import numpy as np,math,json
 from scipy.stats import poisson
-DK=95.0; N0=60.0; N0C=45.0; GS=0.15; RED_OWN=0.67; RED_OPP=1.25; HT=0.444
+# 720 maçlık geçmiş test (Ağu-Ara 2026): isabetli şut tahmine katkı yapmadı (N0=sonsuz), korner temposu çok zayıf katkı (N0C=1200)
+DK=95.0; N0=1e9; N0C=1200.0; GS=0.15; RED_OWN=0.67; RED_OPP=1.25; HT=0.444
 N=np.arange(16)
 def sot_beklenen(l): return 1.03+2.43*l
 def kor_beklenen(l): return 1.86+2.25*l

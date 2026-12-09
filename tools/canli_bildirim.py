@@ -65,18 +65,14 @@ while time.time()-bas<SURE*60:
         ev_ad,dep_ad=kisa(h['team']['displayName']),kisa(a['team']['displayName']);mac=f"{ev_ad}–{dep_ad} {t}' {sk[0]}-{sk[1]}"
         if time.time()-son.get(ev['id'],0)<8*60: continue   # aynı maç için en fazla 8 dakikada bir
         mesaj=None
-        # 1) baskı: isabetli şutta beklentinin çok üstünde, geride ya da eşit olan takım
-        for i,adx in ((0,ev_ad),(1,dep_ad)):
-            bek=(1.03+2.43*L['l'][i])*t/95.0;fark=sk[i]-sk[1-i]
-            if 20<=t<=80 and fark<=0 and sot[i]>=bek*1.6 and sot[i]-bek>=2 and o['siradaki_gol'][i]>=.45 and ('baski',ev['id'],i) not in gonderilen:
-                gonderilen.add(('baski',ev['id'],i))
-                mesaj=(f"{adx} baskın",f"{mac} · isabetli şut {sot[0]}-{sot[1]} ({adx} için beklenen {bek:.1f}), korner {kor[0]}-{kor[1]}\nSıradaki golü {adx} atar %{100*o['siradaki_gol'][i]:.0f} · kalan sürede gol %{100*o['gol_var']:.0f}",5,'fire');break
+        # 'Baskın takım' bildirimi kaldırıldı: geçmiş 720 maçta geride/eşit iken isabetli şutta öne çıkan takım sıradaki golü
+        # modelin beklediğinden az attı (%24'e karşı %31). Yalnızca kalibre öneriler gönderilir (%78-92 bandı geçmişte %84 tuttu).
         # 2) güçlü öneri: %78-92 arası, bu maç için daha önce gönderilmemiş
-        if not mesaj:
+        if True:
             for lab,p in M.oneriler(o,ev_ad,dep_ad,sk,min_p=.78,max_p=.92):
                 if ('oneri',ev['id'],lab) in gonderilen: continue
                 gonderilen.add(('oneri',ev['id'],lab))
-                mesaj=(lab+f" (%{100*p:.0f})",f"{mac} · isabetli şut {sot[0]}-{sot[1]}, korner {kor[0]}-{kor[1]}\nAdil oran {1/p:.2f}; iddaa'da daha düşük olabilir.",4,'chart_with_upwards_trend');break
+                mesaj=(lab+f" (%{100*p:.0f})",f"{mac} · isabetli şut {sot[0]}-{sot[1]}, korner {kor[0]}-{kor[1]}\nAdil oran {1/p:.2f}; iddaa'da daha düşük olabilir. (Geçmiş 720 maçta bu banttaki öneriler %84 tuttu.)",4,'chart_with_upwards_trend');break
         if mesaj and gonder(baslik_kodla(f"{mesaj[0]} · {ev_ad}–{dep_ad}"),mesaj[1],mesaj[2],mesaj[3]): son[ev['id']]=time.time()
     time.sleep(60)
 print('izleyici bitti')

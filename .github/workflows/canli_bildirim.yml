@@ -6,8 +6,6 @@ on:
   workflow_dispatch:
     inputs:
       test: { description: 'Sadece deneme bildirimi', default: 'hayir' }
-  push:
-    paths: ['tools/canli_bildirim.py','tools/canli_motor.py','.github/workflows/canli_bildirim.yml']
 concurrency: { group: canli-bildirim, cancel-in-progress: false }
 jobs:
   izle:
@@ -17,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy
       - name: Deneme bildirimi (kod değişince)
-        if: github.event_name == 'push' || github.event.inputs.test == 'evet'
+        if: github.event.inputs.test == 'evet'
         run: python3 tools/canli_bildirim.py --test
       - name: Maçları izle
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.test != 'evet')

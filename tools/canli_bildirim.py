@@ -63,7 +63,7 @@ while time.time()-bas<SURE*60:
         if not L or t<15 or t>88: continue          # maç öncesi beklentisi olmayan maçta bildirim yok (yanlış alarm olmasın)
         o=M.motor(L['l'],t,sk,sot,kor,kr,korner_bek=L.get('kor'))
         ev_ad,dep_ad=kisa(h['team']['displayName']),kisa(a['team']['displayName']);mac=f"{ev_ad}–{dep_ad} {t}' {sk[0]}-{sk[1]}"
-        if time.time()-son.get(ev['id'],0)<8*60: continue   # aynı maç için en fazla 8 dakikada bir
+        if time.time()-son.get(ev["id"],0)<3*60: continue   # aynı maç için en fazla 3 dakikada bir
         mesaj=None
         # 'Baskın takım' bildirimi kaldırıldı: geçmiş 720 maçta geride/eşit iken isabetli şutta öne çıkan takım sıradaki golü
         # modelin beklediğinden az attı (%24'e karşı %31). Yalnızca kalibre öneriler gönderilir (%78-92 bandı geçmişte %84 tuttu).

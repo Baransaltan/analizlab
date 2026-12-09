@@ -1,0 +1,3 @@
+https://baransaltan.github.io/analizlab/canli.html 200 <!DOCTYPE html> <html lang="tr"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial
+https://baransaltan.github.io/analizlab/af/canli_lam.json 200 {"401880104": {"lig": "Championship", "ligkod": "eng.2", "t": "2026-12-09T19:45Z", "ev": "Derby County", "dep": "Bristol
+Wed Dec  9 09:56:31 UTC 2026

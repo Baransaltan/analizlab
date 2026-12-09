@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - run: pip install -q numpy && python tools/fd_fetch.py && python tools/sim_karne.py && python tools/sim_guven.py && python tools/sim.py && python tools/bsim_karne.py && python tools/bsim_guven.py && python tools/bsim.py && python tools/sim_kayit.py && python tools/sim_karne_gun.py
+      - run: pip install -q numpy && python tools/fd_fetch.py && python tools/sim_karne.py && python tools/sim_guven.py && python tools/sim.py && python tools/bsim_karne.py && python tools/bsim_guven.py && python tools/bsim.py && python tools/sim_kayit.py && python tools/sim_karne_gun.py && python tools/bsim_karne_gun.py
       - run: |
           git config user.name "oran-bot"; git config user.email "bot@users.noreply.github.com"
-          git add af/fd af/sim.json af/sim_karne.json af/sim_guven.json af/bsim.json af/bsim_karne.json af/sim_kayit.json af/sim_karne_canli.json af/bsim_guven.json af/sim_arsiv.json af/karne_gun.json && git commit -qm "football-data istatistik" && git pull -q --rebase && git push -q || echo degisiklik yok
+          git add af/fd af/sim.json af/sim_karne.json af/sim_guven.json af/bsim.json af/bsim_karne.json af/sim_kayit.json af/sim_karne_canli.json af/bsim_guven.json af/sim_arsiv.json af/karne_gun.json af/bsim_arsiv.json af/bkarne_gun.json && git commit -qm "football-data istatistik" && git pull -q --rebase && git push -q || echo degisiklik yok

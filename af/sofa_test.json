@@ -1,0 +1,25 @@
+{
+ "canli": {
+  "urllib": [
+   "hata",
+   "HTTP Error 403: Forbidden"
+  ],
+  "curl_cffi": [
+   403,
+   48,
+   "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+  ]
+ },
+ "gunluk": {
+  "urllib": [
+   "hata",
+   "HTTP Error 403: Forbidden"
+  ],
+  "curl_cffi": [
+   403,
+   48,
+   "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+  ]
+ },
+ "gunluk_mac_sayisi": 0
+}

@@ -28,13 +28,22 @@ def motor(l,t,skor,sot,kor,kirmizi=(0,0),korner_bek=None,sut=None):
     ct=poisson.pmf(np.arange(40),sum(cr));cur=kor[0]+kor[1]
     o['korner_kalan_bek']=cr;o['korner_ust']={b0:float(ct[np.arange(40)+cur>b0].sum()) for b0 in np.arange(6.5,15,1) if cur<b0}
     return o
-def oneriler(o,ev,dep,skor,min_p=0.72,max_p=0.97):
+def adaylar(o,ev,dep):
     c=[]
     c+= [(f'{ev} kazanır',o['ms'][0]),('Berabere',o['ms'][1]),(f'{dep} kazanır',o['ms'][2]),(f'{ev} kaybetmez (1X)',o['ms'][0]+o['ms'][1]),(f'{dep} kaybetmez (X2)',o['ms'][2]+o['ms'][1])]
     for b0,p in o['ust'].items(): c+=[(f'Toplam gol {b0} Üst',p),(f'Toplam gol {b0} Alt',1-p)]
     if 'kg' in o: c+=[('KG Var',o['kg']),('KG Yok',1-o['kg'])]
     for b0,p in o['korner_ust'].items(): c+=[(f'Korner {b0} Üst',p),(f'Korner {b0} Alt',1-p)]
-    c=[x for x in c if min_p<=x[1]<=max_p]
+    return c
+def ihtimal(o,ev,dep,lab):
+    """Daha önce önerilen bir seçimin şu anki ihtimali; çizgi aşıldıysa (ör. 2.5 Üst'te 3. gol) 1 ya da 0"""
+    d=dict(adaylar(o,ev,dep))
+    if lab in d: return float(d[lab])
+    if lab.endswith('Üst') or lab=='KG Var': return 1.0
+    if lab.endswith('Alt') or lab=='KG Yok': return 0.0
+    return None
+def oneriler(o,ev,dep,skor,min_p=0.72,max_p=0.97):
+    c=[x for x in adaylar(o,ev,dep) if min_p<=x[1]<=max_p]
     # aynı aileden en zor çizgiyi tut
     best={}
     for lab,p in c:

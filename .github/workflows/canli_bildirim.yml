@@ -1,0 +1,24 @@
+name: Canli izleyici (bildirim)
+on:
+  schedule:
+    - cron: '30 11 * * *'   # 14:30 TR - öğleden sonra maçları
+    - cron: '25 17 * * *'   # 20:25 TR - akşam maçları
+  workflow_dispatch:
+    inputs:
+      test: { description: 'Sadece deneme bildirimi', default: 'hayir' }
+  push:
+    paths: ['tools/canli_bildirim.py','tools/canli_motor.py','.github/workflows/canli_bildirim.yml']
+concurrency: { group: canli-bildirim, cancel-in-progress: false }
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy scipy
+      - name: Deneme bildirimi (kod değişince)
+        if: github.event_name == 'push' || github.event.inputs.test == 'evet'
+        run: python3 tools/canli_bildirim.py --test
+      - name: Maçları izle
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.test != 'evet')
+        run: python3 -u tools/canli_bildirim.py --dakika 350

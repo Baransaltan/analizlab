@@ -32,7 +32,13 @@ SURE=float(sys.argv[sys.argv.index('--dakika')+1]) if '--dakika' in sys.argv els
 bas=time.time();LAMD={};lam_t=0;son={};gonderilen=set();bos=0
 TAKIP={};bitti=set()   # TAKIP[maç][seçim]=dict(p0, p_son, z_son, dk, sk, sot, kor, kr): gönderilen seçimlerin takibi
 while time.time()-bas<SURE*60:
-    if time.time()-lam_t>1800: LAMD=get(LAM+'?t=%d'%time.time()) or LAMD;lam_t=time.time()
+    if time.time()-lam_t>1800:
+        # maç öncesi beklentiler burada da yenilenir (GitHub'ın saatlik zamanlayıcısı gecikebiliyor ya da hiç çalışmayabiliyor)
+        try:
+            import subprocess; subprocess.run([sys.executable,'tools/canli_lam.py'],timeout=300,capture_output=True)
+            LAMD=json.load(open('af/canli_lam.json'))
+        except Exception as e: print('beklentiler yerelde yenilenemedi',e); LAMD=get(LAM+'?t=%d'%time.time()) or LAMD
+        lam_t=time.time()
     canli=[];yakin=0;simdi=dt.datetime.now(dt.timezone.utc)
     for lg,ad in LIG.items():
         d=get(API+lg+'/scoreboard')

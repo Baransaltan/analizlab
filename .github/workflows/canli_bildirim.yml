@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: '30 11 * * *'   # 14:30 TR - öğleden sonra maçları
     - cron: '25 17 * * *'   # 20:25 TR - akşam maçları
+    - cron: '5 10-22 * * *' # yedek: GitHub zamanlayıcısı bazen çalışmıyor; izleyici zaten çalışıyorsa bu sırada bekler, maç yoksa hemen çıkar
   workflow_dispatch:
     inputs:
       test: { description: 'Sadece deneme bildirimi', default: 'hayir' }

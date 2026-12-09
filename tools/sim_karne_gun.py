@@ -3,7 +3,7 @@
 # Çıktı af/karne_gun.json: son 7 günün maçları, her baremde [grup, etiket, ihtimal, tuttu(1/0/null)].
 import json, os, re, sys, subprocess, unicodedata, difflib, datetime as dt
 sys.path.insert(0, 'tools')
-from sim import load as fload
+from sim import load as fload, models, simulate
 
 AF = 'af/sim_arsiv.json'; OUT = 'af/karne_gun.json'; GUN = 7
 now = dt.datetime.now(dt.timezone.utc)
@@ -46,9 +46,20 @@ A = {k: v for k, v in A.items() if v['_t'] >= sinir}
 json.dump(A, open(AF, 'w'), ensure_ascii=False)
 
 # 2) sonuçlar: football-data (gol, ilk yarı, korner, kart), yoksa ESPN (gol, korner)
-FR = {}
-for dv, M in fload().items():
-    for r in M: FR[(str(r['d']), r['h'], r['a'])] = r
+FR = {}; FDV = fload()
+for dv, M in FDV.items():
+    for r in M: FR[(str(r['d']), r['h'], r['a'], )] = dict(r, dv=dv)
+MC = {}
+def oranli(m, r):
+    """Oranlarla beslenme 8 Aralık'ta başladı; daha önceki maçlar aynı oranlı modelle geriye dönük yeniden hesaplanır
+    (yalnızca maç öncesi veri ve maç öncesi ortalama oranlar kullanılır)"""
+    if m.get('l_piy'): return m, 'canli'
+    if not r or not r.get('od') or not r.get('dv'): return None, None
+    k = (r['dv'], r['d'])
+    if k not in MC: MC[k] = models(FDV[r['dv']], r['d'])
+    try: s_ = simulate(MC[k], m['ev'], m['dep'], od=r['od'])
+    except Exception: s_ = None
+    return (dict(m, **s_), 'geri') if s_ else (None, None)
 STOP = {'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','bk','sv','vfb','vfl','tsg','club','de','calcio','fsv','1','cfc','bc','ogc','stade','real','sporting','athletic','united','city','sp','ath'}
 AL = {'nottm':'nottingham','mgladbach':'monchengladbach','man':'manchester','ein':'eintracht','wolves':'wolverhampton','qpr':'queens park rangers','sheffield weds':'sheffield wednesday','for sittard':'fortuna sittard','buyuksehyr':'basaksehir','la coruna':'deportivo','peterboro':'peterborough'}
 def norm(n):
@@ -144,13 +155,14 @@ for k, m in sorted(A.items(), key=lambda kv: kv[1]['_t']):
     if m['_t'] < bas or m['_t'] > (now - dt.timedelta(hours=2.2)).isoformat(): continue
     r = sonuc(m)
     if not r: continue
+    mo, tur = oranli(m, r)
     tr = dt.datetime.fromisoformat(m['_t']).astimezone(dt.timezone(dt.timedelta(hours=3)))
     hg = r.get('hg') or (None, None); cc = r.get('c') or (None, None); kk = r.get('k') or (None, None)
     L.append(dict(d=tr.strftime('%Y-%m-%d'), s=tr.strftime('%H:%M'), lig=m['lig'], ev=m['ev'], dep=m['dep'],
                   skor=f"{int(r['g'][0])}-{int(r['g'][1])}", iy=None if hg[0] is None else f'{int(hg[0])}-{int(hg[1])}',
                   kor=None if cc[0] is None else int(cc[0] + cc[1]), kart=None if kk[0] is None else int(kk[0] + kk[1]),
-                  b=baremler(m, r)))
+                  b=baremler(mo, r) if mo else baremler(m, r), b0=None if tur == 'canli' else baremler(m, r), oran=1 if mo else 0, tur=tur or 'oransiz'))
 bek = sum(1 for m in A.values() if bas <= m['_t'] <= (now - dt.timedelta(hours=2.2)).isoformat()) - len(L)
 json.dump(dict(t=now.strftime('%Y-%m-%dT%H:%MZ'), gun=GUN, bekleyen=bek, maclar=L), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
 n = sum(1 for x in L for b in x['b'] if b[3] is not None); w = sum(b[3] for x in L for b in x['b'] if b[3] is not None)
-print('karne: maç', len(L), 'sonucu bekleyen', bek, 'barem', n, 'tutan', w)
+print('oranlı', sum(x['oran'] for x in L), 'geri', sum(x['tur']=='geri' for x in L));print('karne: maç', len(L), 'sonucu bekleyen', bek, 'barem', n, 'tutan', w)

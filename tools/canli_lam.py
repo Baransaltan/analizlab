@@ -46,7 +46,7 @@ def ben(a,b):
 SIM=json.load(open('af/sim.json')).get('maclar',[]) if os.path.exists('af/sim.json') else []
 OUT='af/canli_lam.json';old=json.load(open(OUT)) if os.path.exists(OUT) else {}
 now=dt.datetime.now(dt.timezone.utc);out={k:v for k,v in old.items() if v.get('t','')>(now-dt.timedelta(days=2)).isoformat()}
-yeni=0
+yeni=0;TANI={}
 for lg,ad in LIGLER.items():
     for gun in (now.date(),now.date()+dt.timedelta(days=1)):
         j=get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={gun:%Y%m%d}')
@@ -72,4 +72,5 @@ for lg,ad in LIGLER.items():
                         try: e['l']=lam_from(h,d,a_,od.get('overUnder'),dec(od.get('overOdds')),dec(od.get('underOdds')));e['kaynak']='ESPN oranı'
                         except Exception: pass
             if e['l']: out[ev['id']]=e;yeni+=1
-json.dump(out,open(OUT,'w'),ensure_ascii=False);print('kayıt',len(out),'güncellenen',yeni)
+            else: TANI.setdefault(lg,[]).append({'mac':e['ev']+' - '+e['dep'],'scoreboard_odds':bool(c.get('odds')),'odds_ornek':str((c.get('odds') or [None])[0])[:300]})
+json.dump(out,open(OUT,'w'),ensure_ascii=False);json.dump(TANI,open('af/canli_tani.json','w'),ensure_ascii=False,indent=1);print('kayıt',len(out),'güncellenen',yeni)

@@ -1,0 +1,240 @@
+{
+ "esp.1": [
+  {
+   "mac": "Rayo Vallecano - Athletic Club",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  }
+ ],
+ "uefa.champions": [
+  {
+   "mac": "Real Betis - Como",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Slovan Bratislava - Shakhtar Donetsk",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Arsenal - Real Madrid",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Borussia Dortmund - Internazionale",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "LASK Linz - Fenerbahce",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Lens - Bodo/Glimt",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Liverpool - FC Porto",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "PSV Eindhoven - Atlético Madrid",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "VfB Stuttgart - Lille",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  }
+ ],
+ "uefa.europa": [
+  {
+   "mac": "Anderlecht - TSG Hoffenheim",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Ararat-Armenia - NEC Nijmegen",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "AZ Alkmaar - SK Sturm Graz",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Hapoel Be'er - Juventus",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Jagiellonia Bialystok - Crystal Palace",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Marseille - Celta Vigo",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "NK Celje - Olympiacos",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Omonia Nicosia - Celtic",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Stade Rennais - Dinamo Zagreb",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "AC Milan - Sunderland",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "AFC Bournemouth - Viktoria Plzen",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Bayer Leverkusen - Besiktas",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Benfica - OFI Crete",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Lech Poznan - Ferencvaros",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Levski Sofia - Lillestrom",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Lyon - Union St.-Gilloise",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "RB Salzburg - Sparta Prague",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Real Sociedad - Torreense",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  }
+ ],
+ "uefa.europa.conf": [
+  {
+   "mac": "Kairat Almaty - Universitatea Craiova",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "F.C. København - FC Lugano",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Getafe - Inter D'Escaldes",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Iberia 1999 - Red Star Belgrade",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "KuPS Kuopio - CSKA Sofia",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Lincoln Red Imps - FC Midtjylland",
+   "scoreboard_odds": true,
+   "odds_ornek": "None"
+  },
+  {
+   "mac": "Riga FC - Atalanta",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "SC Freiburg - Panathinaikos",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "SK Brann - Braga",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Trabzonspor - Jablonec",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "AGF - FC Twente",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Brighton & Hove Albion - AS Monaco",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Egnatia - Kauno Zalgiris",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "FC Thun - KAA Gent",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Hajduk Split - FC Nordsjælland",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Heart of Midlothian - Borac Banja Luka",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Mjällby AIF - Pafos",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 2.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  },
+  {
+   "mac": "Sint-Truidense - Ajax Amsterdam",
+   "scoreboard_odds": true,
+   "odds_ornek": "{'overUnder': 3.5, 'link': {'language': 'en-US', 'rel': ['game', 'desktop', 'bets'], 'href': 'https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F"
+  }
+ ]
+}

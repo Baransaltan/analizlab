@@ -72,5 +72,5 @@ for lg,ad in LIGLER.items():
                         try: e['l']=lam_from(h,d,a_,od.get('overUnder'),dec(od.get('overOdds')),dec(od.get('underOdds')));e['kaynak']='ESPN oranı'
                         except Exception: pass
             if e['l']: out[ev['id']]=e;yeni+=1
-            else: TANI.setdefault(lg,[]).append({'mac':e['ev']+' - '+e['dep'],'scoreboard_odds':bool(c.get('odds')),'odds_ornek':str((c.get('odds') or [None])[0])[:300]})
+            else: TANI.setdefault(lg,[]).append({'mac':e['ev']+' - '+e['dep'],'scoreboard_odds':bool(c.get('odds')),'odds_ornek':json.dumps((c.get('odds') or [None])[0],ensure_ascii=False)[:2500]})
 json.dump(out,open(OUT,'w'),ensure_ascii=False);json.dump(TANI,open('af/canli_tani.json','w'),ensure_ascii=False,indent=1);print('kayıt',len(out),'güncellenen',yeni)

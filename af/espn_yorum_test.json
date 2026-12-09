@@ -1,0 +1,2931 @@
+{
+ "mac": "Slavia Prague at Bayern Munich",
+ "anahtarlar": [
+  "boxscore",
+  "format",
+  "gameInfo",
+  "lastFiveGames",
+  "leaders",
+  "broadcasts",
+  "pickcenter",
+  "odds",
+  "hasOdds",
+  "rosters",
+  "news",
+  "header",
+  "article",
+  "videos",
+  "keyEvents",
+  "commentary",
+  "wallclockAvailable",
+  "meta",
+  "standings"
+ ],
+ "yorum_sayisi": 76,
+ "yorum_ornek": [
+  {
+   "sequence": 0,
+   "time": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "text": "Lineups are announced and players are warming up."
+  },
+  {
+   "sequence": 1,
+   "time": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "text": "First Half begins.",
+   "play": {
+    "id": "56218430",
+    "type": {
+     "id": "80",
+     "text": "Kickoff",
+     "type": "kickoff"
+    },
+    "text": "First Half begins.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 0.0,
+     "displayValue": ""
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:00:09Z"
+   }
+  },
+  {
+   "sequence": 2,
+   "time": {
+    "value": 167.0,
+    "displayValue": "3'"
+   },
+   "text": "Attempt blocked. Luis Díaz (Bayern Munich) right footed shot from the centre of the box is blocked. Assisted by Michael Olise.",
+   "play": {
+    "id": "56218868",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Luis Díaz (Bayern Munich) right footed shot from the centre of the box is blocked. Assisted by Michael Olise.",
+    "shortText": "Luis Díaz Shot Blocked",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 167.0,
+     "displayValue": "3'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:02:57Z",
+    "goalPositionY": 50.7,
+    "fieldPositionX": 90.8,
+    "fieldPositionY": 59.1,
+    "fieldPosition2X": 92.3,
+    "fieldPosition2Y": 57.8
+   }
+  },
+  {
+   "sequence": 3,
+   "time": {
+    "value": 168.0,
+    "displayValue": "3'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+   "play": {
+    "id": "56218870",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 168.0,
+     "displayValue": "3'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:02:58Z",
+    "fieldPositionX": 94.2,
+    "fieldPositionY": 38.8
+   }
+  },
+  {
+   "sequence": 4,
+   "time": {
+    "value": 253.0,
+    "displayValue": "5'"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 0. Hiroki Ito (Bayern Munich) left footed shot from the left side of the box to the centre of the goal. Assisted by Aleksandar Pavlovic with a through ball.",
+   "play": {
+    "id": "56219409",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 1, Slavia Prague 0. Hiroki Ito (Bayern Munich) left footed shot from the left side of the box to the centre of the goal. Assisted by Aleksandar Pavlovic with a through ball.",
+    "shortText": "Hiroki Ito Goal",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 253.0,
+     "displayValue": "5'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Hiroki Ito"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Aleksandar Pavlovic"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:04:23Z",
+    "goalPositionY": 51.1,
+    "fieldPositionX": 90.9,
+    "fieldPositionY": 64.2,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 51.1
+   }
+  },
+  {
+   "sequence": 5,
+   "time": {
+    "value": 436.0,
+    "displayValue": "8'"
+   },
+   "text": "Attempt blocked. Tom Bischof (Bayern Munich) right footed shot from outside the box is blocked. Assisted by Michael Olise.",
+   "play": {
+    "id": "56220107",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Tom Bischof (Bayern Munich) right footed shot from outside the box is blocked. Assisted by Michael Olise.",
+    "shortText": "Tom Bischof Shot Blocked",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 436.0,
+     "displayValue": "8'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Tom Bischof"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:07:25Z",
+    "goalPositionY": 49.8,
+    "fieldPositionX": 79.3,
+    "fieldPositionY": 40.5,
+    "fieldPosition2X": 82.8,
+    "fieldPosition2Y": 41.5
+   }
+  },
+  {
+   "sequence": 6,
+   "time": {
+    "value": 612.0,
+    "displayValue": "11'"
+   },
+   "text": "Attempt missed. Luis Díaz (Bayern Munich) right footed shot from outside the box misses to the left. Assisted by Sven Ulreich.",
+   "play": {
+    "id": "56220894",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Luis Díaz (Bayern Munich) right footed shot from outside the box misses to the left. Assisted by Sven Ulreich.",
+    "shortText": "Luis Díaz Shot Off Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 612.0,
+     "displayValue": "11'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Sven Ulreich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:10:22Z",
+    "goalPositionY": 57.8,
+    "fieldPositionX": 79.3,
+    "fieldPositionY": 31.1,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 57.8
+   }
+  },
+  {
+   "sequence": 7,
+   "time": {
+    "value": 667.0,
+    "displayValue": "12'"
+   },
+   "text": "Attempt missed. Mubarak Suleiman (Slavia Prague) right footed shot from outside the box misses to the left. Assisted by Oskar Kubiak.",
+   "play": {
+    "id": "56221283",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Mubarak Suleiman (Slavia Prague) right footed shot from outside the box misses to the left. Assisted by Oskar Kubiak.",
+    "shortText": "Mubarak Suleiman Shot Off Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 667.0,
+     "displayValue": "12'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Mubarak Suleiman"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Oskar Kubiak"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:11:16Z",
+    "goalPositionY": 60.5,
+    "fieldPositionX": 78.7,
+    "fieldPositionY": 28.9,
+    "fieldPosition2X": 82.0,
+    "fieldPosition2Y": 33.6
+   }
+  },
+  {
+   "sequence": 8,
+   "time": {
+    "value": 730.0,
+    "displayValue": "13'"
+   },
+   "text": "Foul by Wiktor Nowak (Slavia Prague).",
+   "play": {
+    "id": "56221542",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Tom Bischof (Bayern Munich) wins a free kick in the defensive half.",
+    "shortText": "Wiktor Nowak Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 730.0,
+     "displayValue": "13'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Wiktor Nowak"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Tom Bischof"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:12:20Z",
+    "fieldPositionX": 54.2,
+    "fieldPositionY": 16.8
+   }
+  },
+  {
+   "sequence": 9,
+   "time": {
+    "value": 730.0,
+    "displayValue": "13'"
+   },
+   "text": "Tom Bischof (Bayern Munich) wins a free kick in the defensive half.",
+   "play": {
+    "id": "56221542",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Tom Bischof (Bayern Munich) wins a free kick in the defensive half.",
+    "shortText": "Wiktor Nowak Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 730.0,
+     "displayValue": "13'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Wiktor Nowak"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Tom Bischof"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:12:20Z",
+    "fieldPositionX": 54.2,
+    "fieldPositionY": 16.8
+   }
+  },
+  {
+   "sequence": 10,
+   "time": {
+    "value": 918.0,
+    "displayValue": "16'"
+   },
+   "text": "Attempt saved. Josip Stanisic (Bayern Munich) right footed shot from outside the box is saved in the bottom right corner by Jakub Markovic (Slavia Prague).",
+   "play": {
+    "id": "56222031",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Josip Stanisic (Bayern Munich) right footed shot from outside the box is saved in the bottom right corner by Jakub Markovic (Slavia Prague).",
+    "shortText": "Josip Stanisic Shot On Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 918.0,
+     "displayValue": "16'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Josip Stanisic"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:15:28Z",
+    "goalPositionY": 46.4,
+    "fieldPositionX": 77.5,
+    "fieldPositionY": 36.8,
+    "fieldPosition2X": 98.4,
+    "fieldPosition2Y": 47.3
+   }
+  },
+  {
+   "sequence": 11,
+   "time": {
+    "value": 920.0,
+    "displayValue": "16'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+   "play": {
+    "id": "56222033",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 920.0,
+     "displayValue": "16'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:15:30Z",
+    "fieldPositionX": 87.8,
+    "fieldPositionY": 62.6
+   }
+  },
+  {
+   "sequence": 12,
+   "time": {
+    "value": 1014.0,
+    "displayValue": "17'"
+   },
+   "text": "Emmanuel Ayaosi (Slavia Prague) wins a free kick in the defensive half.",
+   "play": {
+    "id": "56222758",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Kim Min-Jae (Bayern Munich).",
+    "shortText": "Kim Min-Jae Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1014.0,
+     "displayValue": "17'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Kim Min-Jae"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Emmanuel Dennis Ayaosi"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:17:04Z",
+    "fieldPositionX": 59.8,
+    "fieldPositionY": 40.0
+   }
+  },
+  {
+   "sequence": 13,
+   "time": {
+    "value": 1014.0,
+    "displayValue": "17'"
+   },
+   "text": "Foul by Kim Min-Jae (Bayern Munich).",
+   "play": {
+    "id": "56222758",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Kim Min-Jae (Bayern Munich).",
+    "shortText": "Kim Min-Jae Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1014.0,
+     "displayValue": "17'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Kim Min-Jae"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Emmanuel Dennis Ayaosi"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:17:04Z",
+    "fieldPositionX": 59.8,
+    "fieldPositionY": 40.0
+   }
+  },
+  {
+   "sequence": 14,
+   "time": {
+    "value": 1090.0,
+    "displayValue": "19'"
+   },
+   "text": "Attempt saved. Michael Olise (Bayern Munich) left footed shot from outside the box is saved in the bottom left corner by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich.",
+   "play": {
+    "id": "56222787",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Michael Olise (Bayern Munich) left footed shot from outside the box is saved in the bottom left corner by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich.",
+    "shortText": "Michael Olise Shot On Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1090.0,
+     "displayValue": "19'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:18:20Z",
+    "goalPositionY": 51.9,
+    "fieldPositionX": 76.0,
+    "fieldPositionY": 55.6,
+    "fieldPosition2X": 98.2,
+    "fieldPosition2Y": 48.4
+   }
+  },
+  {
+   "sequence": 15,
+   "time": {
+    "value": 1108.0,
+    "displayValue": "19'"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 1. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Wiktor Nowak.",
+   "play": {
+    "id": "56223036",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 1, Slavia Prague 1. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Wiktor Nowak.",
+    "shortText": "David Jurásek Goal",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1108.0,
+     "displayValue": "19'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Wiktor Nowak"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:18:38Z",
+    "goalPositionY": 47.6,
+    "fieldPositionX": 88.6,
+    "fieldPositionY": 70.1,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 47.6
+   }
+  },
+  {
+   "sequence": 16,
+   "time": {
+    "value": 1436.0,
+    "displayValue": "24'"
+   },
+   "text": "Wiktor Nowak (Slavia Prague) wins a free kick in the defensive half.",
+   "play": {
+    "id": "56224183",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Lennart Karl (Bayern Munich).",
+    "shortText": "Lennart Karl Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1436.0,
+     "displayValue": "24'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Lennart Karl"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Wiktor Nowak"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:24:06Z",
+    "fieldPositionX": 81.5,
+    "fieldPositionY": 33.0
+   }
+  },
+  {
+   "sequence": 17,
+   "time": {
+    "value": 1436.0,
+    "displayValue": "24'"
+   },
+   "text": "Foul by Lennart Karl (Bayern Munich).",
+   "play": {
+    "id": "56224183",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Lennart Karl (Bayern Munich).",
+    "shortText": "Lennart Karl Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1436.0,
+     "displayValue": "24'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Lennart Karl"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Wiktor Nowak"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:24:06Z",
+    "fieldPositionX": 81.5,
+    "fieldPositionY": 33.0
+   }
+  },
+  {
+   "sequence": 18,
+   "time": {
+    "value": 1509.0,
+    "displayValue": "26'"
+   },
+   "text": "Corner, Slavia Prague. Conceded by Aleksandar Pavlovic.",
+   "play": {
+    "id": "56224461",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Slavia Prague. Conceded by Aleksandar Pavlovic.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1509.0,
+     "displayValue": "26'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:25:19Z",
+    "fieldPositionX": 88.8,
+    "fieldPositionY": 90.0
+   }
+  },
+  {
+   "sequence": 19,
+   "time": {
+    "value": 1598.0,
+    "displayValue": "27'"
+   },
+   "text": "Attempt blocked. Michael Olise (Bayern Munich) left footed shot from the right side of the box is blocked. Assisted by Joshua Kimmich.",
+   "play": {
+    "id": "56224796",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Michael Olise (Bayern Munich) left footed shot from the right side of the box is blocked. Assisted by Joshua Kimmich.",
+    "shortText": "Michael Olise Shot Blocked",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 1598.0,
+     "displayValue": "27'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:26:48Z",
+    "goalPositionY": 49.6,
+    "fieldPositionX": 83.6,
+    "fieldPositionY": 27.2,
+    "fieldPosition2X": 85.3,
+    "fieldPosition2Y": 30.3
+   }
+  },
+  {
+   "sequence": 20,
+   "time": {
+    "value": 2165.0,
+    "displayValue": "37'"
+   },
+   "text": "Attempt saved. Luis Díaz (Bayern Munich) right footed shot from outside the box is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Tom Bischof.",
+   "play": {
+    "id": "56226853",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Luis Díaz (Bayern Munich) right footed shot from outside the box is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Tom Bischof.",
+    "shortText": "Luis Díaz Shot On Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2165.0,
+     "displayValue": "37'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Tom Bischof"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:36:15Z",
+    "goalPositionY": 48.9,
+    "fieldPositionX": 73.4,
+    "fieldPositionY": 42.7,
+    "fieldPosition2X": 99.1,
+    "fieldPosition2Y": 49.1
+   }
+  },
+  {
+   "sequence": 21,
+   "time": {
+    "value": 2201.0,
+    "displayValue": "37'"
+   },
+   "text": "Attempt blocked. Luis Díaz (Bayern Munich) right footed shot from the centre of the box is blocked. Assisted by Michael Olise with a cross.",
+   "play": {
+    "id": "56226963",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Luis Díaz (Bayern Munich) right footed shot from the centre of the box is blocked. Assisted by Michael Olise with a cross.",
+    "shortText": "Luis Díaz Shot Blocked",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2201.0,
+     "displayValue": "37'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:36:51Z",
+    "goalPositionY": 49.7,
+    "fieldPositionX": 93.0,
+    "fieldPositionY": 49.5,
+    "fieldPosition2X": 94.0,
+    "fieldPosition2Y": 49.5
+   }
+  },
+  {
+   "sequence": 22,
+   "time": {
+    "value": 2202.0,
+    "displayValue": "37'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Tomás Holes.",
+   "play": {
+    "id": "56226965",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Tomás Holes.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2202.0,
+     "displayValue": "37'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:36:51Z",
+    "fieldPositionX": 94.8,
+    "fieldPositionY": 60.0
+   }
+  },
+  {
+   "sequence": 23,
+   "time": {
+    "value": 2228.0,
+    "displayValue": "38'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+   "play": {
+    "id": "56226968",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2228.0,
+     "displayValue": "38'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:37:18Z",
+    "fieldPositionX": 99.6,
+    "fieldPositionY": 24.8
+   }
+  },
+  {
+   "sequence": 24,
+   "time": {
+    "value": 2282.0,
+    "displayValue": "39'"
+   },
+   "text": "Attempt missed. Dayot Upamecano (Bayern Munich) header from the centre of the box is close, but misses to the right. Assisted by Joshua Kimmich with a cross following a corner.",
+   "play": {
+    "id": "56227088",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Dayot Upamecano (Bayern Munich) header from the centre of the box is close, but misses to the right. Assisted by Joshua Kimmich with a cross following a corner.",
+    "shortText": "Dayot Upamecano Shot Off Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2282.0,
+     "displayValue": "39'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Dayot Upamecano"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:38:12Z",
+    "goalPositionY": 40.3,
+    "fieldPositionX": 94.3,
+    "fieldPositionY": 41.3,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 40.3
+   }
+  },
+  {
+   "sequence": 25,
+   "time": {
+    "value": 2341.0,
+    "displayValue": "40'"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 2. Oskar Kubiak (Slavia Prague) header from the centre of the box to the high centre of the goal. Assisted by David Jurásek with a cross.",
+   "play": {
+    "id": "56227223",
+    "type": {
+     "id": "137",
+     "text": "Goal - Header",
+     "type": "goal---header"
+    },
+    "text": "Goal! Bayern Munich 1, Slavia Prague 2. Oskar Kubiak (Slavia Prague) header from the centre of the box to the high centre of the goal. Assisted by David Jurásek with a cross.",
+    "shortText": "Oskar Kubiak Goal - Header",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2341.0,
+     "displayValue": "40'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Oskar Kubiak"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:39:11Z",
+    "goalPositionY": 51.6,
+    "fieldPositionX": 92.7,
+    "fieldPositionY": 42.3,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 51.6
+   }
+  },
+  {
+   "sequence": 26,
+   "time": {
+    "value": 2585.0,
+    "displayValue": "44'"
+   },
+   "text": "Ange N'Guessan (Slavia Prague) wins a free kick in the defensive half.",
+   "play": {
+    "id": "56227721",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Michael Olise (Bayern Munich).",
+    "shortText": "Michael Olise Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2585.0,
+     "displayValue": "44'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Ange N'Guessan"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:43:15Z",
+    "fieldPositionX": 97.7,
+    "fieldPositionY": 4.6
+   }
+  },
+  {
+   "sequence": 27,
+   "time": {
+    "value": 2585.0,
+    "displayValue": "44'"
+   },
+   "text": "Foul by Michael Olise (Bayern Munich).",
+   "play": {
+    "id": "56227721",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Michael Olise (Bayern Munich).",
+    "shortText": "Michael Olise Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2585.0,
+     "displayValue": "44'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Ange N'Guessan"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:43:15Z",
+    "fieldPositionX": 97.7,
+    "fieldPositionY": 4.6
+   }
+  },
+  {
+   "sequence": 28,
+   "time": {
+    "value": 2693.0,
+    "displayValue": "45'"
+   },
+   "text": "Attempt missed. Luis Díaz (Bayern Munich) header from the centre of the box is close, but misses to the left. Assisted by Joshua Kimmich with a cross.",
+   "play": {
+    "id": "56227945",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Luis Díaz (Bayern Munich) header from the centre of the box is close, but misses to the left. Assisted by Joshua Kimmich with a cross.",
+    "shortText": "Luis Díaz Shot Off Target",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2693.0,
+     "displayValue": "45'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:45:03Z",
+    "goalPositionY": 58.3,
+    "fieldPositionX": 91.4,
+    "fieldPositionY": 49.7,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 58.3
+   }
+  },
+  {
+   "sequence": 29,
+   "time": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "text": "Fourth official has announced 1 minutes of added time."
+  },
+  {
+   "sequence": 30,
+   "time": {
+    "value": 2722.0,
+    "displayValue": "45'+1'"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 3. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Michal Sadílek.",
+   "play": {
+    "id": "56228134",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 1, Slavia Prague 3. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Michal Sadílek.",
+    "shortText": "David Jurásek Goal",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'+1'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Michal Sadílek"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:45:32Z",
+    "goalPositionY": 47.6,
+    "fieldPositionX": 83.4,
+    "fieldPositionY": 68.4,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 47.6
+   }
+  },
+  {
+   "sequence": 31,
+   "time": {
+    "value": 2807.0,
+    "displayValue": "45'+2'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+   "play": {
+    "id": "56228273",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'+2'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T20:46:57Z",
+    "fieldPositionX": 99.8,
+    "fieldPositionY": 32.2
+   }
+  },
+  {
+   "sequence": 32,
+   "time": {
+    "value": 2840.0,
+    "displayValue": "45'+3'"
+   },
+   "text": "First Half ends, Bayern Munich 1, Slavia Prague 3."
+  },
+  {
+   "sequence": 33,
+   "time": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "text": "Second Half begins Bayern Munich 1, Slavia Prague 3.",
+   "play": {
+    "id": "56229849",
+    "type": {
+     "id": "82",
+     "text": "Start 2nd Half",
+     "type": "start-2nd-half"
+    },
+    "text": "Second Half begins Bayern Munich 1, Slavia Prague 3.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:03:25Z"
+   }
+  },
+  {
+   "sequence": 34,
+   "time": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "text": "Substitution, Bayern Munich. Nathaniel Brown replaces Hiroki Ito.",
+   "play": {
+    "id": "56229796",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Bayern Munich. Nathaniel Brown replaces Hiroki Ito.",
+    "shortText": "Nathaniel Brown Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Nathaniel Brown"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Hiroki Ito"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:02:28Z"
+   }
+  },
+  {
+   "sequence": 35,
+   "time": {
+    "value": 2700.0,
+    "displayValue": "45'"
+   },
+   "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Tom Bischof.",
+   "play": {
+    "id": "56229850",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Tom Bischof.",
+    "shortText": "Noah Codjo-Evora Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2700.0,
+     "displayValue": "45'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Noah Codjo-Evora"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Tom Bischof"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:02:28Z"
+   }
+  },
+  {
+   "sequence": 36,
+   "time": {
+    "value": 2936.0,
+    "displayValue": "49'"
+   },
+   "text": "Goal! Bayern Munich 2, Slavia Prague 3. Lennart Karl (Bayern Munich) left footed shot from the centre of the box to the bottom left corner. Assisted by Aleksandar Pavlovic.",
+   "play": {
+    "id": "56230862",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 2, Slavia Prague 3. Lennart Karl (Bayern Munich) left footed shot from the centre of the box to the bottom left corner. Assisted by Aleksandar Pavlovic.",
+    "shortText": "Lennart Karl Goal",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 2936.0,
+     "displayValue": "49'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Lennart Karl"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Aleksandar Pavlovic"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:07:21Z",
+    "goalPositionY": 54.6,
+    "fieldPositionX": 88.0,
+    "fieldPositionY": 46.6,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 54.6
+   }
+  },
+  {
+   "sequence": 37,
+   "time": {
+    "value": 3022.0,
+    "displayValue": "51'"
+   },
+   "text": "Attempt missed. Aleksandar Pavlovic (Bayern Munich) left footed shot from the centre of the box is close, but misses to the right. Assisted by Nathaniel Brown.",
+   "play": {
+    "id": "56231339",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Aleksandar Pavlovic (Bayern Munich) left footed shot from the centre of the box is close, but misses to the right. Assisted by Nathaniel Brown.",
+    "shortText": "Aleksandar Pavlovic Shot Off Tar",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3022.0,
+     "displayValue": "51'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Aleksandar Pavlovic"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Nathaniel Brown"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:08:47Z",
+    "goalPositionY": 43.2,
+    "fieldPositionX": 84.3,
+    "fieldPositionY": 58.4,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 43.2
+   }
+  },
+  {
+   "sequence": 38,
+   "time": {
+    "value": 3059.0,
+    "displayValue": "51'"
+   },
+   "text": "Offside, Bayern Munich. Michael Olise is caught offside.",
+   "play": {
+    "id": "56231349",
+    "type": {
+     "id": "68",
+     "text": "Offside",
+     "type": "offside"
+    },
+    "text": "Offside, Bayern Munich. Michael Olise is caught offside.",
+    "shortText": "Kim Min-Jae Offside",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3059.0,
+     "displayValue": "51'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Kim Min-Jae"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:09:24Z",
+    "fieldPositionX": 36.5,
+    "fieldPositionY": 59.1,
+    "fieldPosition2X": 74.8,
+    "fieldPosition2Y": 31.9
+   }
+  },
+  {
+   "sequence": 39,
+   "time": {
+    "value": 3345.0,
+    "displayValue": "56'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+   "play": {
+    "id": "56232359",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Ange N'Guessan.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3345.0,
+     "displayValue": "56'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:14:10Z",
+    "fieldPositionX": 99.4,
+    "fieldPositionY": 59.2
+   }
+  },
+  {
+   "sequence": 40,
+   "time": {
+    "value": 3512.0,
+    "displayValue": "59'"
+   },
+   "text": "Attempt blocked. Joshua Kimmich (Bayern Munich) right footed shot from the right side of the box is blocked. Assisted by Luis Díaz.",
+   "play": {
+    "id": "56232997",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Joshua Kimmich (Bayern Munich) right footed shot from the right side of the box is blocked. Assisted by Luis Díaz.",
+    "shortText": "Joshua Kimmich Shot Blocked",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3512.0,
+     "displayValue": "59'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:16:57Z",
+    "goalPositionY": 49.9,
+    "fieldPositionX": 88.0,
+    "fieldPositionY": 36.0,
+    "fieldPosition2X": 89.0,
+    "fieldPosition2Y": 37.2
+   }
+  },
+  {
+   "sequence": 41,
+   "time": {
+    "value": 3515.0,
+    "displayValue": "59'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Michal Sadílek.",
+   "play": {
+    "id": "56233310",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Michal Sadílek.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3515.0,
+     "displayValue": "59'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:17:00Z",
+    "fieldPositionX": 89.8,
+    "fieldPositionY": 59.4
+   }
+  },
+  {
+   "sequence": 42,
+   "time": {
+    "value": 3795.0,
+    "displayValue": "64'"
+   },
+   "text": "Goal! Bayern Munich 2, Slavia Prague 4. Oskar Kubiak (Slavia Prague) left footed shot from the centre of the box to the bottom right corner. Assisted by David Jurásek with a cross following a fast break.",
+   "play": {
+    "id": "56234057",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 2, Slavia Prague 4. Oskar Kubiak (Slavia Prague) left footed shot from the centre of the box to the bottom right corner. Assisted by David Jurásek with a cross following a fast break.",
+    "shortText": "Oskar Kubiak Goal",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3795.0,
+     "displayValue": "64'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Oskar Kubiak"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:21:41Z",
+    "goalPositionY": 46.0,
+    "fieldPositionX": 92.0,
+    "fieldPositionY": 53.0,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 46.0
+   }
+  },
+  {
+   "sequence": 43,
+   "time": {
+    "value": 3982.0,
+    "displayValue": "67'"
+   },
+   "text": "Substitution, Slavia Prague. Pavel Kacor replaces Oskar Kubiak.",
+   "play": {
+    "id": "56234717",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Slavia Prague. Pavel Kacor replaces Oskar Kubiak.",
+    "shortText": "Pavel Kacor Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3982.0,
+     "displayValue": "67'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Pavel Kacor"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Oskar Kubiak"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:24:48Z"
+   }
+  },
+  {
+   "sequence": 44,
+   "time": {
+    "value": 3994.0,
+    "displayValue": "67'"
+   },
+   "text": "Substitution, Slavia Prague. Mikulás Konecny replaces Tomás Vlcek.",
+   "play": {
+    "id": "56235026",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Slavia Prague. Mikulás Konecny replaces Tomás Vlcek.",
+    "shortText": "Mikulás Konecny Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 3994.0,
+     "displayValue": "67'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Mikulás Konecny"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Tomás Vlcek"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:25:00Z"
+   }
+  },
+  {
+   "sequence": 45,
+   "time": {
+    "value": 4099.0,
+    "displayValue": "69'"
+   },
+   "text": "Attempt missed. Luis Díaz (Bayern Munich) header from the centre of the box is just a bit too high. Assisted by Joshua Kimmich with a cross.",
+   "play": {
+    "id": "56235111",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Luis Díaz (Bayern Munich) header from the centre of the box is just a bit too high. Assisted by Joshua Kimmich with a cross.",
+    "shortText": "Luis Díaz Shot Off Target",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4099.0,
+     "displayValue": "69'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Luis Díaz"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:26:44Z",
+    "goalPositionY": 49.4,
+    "fieldPositionX": 92.9,
+    "fieldPositionY": 54.4,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 49.4
+   }
+  },
+  {
+   "sequence": 46,
+   "time": {
+    "value": 4122.0,
+    "displayValue": "69'"
+   },
+   "text": "Substitution, Bayern Munich. Alphonso Davies replaces Josip Stanisic.",
+   "play": {
+    "id": "56235366",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Bayern Munich. Alphonso Davies replaces Josip Stanisic.",
+    "shortText": "Alphonso Davies Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4122.0,
+     "displayValue": "69'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Alphonso Davies"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Josip Stanisic"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:27:07Z"
+   }
+  },
+  {
+   "sequence": 47,
+   "time": {
+    "value": 4380.0,
+    "displayValue": "73'"
+   },
+   "text": "Attempt saved. Nathaniel Brown (Bayern Munich) right footed shot from a difficult angle on the right is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Michael Olise.",
+   "play": {
+    "id": "56236071",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Nathaniel Brown (Bayern Munich) right footed shot from a difficult angle on the right is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Michael Olise.",
+    "shortText": "Nathaniel Brown Shot On Target",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4380.0,
+     "displayValue": "73'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Nathaniel Brown"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:31:25Z",
+    "goalPositionY": 49.7,
+    "fieldPositionX": 94.8,
+    "fieldPositionY": 33.6,
+    "fieldPosition2X": 99.4,
+    "fieldPosition2Y": 46.0
+   }
+  },
+  {
+   "sequence": 48,
+   "time": {
+    "value": 4385.0,
+    "displayValue": "74'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+   "play": {
+    "id": "56236288",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Jakub Markovic.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4385.0,
+     "displayValue": "74'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:31:31Z",
+    "fieldPositionX": 94.3,
+    "fieldPositionY": 47.9
+   }
+  },
+  {
+   "sequence": 49,
+   "time": {
+    "value": 4461.0,
+    "displayValue": "75'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Mikulás Konecny.",
+   "play": {
+    "id": "56236312",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Mikulás Konecny.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4461.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:32:46Z",
+    "fieldPositionX": 93.6,
+    "fieldPositionY": 22.4
+   }
+  },
+  {
+   "sequence": 50,
+   "time": {
+    "value": 4483.0,
+    "displayValue": "75'"
+   },
+   "text": "Attempt saved. Kim Min-Jae (Bayern Munich) header from the right side of the six yard box is saved in the bottom right corner by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich with a cross.",
+   "play": {
+    "id": "56236535",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Kim Min-Jae (Bayern Munich) header from the right side of the six yard box is saved in the bottom right corner by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich with a cross.",
+    "shortText": "Kim Min-Jae Shot On Target",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4483.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Kim Min-Jae"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:33:09Z",
+    "goalPositionY": 47.5,
+    "fieldPositionX": 95.1,
+    "fieldPositionY": 42.4,
+    "fieldPosition2X": 99.1,
+    "fieldPosition2Y": 46.6
+   }
+  },
+  {
+   "sequence": 51,
+   "time": {
+    "value": 4499.0,
+    "displayValue": "75'"
+   },
+   "text": "Attempt blocked. Dayot Upamecano (Bayern Munich) right footed shot from outside the box is blocked. Assisted by Aleksandar Pavlovic.",
+   "play": {
+    "id": "56236542",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Dayot Upamecano (Bayern Munich) right footed shot from outside the box is blocked. Assisted by Aleksandar Pavlovic.",
+    "shortText": "Dayot Upamecano Shot Blocked",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4499.0,
+     "displayValue": "75'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Dayot Upamecano"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Aleksandar Pavlovic"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:33:24Z",
+    "goalPositionY": 50.8,
+    "fieldPositionX": 75.8,
+    "fieldPositionY": 53.0,
+    "fieldPosition2X": 79.0,
+    "fieldPosition2Y": 52.7
+   }
+  },
+  {
+   "sequence": 52,
+   "time": {
+    "value": 4502.0,
+    "displayValue": "76'"
+   },
+   "text": "Corner, Bayern Munich. Conceded by Pavel Kacor.",
+   "play": {
+    "id": "56236544",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, Bayern Munich. Conceded by Pavel Kacor.",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4502.0,
+     "displayValue": "76'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:33:28Z",
+    "fieldPositionX": 85.8,
+    "fieldPositionY": 54.8
+   }
+  },
+  {
+   "sequence": 53,
+   "time": {
+    "value": 4541.0,
+    "displayValue": "76'"
+   },
+   "text": "Goal! Bayern Munich 3, Slavia Prague 4. Michael Olise (Bayern Munich) left footed shot from outside the box to the top left corner. Assisted by Joshua Kimmich following a corner.Goal confirmed following VAR Review.",
+   "play": {
+    "id": "56236650",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 3, Slavia Prague 4. Michael Olise (Bayern Munich) left footed shot from outside the box to the top left corner. Assisted by Joshua Kimmich following a corner.Goal confirmed following VAR Review.",
+    "shortText": "Michael Olise Goal",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4541.0,
+     "displayValue": "76'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:34:07Z",
+    "goalPositionY": 52.8,
+    "fieldPositionX": 79.1,
+    "fieldPositionY": 39.1,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 52.8
+   }
+  },
+  {
+   "sequence": 54,
+   "time": {
+    "value": 4658.0,
+    "displayValue": "78'"
+   },
+   "text": "Goal! Bayern Munich 3, Slavia Prague 5. Mubarak Suleiman (Slavia Prague) left footed shot from the centre of the box to the bottom left corner. Assisted by Emmanuel Ayaosi.",
+   "play": {
+    "id": "56237036",
+    "type": {
+     "id": "70",
+     "text": "Goal",
+     "type": "goal"
+    },
+    "text": "Goal! Bayern Munich 3, Slavia Prague 5. Mubarak Suleiman (Slavia Prague) left footed shot from the centre of the box to the bottom left corner. Assisted by Emmanuel Ayaosi.",
+    "shortText": "Mubarak Suleiman Goal",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4658.0,
+     "displayValue": "78'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Mubarak Suleiman"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Emmanuel Dennis Ayaosi"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:36:03Z",
+    "goalPositionY": 52.6,
+    "fieldPositionX": 85.9,
+    "fieldPositionY": 54.2,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 52.6
+   }
+  },
+  {
+   "sequence": 55,
+   "time": {
+    "value": 4773.0,
+    "displayValue": "80'"
+   },
+   "text": "Attempt saved. Aleksandar Pavlovic (Bayern Munich) left footed shot from outside the box is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich.",
+   "play": {
+    "id": "56237405",
+    "type": {
+     "id": "106",
+     "text": "Shot On Target",
+     "type": "shot-on-target"
+    },
+    "text": "Attempt saved. Aleksandar Pavlovic (Bayern Munich) left footed shot from outside the box is saved in the centre of the goal by Jakub Markovic (Slavia Prague). Assisted by Joshua Kimmich.",
+    "shortText": "Aleksandar Pavlovic Shot On Targ",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4773.0,
+     "displayValue": "80'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Aleksandar Pavlovic"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Kimmich"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:37:58Z",
+    "goalPositionY": 48.4,
+    "fieldPositionX": 75.1,
+    "fieldPositionY": 73.2,
+    "fieldPosition2X": 97.6,
+    "fieldPosition2Y": 51.6
+   }
+  },
+  {
+   "sequence": 56,
+   "time": {
+    "value": 4834.0,
+    "displayValue": "81'"
+   },
+   "text": "Attempt missed. Michael Olise (Bayern Munich) left footed shot from the right side of the box is just a bit too high. Assisted by Nathaniel Brown.",
+   "play": {
+    "id": "56237466",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Michael Olise (Bayern Munich) left footed shot from the right side of the box is just a bit too high. Assisted by Nathaniel Brown.",
+    "shortText": "Michael Olise Shot Off Target",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4834.0,
+     "displayValue": "81'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Nathaniel Brown"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:38:59Z",
+    "goalPositionY": 51.8,
+    "fieldPositionX": 85.9,
+    "fieldPositionY": 31.7,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 51.8
+   }
+  },
+  {
+   "sequence": 57,
+   "time": {
+    "value": 4928.0,
+    "displayValue": "83'"
+   },
+   "text": "Handball by Michael Olise (Bayern Munich).",
+   "play": {
+    "id": "56237931",
+    "type": {
+     "id": "122",
+     "text": "Handball",
+     "type": "handball"
+    },
+    "text": "Handball by Michael Olise (Bayern Munich).",
+    "shortText": "Michael Olise Handball",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4928.0,
+     "displayValue": "83'"
+    },
+    "team": {
+     "displayName": "Bayern Munich"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Michael Olise"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:40:33Z",
+    "fieldPositionX": 81.0,
+    "fieldPositionY": 50.1
+   }
+  },
+  {
+   "sequence": 58,
+   "time": {
+    "value": 5092.0,
+    "displayValue": "85'"
+   },
+   "text": "Attempt missed. David Jurásek (Slavia Prague) left footed shot from long range on the left is high and wide to the left. Assisted by Emmanuel Ayaosi following a fast break.",
+   "play": {
+    "id": "56238212",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. David Jurásek (Slavia Prague) left footed shot from long range on the left is high and wide to the left. Assisted by Emmanuel Ayaosi following a fast break.",
+    "shortText": "David Jurásek Shot Off Target",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5092.0,
+     "displayValue": "85'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Emmanuel Dennis Ayaosi"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:43:17Z",
+    "goalPositionY": 64.5,
+    "fieldPositionX": 69.7,
+    "fieldPositionY": 95.8,
+    "fieldPosition2X": 100.0,
+    "fieldPosition2Y": 64.5
+   }
+  },
+  {
+   "sequence": 59,
+   "time": {
+    "value": 5106.0,
+    "displayValue": "86'"
+   },
+   "text": "Substitution, Slavia Prague. Samuel Isife replaces David Jurásek.",
+   "play": {
+    "id": "56238260",
+    "type": {
+     "id": "76",
+     "text": "Substitution",
+     "type": "substitution"
+    },
+    "text": "Substitution, Slavia Prague. Samuel Isife replaces David Jurásek.",
+    "shortText": "Samuel Isife Substitution",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 5106.0,
+     "displayValue": "86'"
+    },
+    "team": {
+     "displayName": "Slavia Prague"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Samuel Isife"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "David Jurásek"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-08T21:43:32Z"
+   }
+  }
+ ],
+ "keyEvents_ornek": [
+  {
+   "id": "56218430",
+   "type": {
+    "id": "80",
+    "text": "Kickoff",
+    "type": "kickoff"
+   },
+   "text": "First Half begins.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "scoringPlay": false,
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:00:09Z",
+   "shootout": false
+  },
+  {
+   "id": "56219409",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 0. Hiroki Ito (Bayern Munich) left footed shot from the left side of the box to the centre of the goal. Assisted by Aleksandar Pavlovic with a through ball.",
+   "shortText": "Hiroki Ito Goal",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 253.0,
+    "displayValue": "5'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "132",
+    "displayName": "Bayern Munich"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "97111",
+      "displayName": "Hiroki Ito"
+     }
+    },
+    {
+     "athlete": {
+      "id": "359370",
+      "displayName": "Aleksandar Pavlovic"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:04:23Z",
+   "shootout": false,
+   "goalPositionY": 51.1,
+   "fieldPositionX": 90.9,
+   "fieldPositionY": 64.2,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 51.1
+  },
+  {
+   "id": "56223036",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 1. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Wiktor Nowak.",
+   "shortText": "David Jurásek Goal",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1108.0,
+    "displayValue": "19'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "494",
+    "displayName": "Slavia Prague"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "335996",
+      "displayName": "David Jurásek"
+     }
+    },
+    {
+     "athlete": {
+      "id": "410093",
+      "displayName": "Wiktor Nowak"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:18:38Z",
+   "shootout": false,
+   "goalPositionY": 47.6,
+   "fieldPositionX": 88.6,
+   "fieldPositionY": 70.1,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 47.6
+  },
+  {
+   "id": "56227223",
+   "type": {
+    "id": "137",
+    "text": "Goal - Header",
+    "type": "goal---header"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 2. Oskar Kubiak (Slavia Prague) header from the centre of the box to the high centre of the goal. Assisted by David Jurásek with a cross.",
+   "shortText": "Oskar Kubiak Goal - Header",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2341.0,
+    "displayValue": "40'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "494",
+    "displayName": "Slavia Prague"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3099524",
+      "displayName": "Oskar Kubiak"
+     }
+    },
+    {
+     "athlete": {
+      "id": "335996",
+      "displayName": "David Jurásek"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:39:11Z",
+   "shootout": false,
+   "goalPositionY": 51.6,
+   "fieldPositionX": 92.7,
+   "fieldPositionY": 42.3,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 51.6
+  },
+  {
+   "id": "56227600",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2492.0,
+    "displayValue": "42'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "132",
+    "displayName": "Bayern Munich"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:41:43Z",
+   "shootout": false
+  },
+  {
+   "id": "56227602",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2502.0,
+    "displayValue": "42'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "132",
+    "displayName": "Bayern Munich"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:41:52Z",
+   "shootout": false
+  },
+  {
+   "id": "56228134",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Bayern Munich 1, Slavia Prague 3. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Michal Sadílek.",
+   "shortText": "David Jurásek Goal",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2700.0,
+    "displayValue": "45'+1'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "494",
+    "displayName": "Slavia Prague"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "335996",
+      "displayName": "David Jurásek"
+     }
+    },
+    {
+     "athlete": {
+      "id": "249525",
+      "displayName": "Michal Sadílek"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:45:32Z",
+   "shootout": false,
+   "goalPositionY": 47.6,
+   "fieldPositionX": 83.4,
+   "fieldPositionY": 68.4,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 47.6
+  },
+  {
+   "id": "56228280",
+   "type": {
+    "id": "81",
+    "text": "Halftime",
+    "type": "halftime"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2700.0,
+    "displayValue": "45'+3'"
+   },
+   "scoringPlay": false,
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-08T20:47:31Z",
+   "shootout": false
+  }
+ ],
+ "pickcenter": [
+  {
+   "overUnder": 4.5,
+   "overOdds": 125.0,
+   "underOdds": -155.0,
+   "awayTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": 1500,
+    "spreadOdds": -120.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/uefa.champions/seasons/2026/teams/494?lang=en&region=us"
+    },
+    "teamId": "494",
+    "favoriteAtOpen": false
+   },
+   "homeTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": -700,
+    "spreadOdds": -115.0,
+    "team": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/uefa.champions/seasons/2026/teams/132?lang=en&region=us"
+    },
+    "teamId": "132",
+    "favoriteAtOpen": true
+   },
+   "drawOdds": {
+    "moneyLine": 800.0
+   }
+  }
+ ],
+ "superlig_yorum": 16,
+ "superlig_mac": "Erzurum BB at Caykur Rizespor"
+}

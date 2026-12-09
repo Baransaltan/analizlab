@@ -15,6 +15,7 @@ G=np.arange(13);FACT=np.array([math.factorial(int(k)) for k in G]);T=np.add.oute
 def gp(x,z=.94):
     p=np.exp(-x)*x**G/FACT;p/=p.sum();q=p.copy();q[0]*=z;q[1:]*=(1-q[0])/p[1:].sum();return q
 def dec(ml):
+    if isinstance(ml,str): ml=ml.replace('EVEN','+100').replace('even','+100')
     try: ml=float(ml)
     except: return None
     return 1+ml/100 if ml>0 else 1+100/abs(ml) if ml<0 else None
@@ -67,10 +68,20 @@ for lg,ad in LIGLER.items():
                 if not od:
                     sm=get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/summary?event={ev["id"]}') or {};od=(sm.get('pickcenter') or sm.get('odds') or [None])[0]
                 if od:
-                    h=dec((od.get('homeTeamOdds') or {}).get('moneyLine'));a_=dec((od.get('awayTeamOdds') or {}).get('moneyLine'));d=dec((od.get('drawOdds') or {}).get('moneyLine'))
+                    def ml(side):
+                        v=(od.get(side+'TeamOdds') or {}).get('moneyLine') if side!='draw' else (od.get('drawOdds') or {}).get('moneyLine')
+                        if v is None:
+                            x=((od.get('moneyline') or {}).get(side) or {});v=(x.get('close') or x.get('open') or {}).get('odds')
+                        return dec(v)
+                    def tot(side):
+                        v=od.get(side+'Odds')
+                        if v is None:
+                            x=((od.get('total') or {}).get(side) or {});v=(x.get('close') or x.get('open') or {}).get('odds')
+                        return dec(v)
+                    h,a_,d=ml('home'),ml('away'),ml('draw')
                     if h and a_ and d:
-                        try: e['l']=lam_from(h,d,a_,od.get('overUnder'),dec(od.get('overOdds')),dec(od.get('underOdds')));e['kaynak']='ESPN oranı'
-                        except Exception: pass
+                        try: e['l']=lam_from(h,d,a_,od.get('overUnder'),tot('over'),tot('under'));e['kaynak']='ESPN oranı'
+                        except Exception as ex: e['hata']=str(ex)[:100]
             if e['l']: out[ev['id']]=e;yeni+=1
             else: TANI.setdefault(lg,[]).append({'mac':e['ev']+' - '+e['dep'],'scoreboard_odds':bool(c.get('odds')),'odds_ornek':json.dumps((c.get('odds') or [None])[0],ensure_ascii=False)[:2500]})
 json.dump(out,open(OUT,'w'),ensure_ascii=False);json.dump(TANI,open('af/canli_tani.json','w'),ensure_ascii=False,indent=1);print('kayıt',len(out),'güncellenen',yeni)

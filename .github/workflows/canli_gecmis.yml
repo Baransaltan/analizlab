@@ -1,0 +1,18 @@
+name: Canli motor gecmis veri
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/canli_gecmis.py','.github/workflows/canli_gecmis.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/canli_gecmis.py
+      - run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add af/canli_gecmis.json; git commit -m "Canli motor gecmis veri" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

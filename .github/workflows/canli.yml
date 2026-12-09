@@ -1,0 +1,21 @@
+name: Canli motor - mac oncesi beklentiler
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/canli_lam.py','.github/workflows/canli.yml']
+permissions:
+  contents: write
+concurrency: { group: canli, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - run: python3 tools/canli_lam.py
+      - run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add af/canli_lam.json; git commit -m "Canli motor: mac oncesi beklentiler" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

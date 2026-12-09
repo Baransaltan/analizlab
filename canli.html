@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canlı Motor</title>
+<style>
+/* VOICE: sakin, işlevsel canlı panel · IDEA: maç takip ekranı · PICTURE: canlı maç kartları · COLOUR: koyu saha yeşili + beyaz + sarı vurgu · TYPE: Inter */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0d1612);--card:light-dark(#fff,#13211b);--ink:light-dark(#10201a,#e8f0ea);--dim:light-dark(#5b6b63,#8fa59a);--line:light-dark(#dfe6e1,#223a2f);--ok:light-dark(#0f7a43,#3fd17f);--acc:light-dark(#b7791f,#f6c443);--bad:light-dark(#b42318,#ff7b6b)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,14px)}
+h1{font-size:22px;margin:0;line-height:1.1}.st{font-size:12.5px;color:var(--dim);margin-top:4px}
+main{max-width:860px;margin:0 auto;padding:12px max(4vw,12px) 60px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--dim)}.live{color:var(--bad);font-weight:700}
+.sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0 4px}.sc b{font-size:28px;text-align:center;white-space:nowrap}
+.sc span{font-weight:600;font-size:15px}.sc span:last-child{text-align:right}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.2em;gap:8px;align-items:center;font-size:12.5px;margin:3px 0}.bar i{font-style:normal;text-align:center;color:var(--dim)}
+.bar span{text-align:right;font-variant-numeric:tabular-nums}.bar span:last-child{text-align:left}
+.ok{color:var(--ok)}.hot{color:var(--acc);font-weight:700}
+.oku{font-size:13px;margin:8px 0;padding:8px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:4px}
+.r{display:grid;grid-template-columns:1fr auto 3.4em;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}.r b{font-variant-numeric:tabular-nums}.r i{font-style:normal;color:var(--dim);text-align:right;font-size:12.5px}
+h3{font-size:13px;margin:12px 0 2px;color:var(--dim);font-weight:600}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;margin-top:8px}
+.note{font-size:12.5px;color:var(--dim)}button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+.up{font-size:13px;display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<header><h1>Canlı Motor</h1><div class="st" id="st">Canlı maçlar yükleniyor…</div></header>
+<main>
+<div id="live"></div>
+<section class="c" id="upc" hidden><h3>Bugün başlayacaklar</h3><div id="upl"></div></section>
+<p class="note">Maç öncesi beklenti: simülasyondaki maçlarda kendi modelimiz (piyasa oranları %90 + istatistik %10), diğerlerinde ESPN'in maç öncesi oranı. Canlı veri ESPN'den, her 60 saniyede kendiliğinden yenilenir. Canlı kurallar deneme sürümüdür; yüzdeler yaklaşık okunmalı. Öneriler yalnızca %72–97 arası ve her türde en zor çizgi.</p>
+</main>
+<script>
+{
+const LIG={'uefa.champions':'Şampiyonlar Ligi','uefa.europa':'Avrupa Ligi','uefa.europa.conf':'Konferans Ligi','tur.1':'Süper Lig','eng.1':'Premier Lig','eng.2':'Championship','eng.3':'League One','eng.4':'League Two','eng.5':'National League','ger.1':'Bundesliga','ger.2':'2. Bundesliga','ita.1':'Serie A','ita.2':'Serie B','esp.1':'La Liga','esp.2':'La Liga 2','fra.1':'Ligue 1','fra.2':'Ligue 2','ned.1':'Eredivisie','por.1':'Portekiz','sco.1':'İskoçya','bel.1':'Belçika','gre.1':'Yunanistan'};
+const API='https://site.api.espn.com/apis/site/v2/sports/soccer/',LAM='https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/canli_lam.json';
+const CM={DK:95,N0:60,N0C:45,GS:.15,RO:.67,RP:1.25};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pz=(l,n)=>{const a=[];let p=Math.exp(-l);for(let k=0;k<n;k++){a.push(p);p=p*l/(k+1)}return a};
+const carp=(g,bek,t,n0)=>{if(t<=0)return 1;const r=bek/CM.DK,p=(g+r*n0)/(t+n0);return Math.min(2.2,Math.max(.5,p/r))};
+function motor(l,t,sk,sot,kor,kr,kb0){t=Math.max(0,Math.min(t,CM.DK));const kal=Math.max(0,(CM.DK-t)/CM.DK),d=sk[0]-sk[1],s=Math.sign(d);
+ const sb=[1.03+2.43*l[0],1.03+2.43*l[1]],kb=kb0||[1.86+2.25*l[0],1.86+2.25*l[1]],m=[0,1].map(i=>carp(sot[i],sb[i],t,CM.N0));
+ const lr=[0,1].map(i=>l[i]*kal*(.2+.8*m[i]));lr[0]*=1-CM.GS*s;lr[1]*=1+CM.GS*s;for(const i of[0,1])lr[i]*=Math.pow(CM.RO,kr[i])*Math.pow(CM.RP,kr[1-i]);
+ const a=pz(lr[0],16),b=pz(lr[1],16),ms=[0,0,0],ust={},tot=sk[0]+sk[1],lines=[.5,1.5,2.5,3.5,4.5,5.5].filter(x=>x>tot);lines.forEach(x=>ust[x]=0);
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){const p=a[i]*b[j],dd=d+i-j;ms[dd>0?0:dd===0?1:2]+=p;for(const x of lines)if(tot+i+j>x)ust[x]+=p}
+ const gv=1-a[0]*b[0],o={lr,m,ms,gv,ust,sb,kb,sir:[gv*lr[0]/Math.max(1e-9,lr[0]+lr[1]),gv*lr[1]/Math.max(1e-9,lr[0]+lr[1])]};
+ if(!(sk[0]>0&&sk[1]>0))o.kg=(sk[0]>0?1:1-a[0])*(sk[1]>0?1:1-b[0]);
+ const mc=[0,1].map(i=>carp(kor[i],kb[i],t,CM.N0C)),cr=[0,1].map(i=>kb[i]*kal*mc[i]*(1+.1*(i===0?-s:s))),cur=kor[0]+kor[1],ct=pz(cr[0]+cr[1],40);o.mc=mc;o.cr=cr;o.kust={};
+ for(let x=6.5;x<16;x++)if(cur<x){let p=0;for(let k=0;k<40;k++)if(cur+k>x)p+=ct[k];o.kust[x]=p}return o}
+function oner(o,ev,dp){const c=[[`${ev} kazanır`,o.ms[0]],['Berabere',o.ms[1]],[`${dp} kazanır`,o.ms[2]],[`${ev} kaybetmez (1X)`,o.ms[0]+o.ms[1]],[`${dp} kaybetmez (X2)`,o.ms[2]+o.ms[1]]];
+ for(const[x,p]of Object.entries(o.ust))c.push([`Toplam gol ${x} Üst`,p],[`Toplam gol ${x} Alt`,1-p]);if(o.kg!=null)c.push(['KG Var',o.kg],['KG Yok',1-o.kg]);
+ for(const[x,p]of Object.entries(o.kust))c.push([`Korner ${x} Üst`,p],[`Korner ${x} Alt`,1-p]);
+ const best={};for(const[l,p]of c){if(p<.72||p>.97)continue;const f=l.split(' ')[0]+(/Üst/.test(l)?' Üst':/Alt/.test(l)?' Alt':l);if(!best[f]||p<best[f][1])best[f]=[l,p]}return Object.values(best).sort((x,y)=>y[1]-x[1])}
+const P=p=>Math.round(p*100),f1=v=>v.toFixed(1);
+const row=(t,p,ok)=>`<div class="r${ok?' ok':''}"><span>${esc(t)}</span><b>%${P(p)}</b><i>${(1/Math.max(p,.01)).toFixed(2)}</i></div>`;
+const kisa=x=>{const w=String(x).split(' ').filter(y=>!/^(FC|SK|AC|US|SS|SSC|CD|RC|RCD|SC|AFC|TSG|KAA|FK|PFC|NK|KKS|SL|HNK|KF|AS|OGC|SD|UD|CF|VfB|VfL|SV|BC)$/.test(y));return w[0]==='Real'&&w[1]?w[0]+' '+w[1]:(w[0]||x)};
+async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+let LAMD={},LIVE=[],UPC=[],SUMS={};
+function dakika(st){const n=st.type&&st.type.name;if(n==='STATUS_HALFTIME')return 45;const m=String(st.displayClock||'').match(/(\d+)(?:'?\+(\d+))?/);if(m)return Math.min(95,+m[1]+(+m[2]||0));return st.period===2?60:20}
+function istat(sum,hid){const out={0:{},1:{}};for(const t of(sum.boxscore&&sum.boxscore.teams)||[]){const i=String(t.team&&t.team.id)===String(hid)?0:1;for(const s of t.statistics||[])out[i][s.name]=+s.displayValue||0}return out}
+async function scoreboards(){const now=Date.now();LIVE=[];UPC=[];
+ await Promise.all(Object.keys(LIG).map(async lg=>{try{const d=await j(API+lg+'/scoreboard');for(const ev of d.events||[]){const c=ev.competitions[0],st=c.status.type.state,h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');
+  const e={id:ev.id,lg,lig:LIG[lg],t:ev.date,ev:h.team.displayName,dep:a.team.displayName,hid:h.team.id,sk:[+h.score||0,+a.score||0],st:c.status};
+  if(st==='in')LIVE.push(e);else if(st==='pre'&&new Date(ev.date)-now<14*3600e3)UPC.push(e)}}catch(e){}}));
+ LIVE.sort((a,b)=>a.t.localeCompare(b.t));UPC.sort((a,b)=>a.t.localeCompare(b.t))}
+async function guncelle(){const st=document.getElementById('st');
+ try{LAMD=await j(LAM+'?t='+Math.floor(Date.now()/6e5))}catch(e){}
+ await scoreboards();
+ await Promise.all(LIVE.map(async e=>{try{SUMS[e.id]=await j(API+e.lg+'/summary?event='+e.id)}catch(x){}}));
+ ciz();st.textContent=`${LIVE.length} canlı maç · son güncelleme ${new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',second:'2-digit'})} · her 60 sn yenilenir`}
+function ciz(){const L=document.getElementById('live');
+ if(!LIVE.length)L.innerHTML='<section class="c"><b>Şu an canlı maç yok.</b><p class="note">Takip edilen ligler: Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, Süper Lig ve simülasyondaki 19 lig. Maç başlayınca kart burada kendiliğinden açılır.</p></section>';
+ else L.innerHTML=LIVE.map(kart).join('');
+ const u=document.getElementById('upc');u.hidden=!UPC.length;document.getElementById('upl').innerHTML=UPC.slice(0,25).map(e=>`<div class="up"><span>${esc(new Date(e.t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}))} · ${esc(e.ev)} – ${esc(e.dep)}</span><span class="note">${esc(e.lig)}${LAMD[e.id]?' · hazır':''}</span></div>`).join('')}
+function kart(e){const S=SUMS[e.id]||{},hc=S.header&&S.header.competitions&&S.header.competitions[0],st=hc?hc.status:e.st,t=dakika(st);
+ let sk=e.sk;if(hc){const h=hc.competitors.find(x=>x.homeAway==='home'),a=hc.competitors.find(x=>x.homeAway==='away');sk=[+h.score||0,+a.score||0]}
+ const I=istat(S,e.hid),g=(i,k)=>I[i][k]||0,sot=[g(0,'shotsOnTarget'),g(1,'shotsOnTarget')],sh=[g(0,'totalShots'),g(1,'totalShots')],kor=[g(0,'wonCorners'),g(1,'wonCorners')],kr=[g(0,'redCards'),g(1,'redCards')],pos=[g(0,'possessionPct'),g(1,'possessionPct')];
+ const LM=LAMD[e.id];let l=LM&&LM.l,kayn=LM&&LM.kaynak;if(!l){l=[1.45,1.15];kayn='lig ortalaması (maç öncesi kayıt yok)'}
+ const o=motor(l,t,sk,sot,kor,kr,LM&&LM.kor),ev=kisa(e.ev),dp=kisa(e.dep),by=x=>t/CM.DK*x,oku=[];
+ for(const[i,ad]of[[0,ev],[1,dp]]){const se=by(o.sb[i]),ke=by(o.kb[i]);if(t>=10){
+  if(sot[i]>=se*1.6&&sot[i]-se>=1.5)oku.push(`${ad} isabetli şutta beklentinin üstünde (${sot[i]}, beklenen ${f1(se)}) — gol temposu yükseltildi.`);
+  else if(sot[i]<=se*.5&&se-sot[i]>=1.5)oku.push(`${ad} isabetli şutta beklentinin altında (${sot[i]}, beklenen ${f1(se)}) — gol temposu düşürüldü.`);
+  if(kor[i]>=ke*1.6&&kor[i]-ke>=2)oku.push(`${ad} kornerde baskılı (${kor[i]}, beklenen ${f1(ke)}).`)}}
+ if(kr[0]||kr[1])oku.push(`Kırmızı kart: ${ev} ${kr[0]}, ${dp} ${kr[1]}.`);
+ const on=oner(o,ev,dp),bar=(a,b,lab,hot)=>`<div class="bar"><span class="${hot===0?'hot':''}">${a}</span><i>${lab}</i><span class="${hot===1?'hot':''}">${b}</span></div>`;
+ const hotS=sot[0]-by(o.sb[0])>sot[1]-by(o.sb[1])+1.5?0:sot[1]-by(o.sb[1])>sot[0]-by(o.sb[0])+1.5?1:-1;
+ return `<section class="c"><div class="top"><span>${esc(e.lig)}</span><span class="live">${esc(st.type&&st.type.name==='STATUS_HALFTIME'?'Devre arası':(st.displayClock||'')+' ')}</span></div>
+ <div class="sc"><span>${esc(e.ev)}</span><b>${sk[0]} – ${sk[1]}</b><span>${esc(e.dep)}</span></div>
+ ${bar(sot[0],sot[1],'İsabetli',hotS)}${bar(sh[0],sh[1],'Şut',-1)}${bar(kor[0],kor[1],'Korner',-1)}${pos[0]?bar('%'+pos[0],'%'+pos[1],'Top',-1):''}
+ <p class="note">Maç öncesi beklenti ${f1(l[0])} – ${f1(l[1])} gol (${esc(kayn)}) · kalan sürede ${f1(o.lr[0])} – ${f1(o.lr[1])} gol, ${f1(o.cr[0]+o.cr[1])} korner</p>
+ ${oku.length?`<div class="oku">${oku.map(esc).join('<br>')}</div>`:''}
+ <h3>Öneriler</h3>${on.length?on.map(([x,p])=>row(x,p,true)).join(''):'<p class="note">Bu anda %72 üstü anlamlı seçim yok.</p>'}
+ <details><summary>Tüm ihtimaller</summary><h3>Maç sonu</h3>${row(ev+' kazanır',o.ms[0])}${row('Berabere',o.ms[1])}${row(dp+' kazanır',o.ms[2])}${row('Sıradaki gol '+ev,o.sir[0])}${row('Sıradaki gol '+dp,o.sir[1])}${row('Kalan sürede gol yok',1-o.gv)}
+ <h3>Goller</h3>${Object.entries(o.ust).map(([x,p])=>row(`${x} ${p>=.5?'Üst':'Alt'}`,Math.max(p,1-p))).join('')}${o.kg!=null?row(o.kg>=.5?'KG Var':'KG Yok',Math.max(o.kg,1-o.kg)):''}
+ <h3>Korner (şu an ${kor[0]+kor[1]})</h3>${Object.entries(o.kust).slice(0,5).map(([x,p])=>row(`${x} ${p>=.5?'Üst':'Alt'}`,Math.max(p,1-p))).join('')}</details></section>`}
+guncelle();setInterval(guncelle,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)guncelle()});
+}
+</script>
+</body>
+</html>

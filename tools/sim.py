@@ -166,7 +166,7 @@ if __name__=='__main__':
         import difflib, re, unicodedata
         from zoneinfo import ZoneInfo
         STOP={'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','sv','vfb','vfl','tsg','club','de','calcio','1','cfc','bc','ogc','stade','sp','sl','kaa','pfc','fsv','bsc','spvgg','sc'}
-        AL={'nottm':'nottingham','man':'manchester','mgladbach':'monchengladbach','ein':'eintracht','wolves':'wolverhampton','sheffield weds':'sheffield wednesday','qpr':'queens park rangers','for sittard':'fortuna sittard','buyuksehyr':'basaksehir','la coruna':'deportivo','peterboro':'peterborough','west brom':'west bromwich','paris sg':'paris saint germain','ath madrid':'atletico madrid','ath bilbao':'athletic bilbao','sp lisbon':'sporting','sp braga':'braga','inter':'internazionale'}
+        AL={'nottm':'nottingham','man':'manchester','mgladbach':'monchengladbach','ein':'eintracht','wolves':'wolverhampton','sheffield weds':'sheffield wednesday','qpr':'queens park rangers','for sittard':'fortuna sittard','buyuksehyr':'basaksehir','la coruna':'deportivo','peterboro':'peterborough','west brom':'west bromwich','paris sg':'paris saint germain','ath madrid':'atletico madrid','ath bilbao':'athletic bilbao','sp lisbon':'sporting','sp braga':'braga','inter':'internazionale','heart of midlothian':'hearts','cologne':'koln','oh leuven':'oud heverlee leuven','amed sfk':'amedspor','erzurum bb':'erzurumspor','celta fortuna':'celta b','ii':'b'}
         def nrm(n):
             n=unicodedata.normalize('NFKD',n or '').encode('ascii','ignore').decode().lower().replace("'",'').replace('.',' ')
             for x,y in AL.items(): n=re.sub(r'\b'+x+r'\b',y,n)

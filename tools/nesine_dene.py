@@ -1,26 +1,24 @@
-"""Sonuç kaynağı denemesi: iddaa/Nesine sonuç servisleri ve ESPN tüm futbol skor tablosu."""
-import json, os, urllib.request, gzip
+"""Sonuç servisi arama: Nesine canlı skor / sonuç betiklerindeki API adresleri."""
+import json, os, re, urllib.request, gzip
 os.makedirs('af/nesine_dene', exist_ok=True)
 H = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-     'Accept': 'application/json, text/plain, */*', 'Accept-Encoding': 'gzip', 'Referer': 'https://www.iddaa.com/', 'Origin': 'https://www.iddaa.com'}
-U = {'iddaa_results1': 'https://sportsbookv2.iddaa.com/sportsbook/results?st=1&date=2026-12-09',
-     'iddaa_results2': 'https://sportsbookv2.iddaa.com/sportsbook/event-results?sportId=1&date=2026-12-09',
-     'iddaa_stat': 'https://statisticsv2.iddaa.com/statistics/results?sportId=1&date=2026-12-09',
-     'iddaa_sonuc': 'https://sportsbookv2.iddaa.com/sportsbook/result?sportId=1&date=20261209',
-     'nesine_sonuc1': 'https://cdnbulten.nesine.com/api/bulten/getresults?date=2026-12-09',
-     'nesine_sonuc2': 'https://www.nesine.com/iddaa/iddaa-sonuclari?date=2026-12-09',
-     'nesine_ls': 'https://ls.nesine.com/api/v2/result/football?date=2026-12-09',
-     'espn_all': 'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261209'}
+     'Accept': '*/*', 'Accept-Encoding': 'gzip', 'Referer': 'https://www.nesine.com/', 'Origin': 'https://www.nesine.com'}
+def get(u):
+    r = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40); b = r.read()
+    return gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
 rapor = {}
-for ad, u in U.items():
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40); b = r.read()
-        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-        rapor[ad] = dict(durum=r.status, boyut=len(b), tur=r.headers.get('Content-Type'), bas=b[:400].decode('utf-8', 'replace'))
-        open(f'af/nesine_dene/{ad}.txt', 'wb').write(b[:1_500_000])
-    except Exception as e: rapor[ad] = dict(hata=str(e)[:200])
-try:
-    j = json.load(open('af/nesine_dene/espn_all.txt')); ev = j.get('events', [])
-    rapor['espn_all_ozet'] = dict(mac=len(ev), lig=len({e['competitions'][0].get('league', {}).get('id') or e.get('league', {}) for e in ev} if ev else 0))
-except Exception as e: rapor['espn_all_ozet'] = str(e)[:200]
-json.dump(rapor, open('af/nesine_dene/rapor.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(rapor, ensure_ascii=False, indent=1)[:4000])
+sayfa = get('https://www.nesine.com/iddaa/canli-skor/futbol').decode('utf-8', 'replace')
+js = sorted(set(re.findall(r'(?:src)="(//cdnsc\.nesine\.com[^"]+\.js[^"]*)"', sayfa)))
+rapor['js'] = js
+adres = set()
+for u in js:
+    if not re.search(r'Livescore|Result|TimeScore|React|CCAll|CSAll', u): continue
+    try: t = get('https:' + u).decode('utf-8', 'replace')
+    except Exception as e: rapor[u] = str(e)[:100]; continue
+    for m in re.findall(r'["\'`]((?:https?:)?//[a-z0-9.-]+\.nesine\.com/[^"\'`\s]{0,120})', t): adres.add(m)
+    for m in re.findall(r'["\'`](/api/[^"\'`\s]{0,120})', t): adres.add(m)
+    for m in re.findall(r'["\'`]([A-Za-z]*(?:Result|Score|Livescore|result|score)[A-Za-z/]*\?[^"\'`]{0,80})', t): adres.add(m)
+rapor['adres'] = sorted(adres)[:300]
+for m in re.findall(r'(https?://[a-z0-9.-]+\.nesine\.com[^"\'\s<]{0,100})', sayfa): adres.add(m)
+rapor['sayfa_adres'] = sorted({m for m in re.findall(r'(https?://[a-z0-9.-]+\.nesine\.com[^"\'\s<]{0,100})', sayfa)})[:100]
+json.dump(rapor, open('af/nesine_dene/rapor.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(rapor, ensure_ascii=False)[:3000])

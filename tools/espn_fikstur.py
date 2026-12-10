@@ -50,7 +50,9 @@ if __name__ == '__main__':
     now = dt.datetime.now(dt.timezone.utc); out = []
     bas, son = now.date(), now.date() + dt.timedelta(days=6)
     for dv, lg in ESPN.items():
-        j = get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={bas:%Y%m%d}-{son:%Y%m%d}&limit=200')
+      for k in range(7):                       # gün gün (tarih aralığı sorgusu boş dönüyor)
+        gun = bas + dt.timedelta(days=k)
+        j = get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={gun:%Y%m%d}')
         for ev in (j or {}).get('events', []):
             c = ev['competitions'][0]
             if c['status']['type'].get('state') != 'pre': continue
@@ -59,5 +61,6 @@ if __name__ == '__main__':
             try: od = oranlar((c.get('odds') or [None])[0] or {})
             except Exception: od = None
             out.append(dict(div=dv, t=ev['date'], ev=hm['team']['displayName'], dep=aw['team']['displayName'], od=od))
+    out = list({(x['div'], x['ev'], x['dep']): x for x in out}.values())
     json.dump(out, open('af/fd/fixtures_espn.json', 'w'), ensure_ascii=False)
     print('ESPN fikstür', len(out), 'oranlı', sum(1 for x in out if x['od']))

@@ -23,6 +23,10 @@ def satirlar(A):
         if not e.get('g') or e['g'][0] is None: continue
         d = dt.datetime.fromisoformat(e['t'].replace('Z', '+00:00')).date()
         tup = lambda k: tuple(e.get(k) or (None, None))
+        # ESPN eksik istatistiği 0 olarak yazıyor (özellikle ön elemeler): hepsi 0 ise veri yok say
+        bos = lambda k: not e.get(k) or e[k][0] is None or (e[k][0] or 0) + (e[k][1] or 0) == 0
+        if bos('c'): e = dict(e, c=None)
+        if bos('s'): e = dict(e, s=None, st=None, k=None)
         M.append(dict(d=d, h=e['h'], a=e['a'], g=tuple(e['g']), hg=tup('hg'), x=(None, None), st=tup('st'), c=tup('c'), s=tup('s'),
                       k=tup('k'), rk=tuple(x or 0 for x in (e.get('rk') or (0, 0))), od=e.get('od')))
     M.sort(key=lambda m: m['d']); return M

@@ -100,7 +100,9 @@ def uefa_sonuc(m):
         e = next((x for x in UA.values() if x.get('h') == m['ev'] and x.get('a') == m['dep'] and x.get('t', '')[:10] == m.get('t', '')[:10]), None)
     if not e or not e.get('g') or e['g'][0] is None: return None
     t = lambda k: tuple(e.get(k) or (None, None))
-    return dict(g=tuple(e['g']), hg=t('hg'), c=t('c'), k=t('k'), rk=t('rk'))
+    c = t('c') if e.get('c') and (e['c'][0] or 0) + (e['c'][1] or 0) > 0 else (None, None)
+    k = t('k') if e.get('s') and (e['s'][0] or 0) + (e['s'][1] or 0) > 0 else (None, None)
+    return dict(g=tuple(e['g']), hg=t('hg'), c=c, k=k, rk=t('rk'))
 def sonuc(m):
     if m.get('div') == 'UEFA': return uefa_sonuc(m)
     r = FR.get((m['tarih'], m['ev'], m['dep']))

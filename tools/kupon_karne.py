@@ -3,7 +3,7 @@
 Oranlar uygulamadaki gibi tahmini (adil oranın %85-90'ı); geçmişte Nesine oranı tutulmadı."""
 import json, math, sys, datetime as dt
 from zoneinfo import ZoneInfo
-PAY = {'Taraf': .90, 'Üst/Alt': .90, 'KG': .88, 'Handikap': .86, 'Korner': .85}
+PAY = {'Taraf': .86, 'Üst/Alt': .86, 'KG': .86, 'Handikap': .84, 'Korner': .83}
 GZAY = {'ms': {'Hollanda Eredivisie', 'İngiltere Championship'}, 'kor': {'İngiltere Premier Lig', 'Fransa Ligue 1', 'İng League Two', 'Şampiyonlar Ligi', 'Avrupa Ligi', 'Konferans Ligi'}}
 KAL = {'ms': [(.70, .82), (.65, .79)], 'u25': [(.65, .72)], 'kor': [(.70, .72), (.65, .70)]}
 def kal(k, p):
@@ -69,7 +69,7 @@ def calis(gunluk):
         C0 = adaylar(maclar)
         CT = [dict(c, ix=i) for i, c in enumerate(x for x in C0 if x['pz'] == 'Taraf')]
         for C, ek in ((C0, ''), (CT, '|taraf')):
-          for T in (2, 3, 4, 5):
+          for T in (1.7, 2, 3, 4, 5):
             for maks in (2, 3, 4, 5):
                 st = kur(C, T, maks)
                 if not st: continue
@@ -78,7 +78,7 @@ def calis(gunluk):
                     r = R[c['mi']]; H, Aw = map(int, r['skor'].split('-')); w = c['f'](H, Aw, r.get('kor'))
                     legs.append(dict(s=c['s'], ev=c['ev'], dep=c['dep'], o=round(c['o'], 2), q=round(c['q'], 3), skor=r['skor'], kor=r.get('kor'), w=None if w is None else int(bool(w))))
                 tut = None if any(l['w'] is None for l in legs) else int(all(l['w'] for l in legs))
-                sonuc.setdefault(f'{T}|{maks}{ek}', []).append(dict(d=g, o=round(math.exp(st['lo']), 2), q=round(math.exp(st['lq']), 3), tuttu=tut, legs=legs))
+                sonuc.setdefault(f'{T:g}|{maks}{ek}', []).append(dict(d=g, o=round(math.exp(st['lo']), 2), q=round(math.exp(st['lq']), 3), tuttu=tut, legs=legs))
     return sonuc
 def ozet(sonuc):
     o = {}

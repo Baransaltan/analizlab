@@ -41,6 +41,14 @@ def tuttu(r, i):
     if i < 7: return int(f[i])
     if c is None: return None
     b = (8.5, 9.5, 10.5)[(i - 7) // 2]; return int(c > b if (i - 7) % 2 == 0 else c < b)
+# 3) tüm iddaa maçları için sonuç: Nesine canlı skor servisi (iddaa kodu ile birebir)
+try: IS = json.load(open('af/iddaa_sonuc.json'))
+except Exception: IS = {}
+for k, r in V.items():
+    s = IS.get(k)
+    if s and s.get('skor'):
+        r['sonuc'] = dict(skor=s['skor'], iy=s.get('iy'), kor=s.get('kor') if s.get('kor') is not None else (r.get('sonuc') or {}).get('kor'))
+        r['lig'] = r.get('lig') or s.get('lig')
 for r in V.values():
     if r.get('sonuc'): r['w'] = [tuttu(r, i) for i in range(len(AD))]
 json.dump(V, open(DB, 'w'), ensure_ascii=False, separators=(',', ':'))

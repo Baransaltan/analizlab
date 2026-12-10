@@ -1,0 +1,17 @@
+name: Takim logolari
+on:
+  workflow_dispatch:
+  schedule: [{cron: '30 3 * * 1'}]
+permissions:
+  contents: write
+concurrency: { group: fd, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/logolar.py
+      - run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add logos af/logolar.json; git commit -qm "Takim logolari" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

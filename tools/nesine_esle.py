@@ -36,5 +36,12 @@ if __name__ == '__main__':
         if best:
             x = best[1]; m['nes'] = {k: v for k, v in x.items() if k not in ('_t', 'lc')}; es += 1
     S['nes_t'] = json.load(open('af/nesine.json')).get('t')
+    try:
+        HG = json.load(open('af/oran_gecmis.json'))
+        for m in S['maclar']:
+            if m.get('nes'):
+                h = HG.get(str(m['nes']['id']))
+                if h and h['s']: m['nes_hr'] = [h['s'][0], h['s'][-1]] if len(h['s']) > 1 else [h['s'][0]]
+    except Exception as e: print('hareket eklenemedi', e)
     json.dump(S, open('af/sim.json', 'w'), ensure_ascii=False)
     print('Nesine eşleşen', es, '/', len(S['maclar']))

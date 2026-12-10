@@ -65,4 +65,16 @@ if __name__ == '__main__':
     eski = (now - dt.timedelta(days=21)).strftime('%Y-%m-%dT%H:%MZ')
     A = {k: v for k, v in A.items() if v['t'] >= eski}
     json.dump(A, open('af/nesine_arsiv.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('Nesine futbol', len(out), 'maç; arşiv', len(A))
+    # oran hareketleri: her bültende ana oranlar (MS 1/X/2, 2.5 Alt/Üst, KG Var/Yok) değiştiyse zaman damgasıyla eklenir
+    try: HG = json.load(open('af/oran_gecmis.json'))
+    except Exception: HG = {}
+    z = now.strftime('%Y-%m-%dT%H:%MZ')
+    for m in out:
+        ms = m.get('ms') or [None] * 3; ua = (m.get('ua') or {}).get('2.5') or [None, None]; kg = m.get('kg') or [None, None]
+        v = [ms[0], ms[1], ms[2], ua[1], ua[0], kg[0], kg[1]]
+        e = HG.setdefault(str(m['id']), dict(ev=m['ev'], dep=m['dep'], t=m['t'], s=[]))
+        e['t'] = m['t']
+        if m['t'] > z and (not e['s'] or e['s'][-1][1:] != v): e['s'].append([z] + v)
+    HG = {k: v for k, v in HG.items() if v['t'] >= (now - dt.timedelta(days=3)).strftime('%Y-%m-%dT%H:%MZ')}
+    json.dump(HG, open('af/oran_gecmis.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('Nesine futbol', len(out), 'maç; arşiv', len(A), '; hareket kaydı', len(HG))

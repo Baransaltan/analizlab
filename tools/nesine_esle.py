@@ -7,7 +7,7 @@ AL = {'b leverkusen': 'leverkusen', 'bayer leverkusen': 'leverkusen', 'hb sheva'
       'nottm forest': 'nottingham forest', 'sheffield weds': 'sheffield wednesday', 'qpr': 'queens park rangers', 'paris sg': 'paris saint germain', 'psg': 'paris saint germain',
       'inter': 'internazionale', 'sp lisbon': 'sporting', 'sporting cp': 'sporting', 'sp braga': 'braga', 'red star': 'crvena zvezda', 'kizilyildiz': 'crvena zvezda',
       'red star belgrade': 'crvena zvezda', 'e frankfurt': 'eintracht frankfurt', 'ein frankfurt': 'eintracht frankfurt', 'wolves': 'wolverhampton', 'spurs': 'tottenham',
-      'west brom': 'west bromwich', 'fc koln': 'koln', '1 fc koln': 'koln', 'cologne': 'koln', 'besiktas': 'besiktas', 'fenerbahce': 'fenerbahce'}
+      'west brom': 'west bromwich', 'fc koln': 'koln', '1 fc koln': 'koln', 'cologne': 'koln', 'besiktas': 'besiktas', 'fenerbahce': 'fenerbahce', 'man utd': 'manchester united', 'man united': 'manchester united', 'kizil yildiz': 'crvena zvezda', 'd zagreb': 'dinamo zagreb', 'kopenhag': 'kobenhavn', 'copenhagen': 'kobenhavn', 'stade rennais': 'rennes', 'heart of midlothian': 'hearts', 'j bialystok': 'jagiellonia', 'jagiellonia bialystok': 'jagiellonia', 'sp braga': 'braga', 'g saray': 'galatasaray', 'f bahce': 'fenerbahce', 'r madrid': 'real madrid', 'man city': 'manchester city', 'b munih': 'bayern munich', 'bayern munih': 'bayern munich', 'psv eindhoven': 'psv', 'ajax amsterdam': 'ajax'}
 def nrm(n):
     n = unicodedata.normalize('NFKD', (n or '').replace('ı', 'i').replace('İ', 'I')).encode('ascii', 'ignore').decode().lower().replace("'", '').replace('.', ' ').replace('-', ' ')
     n = re.sub(r'\s+', ' ', n).strip()

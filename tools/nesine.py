@@ -26,7 +26,7 @@ def ozet(e):
         elif t in (272, 342, 343) and s and len(v) == 6: o.setdefault('msu', {})[f'{s:g}'] = v
     return o
 if __name__ == '__main__':
-    sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=4)
+    sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=6)
     out = []
     for e in sg.get('EA', []):
         if e.get('TYPE') != 1 or not e.get('HN') or not e.get('AN'): continue

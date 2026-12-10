@@ -1,4 +1,6 @@
-"""Nesine ön bülteni (iddaa oranları; Bilyoner, Misli, Oley ile aynı): futbol maçlarının işimize yarayan marketleri.
+"""iddaa.com oranları (Nesine/Bilyoner/Misli/Oley oranlarından ~%2.6 yüksek). Market yapısı Nesine ön bülteninden gelir,
+oranlar iddaa.com bülteninde varsa oradan birebir, yoksa Nesine oranı × 1.026 (ölçülen sabit fark, %10-90 aralığı 1.024-1.029).
+Nesine ön bülteni (iddaa oranları; Bilyoner, Misli, Oley ile aynı): futbol maçlarının işimize yarayan marketleri.
 Çıktı af/nesine.json (önümüzdeki 4 gün) ve af/nesine_arsiv.json (her maçın başlamadan önceki son oranı; gerçek getiri karnesi için).
 Market türleri bilinen maçlarla doğrulandı: 1 MS, 3 ÇŞ, 11/12/13/155 Alt-Üst 1.5/2.5/3.5/4.5 [alt, üst], 38 KG [var, yok],
 216 korner alt-üst [alt, üst], 218 kart alt-üst, 268 handikaplı MS (SOV ev sahibine verilen handikap) [1, X, 2],
@@ -10,11 +12,30 @@ def oku():
     r = urllib.request.urlopen(urllib.request.Request('https://cdnbulten.nesine.com/api/bulten/getprebultenfull', headers=H), timeout=90); b = r.read()
     if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
     return json.loads(b)['sg']
-def oc(m): return [o['O'] if o.get('O', 1) > 1.001 else None for o in m.get('OCA', [])]
+KAT = 1.026
+ID = {}   # iddaa.com: etkinlik -> (st, sov) -> oranlar (no sırasıyla)
+def iddaa_oku():
+    try:
+        r = urllib.request.urlopen(urllib.request.Request('https://sportsbookv2.iddaa.com/sportsbook/events?st=1&type=0&version=0', headers=H), timeout=60); b = r.read()
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        for e in json.loads(b)['data']['events']:
+            d = ID.setdefault(e['i'], {})
+            for m in e.get('m', []):
+                try: sv = round(float(m.get('sov')), 2) if m.get('sov') not in (None, '') else None
+                except Exception: sv = None
+                d[(m['st'], sv)] = [o['odd'] if o.get('odd', 1) > 1.001 else None for o in sorted(m['o'], key=lambda o: o['no'])]
+        print('iddaa.com etkinlik', len(ID))
+    except Exception as ex: print('iddaa.com okunamadı, Nesine × 1.026 kullanılacak:', ex)
+def oc(m, eid=None):
+    v = [o['O'] if o.get('O', 1) > 1.001 else None for o in m.get('OCA', [])]
+    sv = m.get('SOV'); sv = round(float(sv), 2) if sv not in (None, 0, 0.0) or m.get('MST') in (100,) else None
+    ex = ID.get(eid, {}).get((m.get('MST'), sv))
+    if ex and len(ex) == len(v): return ex
+    return [round(x * KAT, 2) if x else None for x in v]
 def ozet(e):
     o = {}
     for m in e.get('MA', []):
-        t, s, v = m['MTID'], m.get('SOV'), oc(m)
+        t, s, v = m['MTID'], m.get('SOV'), oc(m, e.get('C'))
         if not any(v): continue
         if t == 1: o['ms'] = v
         elif t == 3: o['cs'] = v
@@ -26,7 +47,7 @@ def ozet(e):
         elif t in (272, 342, 343) and s and len(v) == 6: o.setdefault('msu', {})[f'{s:g}'] = v
     return o
 if __name__ == '__main__':
-    sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=6)
+    iddaa_oku(); sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=6)
     out = []
     for e in sg.get('EA', []):
         if e.get('TYPE') != 1 or not e.get('HN') or not e.get('AN'): continue
@@ -35,7 +56,7 @@ if __name__ == '__main__':
         o = ozet(e)
         if 'ms' not in o: continue
         out.append(dict(id=e['C'], t=t.strftime('%Y-%m-%dT%H:%MZ'), ev=e['HN'], dep=e['AN'], lc=e.get('LC'), **o))
-    json.dump(dict(t=now.strftime('%Y-%m-%dT%H:%MZ'), maclar=out), open('af/nesine.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(dict(t=now.strftime('%Y-%m-%dT%H:%MZ'), kaynak='iddaa.com' if ID else 'Nesine×1.026', maclar=out), open('af/nesine.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     # arşiv: başlamamış maçların son oranı saklanır (21 gün)
     try: A = json.load(open('af/nesine_arsiv.json'))
     except Exception: A = {}

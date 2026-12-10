@@ -35,5 +35,6 @@ if __name__ == '__main__':
             if min(a, b) >= .6 and a + b >= 1.5 and (best is None or a + b > best[0]): best = (a + b, x)
         if best:
             x = best[1]; m['nes'] = {k: v for k, v in x.items() if k not in ('_t', 'lc')}; es += 1
+    S['nes_t'] = json.load(open('af/nesine.json')).get('t')
     json.dump(S, open('af/sim.json', 'w'), ensure_ascii=False)
     print('Nesine eşleşen', es, '/', len(S['maclar']))

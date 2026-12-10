@@ -161,6 +161,43 @@ if __name__=='__main__':
         if s:
             tu,ttr=zaman(d,r.get('Time',''))
             out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=r.get('Time',''),t=tu,tr_tarih=ttr[:10] if ttr else d.isoformat(),tr_saat=ttr[11:16] if ttr else r.get('Time',''),ev=r['HomeTeam'],dep=r['AwayTeam'],**s))
+    # yedek fikstür (ESPN): football-data'nın henüz yayımlamadığı maçlar; takım adları ligdeki football-data adlarıyla eşlenir
+    try:
+        import difflib, re, unicodedata
+        from zoneinfo import ZoneInfo
+        STOP={'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','sv','vfb','vfl','tsg','club','de','calcio','1','cfc','bc','ogc','stade','sp','sl','kaa','pfc','fsv','bsc','spvgg','sc'}
+        AL={'nottm':'nottingham','man':'manchester','mgladbach':'monchengladbach','ein':'eintracht','wolves':'wolverhampton','sheffield weds':'sheffield wednesday','qpr':'queens park rangers','for sittard':'fortuna sittard','buyuksehyr':'basaksehir','la coruna':'deportivo','peterboro':'peterborough','west brom':'west bromwich','paris sg':'paris saint germain','ath madrid':'atletico madrid','ath bilbao':'athletic bilbao','sp lisbon':'sporting','sp braga':'braga','inter':'internazionale'}
+        def nrm(n):
+            n=unicodedata.normalize('NFKD',n or '').encode('ascii','ignore').decode().lower().replace("'",'').replace('.',' ')
+            for x,y in AL.items(): n=re.sub(r'\b'+x+r'\b',y,n)
+            t=[x for x in re.split(r'[^a-z0-9]+',n) if x and x not in STOP];return ' '.join(t) or n
+        def benz(a,b):
+            a,b=nrm(a),nrm(b)
+            if not a or not b: return 0
+            if a==b: return 1
+            if a in b or b in a: return .93
+            return difflib.SequenceMatcher(None,a,b).ratio()
+        var={(m['div'],m['ev'],m['dep']) for m in out['maclar']}
+        ek=0
+        for x in json.load(open('af/fd/fixtures_espn.json')):
+            dv=x['div'];M=R.get(dv,[])
+            if not M: continue
+            takim=sorted({m['h'] for m in M[-400:]}|{m['a'] for m in M[-400:]})
+            def esle(n):
+                b=max(takim,key=lambda t:benz(n,t));return b if benz(n,b)>=.72 else None
+            h,a=esle(x['ev']),esle(x['dep'])
+            if not h or not a or h==a or (dv,h,a) in var: continue
+            tu=dt.datetime.fromisoformat(x['t'].replace('Z','+00:00'))
+            d=tu.astimezone(ZoneInfo('Europe/London')).date()
+            if d<today or d>today+dt.timedelta(days=6): continue
+            if dv not in cache: cache[dv]=models(R.get(dv,[]),today)
+            s=simulate(cache[dv],h,a,od=x.get('od'))
+            if not s: continue
+            ttr=tu.astimezone(ZoneInfo('Europe/Istanbul'))
+            out['maclar'].append(dict(lig=LIG[dv],div=dv,tarih=d.isoformat(),saat=tu.astimezone(ZoneInfo('Europe/London')).strftime('%H:%M'),t=tu.strftime('%Y-%m-%dT%H:%MZ'),tr_tarih=ttr.strftime('%Y-%m-%d'),tr_saat=ttr.strftime('%H:%M'),ev=h,dep=a,kaynak='ESPN',**s))
+            var.add((dv,h,a));ek+=1
+        print('ESPN yedek fikstürden',ek,'maç eklendi')
+    except Exception as e: print('ESPN yedek fikstür kullanılamadı',e)
     try: out['karne']=json.load(open('af/sim_karne.json'))
     except Exception: pass
     try: out['guven']=json.load(open('af/sim_guven.json'))

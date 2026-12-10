@@ -54,11 +54,12 @@ for r in V.values():
 json.dump(V, open(DB, 'w'), ensure_ascii=False, separators=(',', ':'))
 # 3) özet: her seçimde oran hareketi grubu (kapanış/açılış - 1) x tutma, kapanış oranıyla ve açılış oranıyla getiri
 BANT = [('≤ −8%', -9, -.08), ('−8 / −3%', -.08, -.03), ('±3%', -.03, .03), ('+3 / +8%', .03, .08), ('≥ +8%', .08, 9)]
+def o(x, j): return x[j] if x and len(x) > j else None
 oz = {}
 for i, ad in enumerate(AD):
     satir = {}
     for b, a, z in BANT:
-        L = [r for r in V.values() if r.get('w') and r['w'][i] is not None and r.get('ac') and r.get('ka') and r['ac'][i + 1] and r['ka'][i + 1] and a <= r['ka'][i + 1] / r['ac'][i + 1] - 1 < z]
+        L = [r for r in V.values() if r.get('w') and r['w'][i] is not None and o(r.get('ac'), i + 1) and o(r.get('ka'), i + 1) and a <= r['ka'][i + 1] / r['ac'][i + 1] - 1 < z]
         if not L: continue
         n = len(L); w = sum(r['w'][i] for r in L)
         satir[b] = dict(n=n, t=w, ka=round(sum(r['ka'][i + 1] for r in L) / n, 2), roi_ka=round(sum(r['ka'][i + 1] * r['w'][i] for r in L) / n - 1, 3),

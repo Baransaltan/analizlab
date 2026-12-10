@@ -66,8 +66,10 @@ def calis(gunluk):
     sonuc = {}
     for g, liste in sorted(gunluk.items()):
         maclar = [m for m, r in liste]; R = [r for m, r in liste]
-        C = adaylar(maclar)
-        for T in (2, 3, 4, 5):
+        C0 = adaylar(maclar)
+        CT = [dict(c, ix=i) for i, c in enumerate(x for x in C0 if x['pz'] == 'Taraf')]
+        for C, ek in ((C0, ''), (CT, '|taraf')):
+          for T in (2, 3, 4, 5):
             for maks in (2, 3, 4, 5):
                 st = kur(C, T, maks)
                 if not st: continue
@@ -76,7 +78,7 @@ def calis(gunluk):
                     r = R[c['mi']]; H, Aw = map(int, r['skor'].split('-')); w = c['f'](H, Aw, r.get('kor'))
                     legs.append(dict(s=c['s'], ev=c['ev'], dep=c['dep'], o=round(c['o'], 2), q=round(c['q'], 3), skor=r['skor'], kor=r.get('kor'), w=None if w is None else int(bool(w))))
                 tut = None if any(l['w'] is None for l in legs) else int(all(l['w'] for l in legs))
-                sonuc.setdefault(f'{T}|{maks}', []).append(dict(d=g, o=round(math.exp(st['lo']), 2), q=round(math.exp(st['lq']), 3), tuttu=tut, legs=legs))
+                sonuc.setdefault(f'{T}|{maks}{ek}', []).append(dict(d=g, o=round(math.exp(st['lo']), 2), q=round(math.exp(st['lq']), 3), tuttu=tut, legs=legs))
     return sonuc
 def ozet(sonuc):
     o = {}

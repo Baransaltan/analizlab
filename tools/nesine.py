@@ -1,0 +1,47 @@
+"""Nesine ön bülteni (iddaa oranları; Bilyoner, Misli, Oley ile aynı): futbol maçlarının işimize yarayan marketleri.
+Çıktı af/nesine.json (önümüzdeki 4 gün) ve af/nesine_arsiv.json (her maçın başlamadan önceki son oranı; gerçek getiri karnesi için).
+Market türleri bilinen maçlarla doğrulandı: 1 MS, 3 ÇŞ, 11/12/13/155 Alt-Üst 1.5/2.5/3.5/4.5 [alt, üst], 38 KG [var, yok],
+216 korner alt-üst [alt, üst], 218 kart alt-üst, 268 handikaplı MS (SOV ev sahibine verilen handikap) [1, X, 2],
+342/343/272 (SOV 4.5 de 272) MS ve Alt/Üst [1&alt, X&alt, 2&alt, 1&üst, X&üst, 2&üst]. Oran 1 = market kapalı."""
+import json, os, gzip, urllib.request, datetime as dt
+H = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+     'Accept': 'application/json', 'Accept-Encoding': 'gzip', 'Referer': 'https://www.nesine.com/', 'Origin': 'https://www.nesine.com'}
+def oku():
+    r = urllib.request.urlopen(urllib.request.Request('https://cdnbulten.nesine.com/api/bulten/getprebultenfull', headers=H), timeout=90); b = r.read()
+    if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+    return json.loads(b)['sg']
+def oc(m): return [o['O'] if o.get('O', 1) > 1.001 else None for o in m.get('OCA', [])]
+def ozet(e):
+    o = {}
+    for m in e.get('MA', []):
+        t, s, v = m['MTID'], m.get('SOV'), oc(m)
+        if not any(v): continue
+        if t == 1: o['ms'] = v
+        elif t == 3: o['cs'] = v
+        elif t in (11, 12, 13, 155) and s: o.setdefault('ua', {})[f'{s:g}'] = v
+        elif t == 38: o['kg'] = v
+        elif t == 216 and s: o.setdefault('kor', {})[f'{s:g}'] = v
+        elif t == 218 and s: o.setdefault('kart', {})[f'{s:g}'] = v
+        elif t == 268 and s is not None: o.setdefault('h', {})[f'{s:g}'] = v
+        elif t in (272, 342, 343) and s and len(v) == 6: o.setdefault('msu', {})[f'{s:g}'] = v
+    return o
+if __name__ == '__main__':
+    sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=4)
+    out = []
+    for e in sg.get('EA', []):
+        if e.get('TYPE') != 1 or not e.get('HN') or not e.get('AN'): continue
+        t = dt.datetime.fromtimestamp(e['ESD'] / 1000, dt.timezone.utc)
+        if t < now - dt.timedelta(hours=3) or t > sinir: continue
+        o = ozet(e)
+        if 'ms' not in o: continue
+        out.append(dict(id=e['C'], t=t.strftime('%Y-%m-%dT%H:%MZ'), ev=e['HN'], dep=e['AN'], lc=e.get('LC'), **o))
+    json.dump(dict(t=now.strftime('%Y-%m-%dT%H:%MZ'), maclar=out), open('af/nesine.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    # arşiv: başlamamış maçların son oranı saklanır (21 gün)
+    try: A = json.load(open('af/nesine_arsiv.json'))
+    except Exception: A = {}
+    for m in out:
+        if m['t'] > now.strftime('%Y-%m-%dT%H:%MZ'): A[str(m['id'])] = dict(m, z=now.strftime('%Y-%m-%dT%H:%MZ'))
+    eski = (now - dt.timedelta(days=21)).strftime('%Y-%m-%dT%H:%MZ')
+    A = {k: v for k, v in A.items() if v['t'] >= eski}
+    json.dump(A, open('af/nesine_arsiv.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('Nesine futbol', len(out), 'maç; arşiv', len(A))

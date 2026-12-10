@@ -2,7 +2,7 @@ name: Futbol istatistik (football-data)
 on:
   workflow_dispatch:
   schedule: [{cron: '5 8 * * *'}, {cron: '10 14 * * *'}]
-  push: {paths: ['tools/fd_fetch.py','tools/sim.py','tools/sim_karne.py','tools/sim_guven.py','tools/bsim.py','tools/bsim_karne.py','tools/bsim_guven.py','tools/sim_kayit.py','tools/espn_fikstur.py','tools/uefa_veri.py','tools/uefa_sim.py','tools/kupon_karne.py']}
+  push: {paths: ['tools/fd_fetch.py','tools/sim.py','tools/sim_karne.py','tools/sim_guven.py','tools/bsim.py','tools/bsim_karne.py','tools/bsim_guven.py','tools/sim_kayit.py','tools/espn_fikstur.py','tools/uefa_veri.py','tools/uefa_sim.py','tools/kupon_karne.py','tools/nesine.py','tools/nesine_esle.py']}
 permissions: {contents: write}
 concurrency: {group: fd, cancel-in-progress: false}
 jobs:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - run: pip install -q numpy && python tools/fd_fetch.py && python tools/sim_karne.py && python tools/sim_guven.py && (python tools/espn_fikstur.py || true) && (python tools/uefa_veri.py || true) && (python tools/uefa_sim.py || true) && python tools/sim.py && python tools/bsim_karne.py && python tools/bsim_guven.py && python tools/bsim.py && python tools/sim_kayit.py && python tools/sim_karne_gun.py && python tools/bsim_karne_gun.py && (python tools/kupon_karne.py || true)
+      - run: pip install -q numpy && python tools/fd_fetch.py && python tools/sim_karne.py && python tools/sim_guven.py && (python tools/espn_fikstur.py || true) && (python tools/uefa_veri.py || true) && (python tools/uefa_sim.py || true) && python tools/sim.py && (python tools/nesine.py || true) && (python tools/nesine_esle.py || true) && python tools/bsim_karne.py && python tools/bsim_guven.py && python tools/bsim.py && python tools/sim_kayit.py && python tools/sim_karne_gun.py && python tools/bsim_karne_gun.py && (python tools/kupon_karne.py || true)
       - run: |
           git config user.name "oran-bot"; git config user.email "bot@users.noreply.github.com"
-          git add af/fd af/uefa af/sim.json af/sim_karne.json af/sim_guven.json af/bsim.json af/bsim_karne.json af/sim_kayit.json af/sim_karne_canli.json af/bsim_guven.json af/sim_arsiv.json af/karne_gun.json af/bsim_arsiv.json af/bkarne_gun.json af/kupon_karne.json && git commit -qm "football-data istatistik" && git pull -q --rebase -X theirs && git push -q || echo degisiklik yok
+          git add af/fd af/uefa af/sim.json af/sim_karne.json af/sim_guven.json af/bsim.json af/bsim_karne.json af/sim_kayit.json af/sim_karne_canli.json af/bsim_guven.json af/sim_arsiv.json af/karne_gun.json af/bsim_arsiv.json af/bkarne_gun.json af/kupon_karne.json af/nesine.json af/nesine_arsiv.json && git commit -qm "football-data istatistik" && git pull -q --rebase -X theirs && git push -q || echo degisiklik yok

@@ -3,7 +3,7 @@
 Oranlar uygulamadaki gibi tahmini (adil oranın %85-90'ı); geçmişte Nesine oranı tutulmadı."""
 import json, math, sys, datetime as dt
 from zoneinfo import ZoneInfo
-PAY = {'Taraf': .86, 'Üst/Alt': .86, 'KG': .86, 'Handikap': .84, 'Korner': .83}
+PAY = {'Taraf': .833, 'Üst/Alt': .83, 'KG': .83, 'Handikap': .80, 'Korner': .81}
 GZAY = {'ms': {'Hollanda Eredivisie', 'İngiltere Championship'}, 'kor': {'İngiltere Premier Lig', 'Fransa Ligue 1', 'İng League Two', 'Şampiyonlar Ligi', 'Avrupa Ligi', 'Konferans Ligi'}}
 KAL = {'ms': [(.70, .82), (.65, .79)], 'u25': [(.65, .72)], 'kor': [(.70, .72), (.65, .70)]}
 def kal(k, p):

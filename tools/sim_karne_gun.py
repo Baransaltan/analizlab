@@ -92,7 +92,17 @@ def espn(m):
     if None in g: return None
     c = (num((r.get('ev_stat') or {}).get('wonCorners')), num((r.get('dep_stat') or {}).get('wonCorners')))
     return dict(g=g, hg=(None, None), c=c if None not in c else (None, None), k=(None, None), rk=(None, None))
+try: UA = json.load(open('af/uefa/maclar.json'))
+except Exception: UA = {}
+def uefa_sonuc(m):
+    e = UA.get(m.get('espn_id') or '')
+    if not e:
+        e = next((x for x in UA.values() if x.get('h') == m['ev'] and x.get('a') == m['dep'] and x.get('t', '')[:10] == m.get('t', '')[:10]), None)
+    if not e or not e.get('g') or e['g'][0] is None: return None
+    t = lambda k: tuple(e.get(k) or (None, None))
+    return dict(g=tuple(e['g']), hg=t('hg'), c=t('c'), k=t('k'), rk=t('rk'))
 def sonuc(m):
+    if m.get('div') == 'UEFA': return uefa_sonuc(m)
     r = FR.get((m['tarih'], m['ev'], m['dep']))
     if not r:
         d0 = dt.date.fromisoformat(m['tarih'])

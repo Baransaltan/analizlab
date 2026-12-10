@@ -198,6 +198,10 @@ if __name__=='__main__':
             var.add((dv,h,a));ek+=1
         print('ESPN yedek fikstürden',ek,'maç eklendi')
     except Exception as e: print('ESPN yedek fikstür kullanılamadı',e)
+    # Avrupa kupaları (tools/uefa_sim.py çıktısı)
+    try:
+        U=json.load(open('af/uefa/usim.json'));out['maclar']+=U.get('maclar',[]);print('Avrupa kupası',len(U.get('maclar',[])),'maç eklendi')
+    except Exception as e: print('Avrupa simülasyonu eklenemedi',e)
     try: out['karne']=json.load(open('af/sim_karne.json'))
     except Exception: pass
     try: out['guven']=json.load(open('af/sim_guven.json'))

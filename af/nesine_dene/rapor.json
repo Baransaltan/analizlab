@@ -1,0 +1,33 @@
+{
+ "iddaa_results1": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "iddaa_results2": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "iddaa_stat": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "iddaa_sonuc": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "nesine_sonuc1": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "nesine_sonuc2": {
+  "durum": 200,
+  "boyut": 266102,
+  "tur": "text/html; charset=utf-8",
+  "bas": "\r\n\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"tr\">\r\n<head>\r\n\r\n\r\n        <script>\r\n        window.dataLayer = window.dataLayer || [];\r\n        window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };\r\n        </script>\r\n        <script>\r\n        (function () {\r\n            var isOld = typeof globalThis === 'undefined' ||\r\n                        typeof String.prototype.includes !== "
+ },
+ "nesine_ls": {
+  "hata": "HTTP Error 404: Not Found"
+ },
+ "espn_all": {
+  "durum": 200,
+  "boyut": 508731,
+  "tur": "application/json;charset=UTF-8",
+  "bas": "{\"leagues\":[{\"calendar\":[]}],\"events\":[{\"id\":\"401915283\",\"uid\":\"s:600~l:775~e:401915283\",\"date\":\"2026-12-09T17:45Z\",\"name\":\"Como at Real Betis\",\"shortName\":\"COMO @ BET\",\"season\":{\"year\":2026,\"type\":14534,\"slug\":\"league-phase\"},\"competitions\":[{\"id\":\"401915283\",\"uid\":\"s:600~l:775~e:401915283~c:401915283\",\"date\":\"2026-12-09T17:45Z\",\"startDate\":\"2026-12-09T17:45Z\",\"attendance\":66937,\"timeValid\":true,"
+ },
+ "espn_all_ozet": "cannot use 'dict' as a set element (unhashable type: 'dict')"
+}

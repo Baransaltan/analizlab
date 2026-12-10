@@ -48,6 +48,7 @@ def ozet(e):
     return o
 if __name__ == '__main__':
     iddaa_oku(); sg = oku(); now = dt.datetime.now(dt.timezone.utc); sinir = now + dt.timedelta(days=6)
+    LIG = {l['LID']: l['N'] for l in sg.get('LA', [])}
     out = []
     for e in sg.get('EA', []):
         if e.get('TYPE') != 1 or not e.get('HN') or not e.get('AN'): continue
@@ -55,7 +56,7 @@ if __name__ == '__main__':
         if t < now - dt.timedelta(hours=3) or t > sinir: continue
         o = ozet(e)
         if 'ms' not in o: continue
-        out.append(dict(id=e['C'], t=t.strftime('%Y-%m-%dT%H:%MZ'), ev=e['HN'], dep=e['AN'], lc=e.get('LC'), **o))
+        out.append(dict(id=e['C'], t=t.strftime('%Y-%m-%dT%H:%MZ'), ev=e['HN'], dep=e['AN'], lc=e.get('LC'), lig=LIG.get(e.get('LC')), **o))
     json.dump(dict(t=now.strftime('%Y-%m-%dT%H:%MZ'), kaynak='iddaa.com' if ID else 'Nesine×1.026', maclar=out), open('af/nesine.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     # arşiv: başlamamış maçların son oranı saklanır (21 gün)
     try: A = json.load(open('af/nesine_arsiv.json'))
@@ -71,10 +72,11 @@ if __name__ == '__main__':
     z = now.strftime('%Y-%m-%dT%H:%MZ')
     for m in out:
         ms = m.get('ms') or [None] * 3; ua = (m.get('ua') or {}).get('2.5') or [None, None]; kg = m.get('kg') or [None, None]
-        v = [ms[0], ms[1], ms[2], ua[1], ua[0], kg[0], kg[1]]
-        e = HG.setdefault(str(m['id']), dict(ev=m['ev'], dep=m['dep'], t=m['t'], s=[]))
+        kr = m.get('kor') or {}
+        v = [ms[0], ms[1], ms[2], ua[1], ua[0], kg[0], kg[1]] + [(kr.get(b) or [None, None])[i] for b in ('8.5', '9.5', '10.5') for i in (1, 0)]
+        e = HG.setdefault(str(m['id']), dict(ev=m['ev'], dep=m['dep'], t=m['t'], lig=m.get('lig'), s=[]))
         e['t'] = m['t']
         if m['t'] > z and (not e['s'] or e['s'][-1][1:] != v): e['s'].append([z] + v)
-    HG = {k: v for k, v in HG.items() if v['t'] >= (now - dt.timedelta(days=3)).strftime('%Y-%m-%dT%H:%MZ')}
+    HG = {k: v for k, v in HG.items() if v['t'] >= (now - dt.timedelta(days=4)).strftime('%Y-%m-%dT%H:%MZ')}
     json.dump(HG, open('af/oran_gecmis.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print('Nesine futbol', len(out), 'maç; arşiv', len(A), '; hareket kaydı', len(HG))

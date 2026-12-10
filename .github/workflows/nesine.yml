@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/nesine.py && python3 tools/nesine_esle.py
+      - run: python3 tools/nesine.py && python3 tools/nesine_esle.py && (python3 tools/iddaa_db.py || true)
       - run: |
           git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
-          git add af/nesine.json af/nesine_arsiv.json af/oran_gecmis.json af/sim.json; git commit -qm "Nesine oranlari" || exit 0
+          git add af/nesine.json af/nesine_arsiv.json af/oran_gecmis.json af/sim.json af/iddaa_db.json af/iddaa_db_ozet.json; git commit -qm "Nesine oranlari" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

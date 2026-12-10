@@ -1,74 +1,38 @@
 {
- "LiveScore": {
-  "boyut": 69163,
-  "yol": [
-   "//cdnsc.nesine.com/10984021214/www/assets/images/bultein/",
-   "/api/v2/LiveScore/GetLiveMatchListWithVersion",
-   "/api/v2/LiveScore/GetLiveScoreMenu",
-   "/api/v2/LiveScore/GetSocketVersionByRoomName",
-   "/api/v2/LiveScore/GetUnliveMatches",
-   "away-score",
-   "classic-score",
-   "hideCurrentSetScore",
-   "hideOtherScores",
-   "home-score",
-   "https://cdnsc.nesine.com/10984021214/www/nsn-react/assets/16b4b54d7122f2478b9bnavbarMobileSkeleton.svg",
-   "https://cdnsc.nesine.com/10984021214/www/nsn-react/assets/1c8e34658e8d9ed1886aqualifyingIcon.svg",
-   "https://cdnsc.nesine.com/10984021214/www/nsn-react/assets/2e0c00e939445498383dnavbarWebSkeleton.svg",
-   "https://cdnsc.nesine.com/10984021214/www/nsn-react/assets/e36cf0bac49a6ba66b78listWebSkeleton.svg",
-   "https://cdnsc.nesine.com/10984021214/www/nsn-react/assets/f9fe093ecd87e0a4cee4listMobileSkeleton.svg",
-   "live-result-menu",
-   "live-score-app",
-   "live-score-description",
-   "liveResultDayMenu",
-   "livescore_favorites",
-   "livescore_favorites_pending_migration",
-   "livescore_favorites_shared_migrated",
-   "mobile-live-result-day-menu",
-   "nsn-i-live-score",
-   "nsn-liveScore",
-   "score",
-   "scoreLine",
-   "set-score",
-   "stickyLiveScoreMenu",
-   "team-or-player-score-content",
-   "teams-score-content",
-   "teams-score-content-basket",
-   "voleyball-set-score"
-  ]
- },
- "LiveScoreboard": {
-  "boyut": 2769,
-  "yol": [
-   "/api/v2/LiveScore",
-   "ScoreBoard",
-   "nsn-live-scoreboard"
-  ]
- },
- "NsnGlobalSocket": {
-  "boyut": 21069,
-  "yol": []
- },
- "SinglePageApp": {
-  "boyut": 12154,
-  "yol": []
- },
- "StatisticTeam": {
-  "boyut": 22262,
-  "yol": [
-   "/api/v2/LiveScore/GetSocketVersionByRoomName",
-   "/api/v2/Statistics/GetTeamStatisticsByBidWithVersion"
-  ]
- },
- "StatsAndBets": {
-  "boyut": 25020,
-  "yol": [
-   "/api/v2/LiveScore/GetMatchDetailByCodeList",
-   "/api/v2/NesineTv",
-   "EfficiencyGameScore",
-   "api/iddaa",
-   "https://img.nesine.com",
-   "https://imgstage.nesine.com"
-  ]
+ "baglam": [
+  "\"\".concat(LiveScoreHostName,\"/api/v2/LiveScore/GetSocketVersionByRoomName\"),[\"\".concat(y.vG[z].roomName).concat(h.IB)],{headers:{\"X-Requested-With\":void 0},crossDomain:!0,signal:a.signal});case 9:o=e.sent,s=\"\"===(null==o||null===(i=o.d)||void 0===i||null===(i=i[0])||void 0===i?void 0:i.version)?\"0\":null==o||null===(c=o.d)||void 0===c||null===(c=c[0])||void 0===c?void 0:c.version,ke(s),r=s;case 13:if(Ke(!0),n&&S(!0),l={},oe){e.next=21;break}return d=\"\".concat(LiveScoreHostName,\"/api/v2/LiveScore/GetUnliveMatches?sportType=\").concat(z,\"&date=\").concat(ae.date),e.next=20,p.ZP.get(d,{headers:{\"X-Requested-With\":void 0},signal:a.signal});case 20:l=e.sent;case 21:if(\"Bugün\"!==ae.value){e.next=28;break}return e.next=24,p.ZP.get(\"\".concat(LiveScoreHostName,\"/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=",
+  "void 0:i.version)?\"0\":null==o||null===(c=o.d)||void 0===c||null===(c=c[0])||void 0===c?void 0:c.version,ke(s),r=s;case 13:if(Ke(!0),n&&S(!0),l={},oe){e.next=21;break}return d=\"\".concat(LiveScoreHostName,\"/api/v2/LiveScore/GetUnliveMatches?sportType=\").concat(z,\"&date=\").concat(ae.date),e.next=20,p.ZP.get(d,{headers:{\"X-Requested-With\":void 0},signal:a.signal});case 20:l=e.sent;case 21:if(\"Bugün\"!==ae.value){e.next=28;break}return e.next=24,p.ZP.get(\"\".concat(LiveScoreHostName,\"/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=\").concat(z,\"&v=\").concat(r),{headers:{\"X-Requested-With\":void 0},signal:a.signal});case 24:200===(m=e.sent).sc&&(oe?H(m.d):200===l.sc&&(v=[],l.d&&m.d&&(v=l.d.filter((function(e){return!m.d.some((function(t){return t.MID===e.MID}))}))),H([].concat((0,u.Z)(bt(v)),(0,u.Z)(m.d))))),e.next=29"
+ ],
+ "baglam2": [
+  "n(e){return 1===e.T})))||void 0===n?void 0:n.V,r=a?new Date(a):null,i=r&&!Number.isNaN(r.getTime());return{HomeScore:e.H,AwayScore:e.A,Time:i?S.Ag.format(r,\"HH:mm dd.MM.yyyy\"):\"N/A\"}})))||[]}):r},p=function(){var e=(0,l.Z)(f().mark((function e(t){var n,a;return f().wrap((function(e){for(;;)switch(e.prev=e.next){case 0:return e.next=2,v.ZP.post(\"\".concat(window.LiveScoreHostName,\"/api/v2/LiveScore/GetMatchDetailByCodeList\"),[t],{headers:{\"X-Requested-With\":void 0},crossDomain:!0});case 2:if(200===(null==(a=e.sent)?void 0:a.sc)&&(null==a||null===(n=a.d)||void 0===n?void 0:n.length)>0){e.next=5;break}return e.abrupt(\"re"
+ ],
+ "deneme": {
+  "https://www.nesine.com/api/v2/LiveScore/GetUnliveMatches?sportType=1&date=2026-12-09": "HTTP Error 404: Not Found",
+  "https://www.nesine.com/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=1": "HTTP Error 404: Not Found",
+  "https://www.nesine.com/api/v2/LiveScore/GetLiveScoreMenu": "HTTP Error 404: Not Found",
+  "https://gw.nesine.com/api/v2/LiveScore/GetUnliveMatches?sportType=1&date=2026-12-09": "HTTP Error 401: Unauthorized",
+  "https://gw.nesine.com/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=1": "HTTP Error 401: Unauthorized",
+  "https://gw.nesine.com/api/v2/LiveScore/GetLiveScoreMenu": "HTTP Error 401: Unauthorized",
+  "https://ls.nesine.com/api/v2/LiveScore/GetUnliveMatches?sportType=1&date=2026-12-09": {
+   "durum": 200,
+   "boyut": 1161736,
+   "bas": "{\"sc\":200,\"d\":[{\"MID\":12127632,\"ME\":[],\"MEWS\":[{\"S\":2,\"EID\":0,\"T\":25,\"TD\":0,\"PIN\":null,\"POUT\":null,\"P\":\"\",\"AP\":\"\",\"M\":null,\"TS\":0,\"MID\":0,\"isDeleted\":0,\"BID\":0,\"OV\":2000.0,\"CV\":null,\"NID\":0,\"CID\":0,\"PT\":0,\"STT\":0,\"IVA\":false,\"ED\":null,\"IC\":false,\"HUID\":null},{\"S\":2,\"EID\":25318372,\"T\":9,\"TD\":0,\"PIN\":"
+  },
+  "https://ls.nesine.com/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=1": {
+   "durum": 200,
+   "boyut": 48761,
+   "bas": "{\"sc\":200,\"d\":[{\"MID\":21182052,\"ME\":[],\"MEWS\":[{\"S\":59,\"EID\":0,\"T\":25,\"TD\":0,\"PIN\":null,\"POUT\":null,\"P\":\"\",\"AP\":\"\",\"M\":null,\"TS\":0,\"MID\":0,\"isDeleted\":0,\"BID\":0,\"OV\":1000.0,\"CV\":null,\"NID\":0,\"CID\":0,\"PT\":0,\"STT\":0,\"IVA\":false,\"ED\":null,\"IC\":false,\"HUID\":null},{\"S\":59,\"EID\":503110,\"T\":3,\"TD\":7,\"PIN\":"
+  },
+  "https://ls.nesine.com/api/v2/LiveScore/GetLiveScoreMenu": {
+   "durum": 200,
+   "boyut": 53,
+   "bas": "{\"sc\":200,\"d\":[1,2,5,3,4,19,8,6],\"el\":null,\"ml\":null}"
+  },
+  "https://bulten.nesine.com/api/v2/LiveScore/GetUnliveMatches?sportType=1&date=2026-12-09": "HTTP Error 404: Not Found",
+  "https://bulten.nesine.com/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=1": "HTTP Error 404: Not Found",
+  "https://bulten.nesine.com/api/v2/LiveScore/GetLiveScoreMenu": "HTTP Error 404: Not Found",
+  "https://kapi.nesine.com/api/v2/LiveScore/GetUnliveMatches?sportType=1&date=2026-12-09": "HTTP Error 404: Not Found",
+  "https://kapi.nesine.com/api/v2/LiveScore/GetLiveMatchListWithVersion?sportType=1": "HTTP Error 404: Not Found",
+  "https://kapi.nesine.com/api/v2/LiveScore/GetLiveScoreMenu": "HTTP Error 404: Not Found"
  }
 }

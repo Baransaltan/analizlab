@@ -1,23 +1,26 @@
-"""Nesine bülteni: market türlerini çözmek için bilinen maçların tüm marketlerini döker."""
-import json, os, urllib.request, gzip, collections
+"""Sonuç kaynağı denemesi: iddaa/Nesine sonuç servisleri ve ESPN tüm futbol skor tablosu."""
+import json, os, urllib.request, gzip
 os.makedirs('af/nesine_dene', exist_ok=True)
 H = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-     'Accept': 'application/json', 'Accept-Encoding': 'gzip', 'Referer': 'https://www.nesine.com/', 'Origin': 'https://www.nesine.com'}
-r = urllib.request.urlopen(urllib.request.Request('https://cdnbulten.nesine.com/api/bulten/getprebultenfull', headers=H), timeout=60); b = r.read()
-if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-J = json.loads(b); sg = J['sg']; print(list(sg.keys())[:20])
-EA = sg.get('EA', [])
-ornek = [e for e in EA if any(k in (e.get('HN', '') + e.get('AN', '')) for k in ('Juventus', 'AZ Alkmaar', 'Leverkusen', 'Getafe', 'Kızılyıldız', 'Crvena', 'Red Star'))]
-json.dump(ornek, open('af/nesine_dene/ornek.json', 'w'), ensure_ascii=False, indent=0)
-mt = collections.defaultdict(lambda: dict(n=0, sov=collections.Counter(), oc=collections.Counter(), mst=collections.Counter(), mn=set()))
-for e in EA:
-    if e.get('TYPE') != 1: continue
-    for m in e.get('MA', []):
-        x = mt[m['MTID']]; x['n'] += 1; x['sov'][m.get('SOV')] += 1; x['oc'][len(m.get('OCA', []))] += 1; x['mst'][m.get('MST')] += 1
-        if m.get('MN'): x['mn'].add(m['MN'])
-out = {k: dict(n=v['n'], sov=dict(v['sov'].most_common(5)), oc=dict(v['oc']), mst=dict(v['mst'].most_common(3)), mn=sorted(v['mn'])[:3]) for k, v in sorted(mt.items(), key=lambda kv: -kv[1]['n'])}
-json.dump(out, open('af/nesine_dene/marketler.json', 'w'), ensure_ascii=False, indent=0)
-print('futbol etkinlik', sum(1 for e in EA if e.get('TYPE') == 1), 'örnek', len(ornek), 'market türü', len(out))
-for k in ('MA', 'CA', 'MTD', 'MT'):
-    if k in sg: print(k, str(sg[k])[:500])
-json.dump({k: (v if not isinstance(v, list) else v[:3]) for k, v in sg.items() if k != 'EA'}, open('af/nesine_dene/sg_diger.json', 'w'), ensure_ascii=False, indent=0)
+     'Accept': 'application/json, text/plain, */*', 'Accept-Encoding': 'gzip', 'Referer': 'https://www.iddaa.com/', 'Origin': 'https://www.iddaa.com'}
+U = {'iddaa_results1': 'https://sportsbookv2.iddaa.com/sportsbook/results?st=1&date=2026-12-09',
+     'iddaa_results2': 'https://sportsbookv2.iddaa.com/sportsbook/event-results?sportId=1&date=2026-12-09',
+     'iddaa_stat': 'https://statisticsv2.iddaa.com/statistics/results?sportId=1&date=2026-12-09',
+     'iddaa_sonuc': 'https://sportsbookv2.iddaa.com/sportsbook/result?sportId=1&date=20261209',
+     'nesine_sonuc1': 'https://cdnbulten.nesine.com/api/bulten/getresults?date=2026-12-09',
+     'nesine_sonuc2': 'https://www.nesine.com/iddaa/iddaa-sonuclari?date=2026-12-09',
+     'nesine_ls': 'https://ls.nesine.com/api/v2/result/football?date=2026-12-09',
+     'espn_all': 'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261209'}
+rapor = {}
+for ad, u in U.items():
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40); b = r.read()
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        rapor[ad] = dict(durum=r.status, boyut=len(b), tur=r.headers.get('Content-Type'), bas=b[:400].decode('utf-8', 'replace'))
+        open(f'af/nesine_dene/{ad}.txt', 'wb').write(b[:1_500_000])
+    except Exception as e: rapor[ad] = dict(hata=str(e)[:200])
+try:
+    j = json.load(open('af/nesine_dene/espn_all.txt')); ev = j.get('events', [])
+    rapor['espn_all_ozet'] = dict(mac=len(ev), lig=len({e['competitions'][0].get('league', {}).get('id') or e.get('league', {}) for e in ev} if ev else 0))
+except Exception as e: rapor['espn_all_ozet'] = str(e)[:200]
+json.dump(rapor, open('af/nesine_dene/rapor.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(rapor, ensure_ascii=False, indent=1)[:4000])

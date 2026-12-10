@@ -16,4 +16,4 @@ jobs:
       - run: |
           git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
           git add af/uefa; git commit -qm "Avrupa kupalari gecmis veri" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

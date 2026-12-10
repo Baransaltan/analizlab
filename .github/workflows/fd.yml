@@ -4,6 +4,7 @@ on:
   schedule: [{cron: '5 8 * * *'}, {cron: '10 14 * * *'}]
   push: {paths: ['tools/fd_fetch.py','tools/sim.py','tools/sim_karne.py','tools/sim_guven.py','tools/bsim.py','tools/bsim_karne.py','tools/bsim_guven.py','tools/sim_kayit.py','tools/espn_fikstur.py','tools/uefa_veri.py','tools/uefa_sim.py']}
 permissions: {contents: write}
+concurrency: {group: fd, cancel-in-progress: false}
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -1,0 +1,27 @@
+name: Zamanlayici dongu (2 saatte bir oran)
+# GitHub'in cron'u bu depoda cok kisildigi icin: bu is ~6 saat calisir, 2 saatte bir oran isini (nesine.yml)
+# ve 6 saatte bir istatistik isini (fd.yml) baslatir, sonunda kendini yeniden baslatir. Cron yalnizca zincir koparsa yeniden kurar.
+on:
+  workflow_dispatch:
+  schedule: [{cron: '23 */3 * * *'}]
+permissions: { actions: write, contents: read }
+concurrency: { group: dongu, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env: { GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}' }
+    steps:
+      - name: Zincir zaten calisiyor mu
+        id: k
+        run: |
+          n=$(gh api "repos/$R/actions/workflows/dongu.yml/runs?status=in_progress" -q '.total_count')
+          echo "calisan=$n"; if [ "$n" -gt 1 ]; then echo atla=1 >> $GITHUB_OUTPUT; fi
+      - name: Dongu
+        if: steps.k.outputs.atla != '1'
+        run: |
+          d(){ gh api -X POST "repos/$R/actions/workflows/$1/dispatches" -f ref=main && echo "$(date -u +%H:%M) $1 baslatildi" || echo "$1 baslatilamadi"; }
+          d fd.yml; d nesine.yml; sleep 7200
+          d nesine.yml; sleep 7200
+          d nesine.yml; sleep 6300
+          d dongu.yml

@@ -1,0 +1,111 @@
+import json, os, re, unicodedata, difflib, datetime as dt
+t=open('/home/claude/app/template.html').read(); d=json.load(open('/home/claude/app/data.json'))
+# Basketbol (bask.py çıktısı); yoksa bölüm boş görünür
+try:
+    if os.path.exists('/home/claude/app/bask_out.json'): d['bask']=json.load(open('/home/claude/app/bask_out.json'))
+except Exception as e: print('basketbol verisi eklenemedi',e)
+# Simülasyon (GitHub analizlab af/sim.json)
+try:
+    import urllib.request
+    d['sim']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/sim.json',timeout=30))
+except Exception as e: print('simülasyon verisi alınamadı',e)
+try:
+    d['bsim']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/bsim.json',timeout=30))
+except Exception as e: print('basketbol simülasyonu alınamadı',e)
+try:
+    d['karneg']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/karne_gun.json',timeout=30))
+except Exception as e: print('barem karnesi alınamadı',e)
+try:
+    d['bkarneg']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/bkarne_gun.json',timeout=30))
+except Exception as e: print('basketbol karnesi alınamadı',e)
+try:
+    d['logo']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/logo_idx.json',timeout=30))
+except Exception as e: print('logolar alınamadı',e)
+try:
+    d['kkarne']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/kupon_karne.json',timeout=30))
+except Exception as e: print('kupon karnesi alınamadı',e)
+try:
+    _o=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/iddaa_db_ozet.json',timeout=30)); _v=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/iddaa_db.json',timeout=60))
+    _s=sorted([r for r in _v.values() if r.get('sonuc')],key=lambda r:r['t'],reverse=True)[:120]
+    d['idb']=dict(ozet=_o,son=_s)
+except Exception as e: print('iddaa veritabanı alınamadı',e)
+try:
+    d['simk']=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/sim_karne_canli.json',timeout=30))
+except Exception as e: print('canlı karne alınamadı',e)
+# Simülasyon onayı: her maça simülasyonun MS / alt-üst / KG olasılıkları eklenir (Alınacak için piyasa beslemeli simülasyon %65+ şartı)
+STOP={'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','bk','sv','vfb','vfl','tsg','club','de','calcio','istanbul','fsv','1','cfc','bc','ogc','stade','real','sporting','athletic','united','city','sp','ath'}
+AL={'nottm':'nottingham','mgladbach':'monchengladbach','man':'manchester','ein':'eintracht','wolves':'wolverhampton','qpr':'queens park rangers','sheffield weds':'sheffield wednesday','for sittard':'fortuna sittard','buyuksehyr':'basaksehir','la coruna':'deportivo','sociedad b':'real sociedad ii','peterboro':'peterborough'}
+def norm(n):
+    n=unicodedata.normalize('NFKD',n or '').encode('ascii','ignore').decode().lower().replace("'",'')
+    for a,b in AL.items(): n=re.sub(r'\b'+a+r'\b',b,n)
+    toks=[x for x in re.split(r'[^a-z0-9]+',n) if x and x not in STOP]
+    return ' '.join(toks) or n
+def ben(a,b):
+    a,b=norm(a),norm(b)
+    if not a or not b: return 0
+    if a in b or b in a: return 0.95
+    return difflib.SequenceMatcher(None,a,b).ratio()
+def sim_esle(matches,S):
+    n=0
+    for m in matches:
+        try: d0=dt.date.fromisoformat(m['start'][:10])
+        except Exception: continue
+        best=None
+        for s in S:
+            try: ds=dt.date.fromisoformat(s['tarih'][:10])
+            except Exception: continue
+            if abs((ds-d0).days)>1: continue
+            s1,s2=ben(m['ev'],s['ev']),ben(m['dep'],s['dep'])
+            if ((s1>=0.6 and s2>=0.6) or (max(s1,s2)>=0.9 and min(s1,s2)>=0.4)) and (best is None or s1+s2>best[0]): best=(s1+s2,s)
+        if best:
+            s=best[1]; m['sm']={'ms':s['ms'],'ust':s['ust'],'kg':s['kg'],'ad':[s['ev'],s['dep']],'piy':1 if s.get('l_piy') else 0,'kor':(s.get('korner') or {}).get('ust'),'kart':(s.get('kart') or {}).get('ust')}; n+=1
+    return n
+try:
+    print('simülasyonla eşleşen maç',sim_esle(d.get('matches',[]),(d.get('sim') or {}).get('maclar',[])),'/',len(d.get('matches',[])))
+except Exception as e: print('simülasyon eşleştirme hatası',e)
+# iddaa.com oranları (tools/nesine.py -> af/nesine.json): Maçlar/Öneriler'deki "iddaa" oranları buradan (Nesine'den ~%2.6 yüksek)
+try:
+    NZ=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/nesine.json',timeout=60))
+    NM=[x for x in NZ.get('maclar',[]) if '(K)' not in x['ev']]
+    for x in NM: x['_t']=dt.datetime.fromisoformat(x['t'].replace('Z','+00:00'))
+    n=0
+    for m in d.get('matches',[])+d.get('ymatches',[]):
+        try: mt=dt.datetime.fromisoformat(m['start'].replace('Z','+00:00'))
+        except Exception: continue
+        best=None
+        for x in NM:
+            if abs((x['_t']-mt).total_seconds())>3*3600: continue
+            s1,s2=ben(m['ev'],x['ev']),ben(m['dep'],x['dep'])
+            if min(s1,s2)>=0.6 and s1+s2>=1.4 and (best is None or s1+s2>best[0]): best=(s1+s2,x)
+        if not best: continue
+        x=best[1];ms=x.get('ms') or [None]*3;ua=(x.get('ua') or {}).get('2.5') or [None,None];kg=x.get('kg') or [None,None]
+        idd={k:v for k,v in (('1',ms[0]),('X',ms[1]),('2',ms[2]),('O25',ua[1]),('U25',ua[0]),('KGV',kg[0]),('KGY',kg[1])) if v}
+        if idd: m['idd']=idd;m['idd_src']='iddaa.com';n+=1
+    d['idd_t']=NZ.get('t');print('iddaa.com oranı bağlanan maç',n)
+except Exception as e: print('iddaa.com oranları bağlanamadı',e)
+# Bildirim/rapor için simülasyon onaylı "alınacak" satırı (rapor run.log'daki EN SON "alınacak:" satırını kullanır)
+try:
+    def sp_of(m,lab):
+        S=m.get('sm')
+        if not S: return None
+        if lab=='MS 1': return S['ms'][0]
+        if lab=='MS 2': return S['ms'][2]
+        mm=re.match(r'^(\d\.5) (Üst|Alt)$',lab)
+        if mm and mm.group(1) in S['ust']: u=S['ust'][mm.group(1)]; return u if mm.group(2)=='Üst' else 1-u
+        return None
+    nowi=dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z'); AL=[]; RED=[]
+    for m in d.get('matches',[]):
+        if m.get('start','')<=nowi: continue
+        for x in m.get('recs',[]):
+            if x.get('noal') or x.get('area')=='zayif' or x.get('cat')!='Sonuç ve gol' or (x.get('lift') or 0)<0.05 or not re.match(r'^(MS [12]|2\.5 )',x.get('s','')): continue
+            p=sp_of(m,x['s']); sat=f"{m['ev']} – {m['dep']}: {x['s']} (Nesine'de en az {x.get('min')}"+(f", sim %{round(p*100)})" if p is not None else ", sim yok)")
+            (RED if p is not None and p<0.65 else AL).append(sat)
+    print('alınacak:',len(AL),'; '.join(AL) if AL else '-')
+    if RED: print('simülasyon onaylamadığı için çıkarılan:',len(RED),'; '.join(RED))
+except Exception as e: print('alınacak (sim) hatası',e)
+open('/home/claude/app/index.html','w').write(t.replace('/*DATA*/null',json.dumps(d,ensure_ascii=False)))
+# Temel veri (GitHub'dan gelmeyen kısım): 2 saatlik aktarım (src/aktar.txt) bunu src/base.txt olarak kullanır
+try:
+    GHK=('sim','bsim','karneg','bkarneg','logo','kkarne','idb','simk')
+    json.dump({k:v for k,v in d.items() if k not in GHK},open('/home/claude/app/base.json','w'),ensure_ascii=False)
+except Exception as e: print('base.json yazılamadı',e)

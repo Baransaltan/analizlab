@@ -1,0 +1,32 @@
+name: Oran Analiz sayfa kopyasi (GitHub Pages)
+# oran/index.html: claude.ai'deki Oran Analiz sayfasinin her iOS surumunde acilan kopyasi.
+# Temel veri (oran/base.json) degisince hemen; oran isinden sonra en fazla 4 saatte bir yenilenir.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['oran/base.json', 'oran/src/**', 'tools/oran_sayfa.py']
+  schedule: [{cron: '17 */4 * * *'}]
+permissions: { contents: write }
+concurrency: { group: fd, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - name: Gerekli mi
+        id: k
+        run: |
+          son=$(git log -1 --format=%ct -- oran/index.html || echo 0); son=${son:-0}
+          fark=$(( $(date +%s) - son ))
+          e="${{ github.event_name }}"
+          if [ "$e" = "push" ] || [ $fark -gt 12600 ] || { [ "$e" = "workflow_dispatch" ] && [ $fark -gt 600 ]; }; then echo yap=1 >> $GITHUB_OUTPUT; fi
+          echo "son yenilemeden beri $fark sn"
+      - if: steps.k.outputs.yap == '1'
+        run: pip install -q numpy && python3 tools/oran_sayfa.py
+      - if: steps.k.outputs.yap == '1'
+        run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add oran/index.html; git commit -qm "Oran Analiz sayfa kopyasi" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

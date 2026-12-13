@@ -1,0 +1,14 @@
+name: Basketbol bulten denemesi
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: fd, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/basket_dene.py
+      - run: |
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          git add af/basket_dene; git commit -qm "Basketbol bulten denemesi" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

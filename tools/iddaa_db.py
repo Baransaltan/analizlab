@@ -31,6 +31,9 @@ for m in SA.values():
     r['sim'] = [m['ms'][0], m['ms'][1], m['ms'][2], u.get('2.5'), None if u.get('2.5') is None else 1 - u['2.5'], m.get('kg'), None if m.get('kg') is None else 1 - m['kg']] + \
                [x for b in ('8.5', '9.5', '10.5') for x in ((kor.get(b), None if kor.get(b) is None else 1 - kor[b]))]
     r['sim_lig'] = m.get('lig'); r['sim_ad'] = [m['ev'], m['dep']]
+    # modelin ilk (oran hareketinden önceki) beklentisi: maç başlamadan ilk görüldüğünde bir kez yazılır, sonra değişmez
+    if 'sim_ac' not in r and r.get('t', '') > now and not r.get('sonuc'):
+        r['sim_ac'] = list(r['sim']); r['sim_ac_ts'] = now
     s = SON.get((m['ev'], m['dep']))
     if s and s.get('skor'): r['sonuc'] = dict(skor=s['skor'], iy=s.get('iy'), kor=s.get('kor'))
 def tuttu(r, i):
@@ -68,6 +71,30 @@ for i, ad in enumerate(AD):
 lig = collections.defaultdict(lambda: [0, 0])
 for r in V.values():
     if r.get('w'): lig[r.get('sim_lig') or r.get('lig') or '?'][0] += 1
-ozet = dict(t=now, kayit=len(V), sonuclu=sum(1 for r in V.values() if r.get('sonuc')), bant=oz, lig={k: v[0] for k, v in lig.items()})
+# model × oran hareketi: modelin açılıştaki görüşü (piyasadan olası mı buldu?) ile oranın gittiği yön ve sonuç
+GRUP = [(0, 1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12)]
+def adil(od, i):
+    g = next(G for G in GRUP if i in G); v = [od[j + 1] for j in G]
+    if any(not x for x in v): return None
+    return (1 / od[i + 1]) / sum(1 / x for x in v)
+YON = [('oran düştü (≤ −3%)', -9, -.03), ('sabit (±3%)', -.03, .03), ('oran yükseldi (≥ +3%)', .03, 9)]
+yon = {}
+for i, ad in enumerate(AD):
+    satir = {}
+    for lehe in (1, 0):
+        for b_, a_, z_ in YON:
+            L = []
+            for r in V.values():
+                sa, ac, ka, w = r.get('sim_ac'), r.get('ac'), r.get('ka'), r.get('w')
+                if not (sa and w and w[i] is not None and o(ac, i + 1) and o(ka, i + 1) and o(sa, i) is not None): continue
+                f = adil(ac, i)
+                if f is None or (sa[i] > f) != bool(lehe) or not (a_ <= ka[i + 1] / ac[i + 1] - 1 < z_): continue
+                L.append(r)
+            if not L: continue
+            n = len(L); t = sum(r['w'][i] for r in L)
+            satir[('model lehte · ' if lehe else 'model aleyhte · ') + b_] = dict(n=n, t=t, model=round(sum(r['sim_ac'][i] for r in L) / n, 3),
+                ka=round(sum(r['ka'][i + 1] for r in L) / n, 2), roi_ka=round(sum(r['ka'][i + 1] * r['w'][i] for r in L) / n - 1, 3), roi_ac=round(sum(r['ac'][i + 1] * r['w'][i] for r in L) / n - 1, 3))
+    if satir: yon[ad] = satir
+ozet = dict(t=now, kayit=len(V), sonuclu=sum(1 for r in V.values() if r.get('sonuc')), bant=oz, yon=yon, model_ac=sum(1 for r in V.values() if r.get('sim_ac')), lig={k: v[0] for k, v in lig.items()})
 json.dump(ozet, open('af/iddaa_db_ozet.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('iddaa veritabanı:', len(V), 'maç;', ozet['sonuclu'], 'sonuçlu')

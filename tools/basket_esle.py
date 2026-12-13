@@ -51,7 +51,10 @@ for m in S.get('maclar', []):
             ekle(k, lab, r[k][0], [r[k][2], r[k][1]], pust(m[grid], r[k][0]))   # [üst, alt]
     m['idd'] = dict(id=r['id'], ts=I.get('t'), ev=r['ev'], dep=r['dep'], rows=rows); n += 1
     d = DB.get(str(r['id']))
-    if d is not None and tm > now: d['sim'] = {x['k']: dict(line=x['line'], mod=x['mod'], piy=x['piy']) for x in rows}; d['sim_ts'] = now.strftime('%Y-%m-%dT%H:%MZ')
+    if d is not None and tm > now:
+        sm = {x['k']: dict(line=x['line'], mod=x['mod'], piy=x['piy']) for x in rows}; ts_ = now.strftime('%Y-%m-%dT%H:%MZ')
+        d['sim'] = sm; d['sim_ts'] = ts_                       # maç öncesi son (kapanışa en yakın) model görüşü
+        if 'sim_ac' not in d: d['sim_ac'] = sm; d['sim_ac_ts'] = ts_   # ilk görüş (oran/barem hareketinden önce), bir kez yazılır
 json.dump(S, open('af/bsim.json', 'w'), ensure_ascii=False)
 json.dump(DB, open('af/basket_db.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('iddaa baremi eşleşen basketbol maçı:', n, '/', len(S.get('maclar', [])))

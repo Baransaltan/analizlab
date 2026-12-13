@@ -446,6 +446,7 @@ h2{letter-spacing:.01em}
 <main class="wrap gd" id="vGuide" hidden></main>
 <div id="vBask" hidden></div>
 <div id="vSim" hidden></div>
+<div id="vRoll" hidden></div>
 
 <button class="tray" id="tray" hidden></button>
 <nav class="tabs" role="tablist"><div class="wrap">
@@ -455,6 +456,7 @@ h2{letter-spacing:.01em}
  <button class="tab" role="tab" aria-selected="false" data-v="vBets"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Karne</button><span class="cnt" id="cnt" hidden style="display:none"></span>
  <button class="tab" role="tab" aria-selected="false" data-v="vBask"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>Basket</button>
  <button class="tab" role="tab" aria-selected="false" data-v="vSim"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg>Sim</button>
+ <button class="tab" role="tab" aria-selected="false" data-v="vRoll"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></svg>Rolling</button>
  <button class="tab" role="tab" aria-selected="false" data-v="vGuide"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Canlı</button>
 </div></nav>
 
@@ -918,6 +920,40 @@ function renderOzet(){const el=$('#vOzet');if(!el)return;const now=new Date().to
  if(BM.length)h+=`<h2>Maçlar · önümüzdeki 30 saat</h2><div class="slip">${BM.slice(0,40).map(m=>`<div class="mr" data-oz="${esc(m.lig)}"><span class="t">${esc(m.tr_saat||'')}</span><div class="n"><div>${crest(m.ev)}${esc(m.ev)}</div><div>${crest(m.dep)}${esc(m.dep)}</div></div><div><div class="mb"><i style="width:${m.ms[0]*100}%"></i><i style="width:${m.ms[1]*100}%"></i><i style="width:${m.ms[2]*100}%"></i></div><small>${Math.round(m.ms[0]*100)} · ${Math.round(m.ms[1]*100)} · ${Math.round(m.ms[2]*100)}</small></div></div>`).join('')}</div>`;
  h+=`<a class="btnl" href="https://baransaltan.github.io/analizlab/canli.html">Canlı maç motoru</a></main>`;
  el.innerHTML=h;kyBind(el,renderOzet);el.querySelectorAll('[data-oz]').forEach(r=>r.onclick=()=>{simLg=r.dataset.oz;const t=[...document.querySelectorAll('.tab')].find(x=>x.dataset.v==='vSim');t&&t.click()})}
+
+// ---- Rolling: aynı gün, en az N dakika arayla sıralanmış tekliler; her adımın kazancı bir sonraki maça yatırılır ----
+let RL=(()=>{try{return JSON.parse(localStorage.getItem('oa_rl'))||null}catch(e){return null}})()||{adim:3,ara:120,zaman:'bugun',tutar:100};
+function rlSave(){try{localStorage.setItem('oa_rl',JSON.stringify(RL))}catch(e){}}
+const RL_ALT=/League One|League Two|National|2\. Bundesliga|Serie B|La Liga 2|Ligue 2|İskoçya/;
+function rlAday(){const k=KY;KY={...KY,pz:['Taraf','Üst/Alt','KG','Korner','Handikap'],zaman:RL.zaman,deger:false};let C=[];try{C=kyAday()}catch(e){C=[]}finally{KY=k}
+ const S=D.sim&&D.sim.maclar||[];
+ return C.filter(c=>{const m=S[c.mi]||{};if(c.zay||RL_ALT.test(c.lig||''))return false;if(c.q<.70||c.o<1.18||c.o>1.75)return false;
+  if(c.pz==='Korner'&&c.s!=='Korner 8.5 Üst')return false;if(c.pz==='Üst/Alt'&&!/^2\.5/.test(c.s))return false;
+  if(c.pz==='Taraf'&&m.ms&&m.ms[1]>=.20)return false;return true})}
+function rlZincirler(){const C=rlAday(),Z=[],kul=new Set();
+ for(let z=0;z<3;z++){const L=[];let son=null;
+  const zam=[...new Set(C.filter(c=>!kul.has(c.mi)).map(c=>c.t))].sort();
+  for(const t of zam){if(L.length>=RL.adim)break;if(son&&(new Date(t)-new Date(son))/6e4<RL.ara)continue;
+   const slot=C.filter(c=>c.t===t&&!kul.has(c.mi));if(!slot.length)continue;const b=slot.reduce((a,x)=>x.q>a.q?x:a,slot[0]);L.push(b);kul.add(b.mi);son=t}
+  if(L.length<2)break;Z.push(L)}
+ return Z}
+function renderRoll(){const el=$('#vRoll');if(!el)return;const NV=kyNesVar();let Z=[];try{Z=rlZincirler()}catch(e){Z=[]}
+ const sg=(k,arr,cur)=>`<div class="seg" style="margin:0">${arr.map(([v,l])=>`<button data-rl${k}="${v}" aria-pressed="${cur==v}">${l}</button>`).join('')}</div>`;
+ let h=`<header class="ozh"><div class="wrap"><h1>Rolling</h1><span>tekli zincir · kazanç sonraki maça</span></div></header><main class="wrap" style="padding-bottom:110px">
+ <p class="lead">Aynı gün, birbirinden en az ${RL.ara/60} saat sonra başlayan maçlardan sıralı tekliler. İlk maçı oynarsın; tutarsa kazancın tamamını sıradaki maça yatırırsın. Bir adım kaybederse zincir biter. Seçimler: güven %70+, oran 1.18–1.75, zayıf ve alt ligler hariç, korner yalnız 8.5 Üst, beraberlik riski %20 ve üstü favoriler hariç.</p>
+ <div class="ky-row">Adım${sg('a',[[2,'2'],[3,'3'],[4,'4']],RL.adim)}</div>
+ <div class="ky-row">Ara${sg('r',[[120,'2 sa'],[150,'2,5 sa'],[180,'3 sa']],RL.ara)}</div>
+ <div class="ky-row">Gün${sg('z',[['bugun','Bugün'],['yarin','Yarın']],RL.zaman)}</div>
+ <div class="ky-row">Başlangıç<input id="rlT" inputmode="decimal" value="${RL.tutar}" style="width:90px;background:var(--stand);color:var(--light);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:600 15px var(--cond)"> TL</div>`;
+ if(!Z.length)h+=`<div class="empty"><b>Bu ayarlarla zincir kurulamadı</b>Uygun saatlerde yeterli güçlü seçim yok. Adım sayısını ya da arayı düşür, ya da Yarın'a bak.</div>`;
+ Z.forEach((L,zi)=>{const top=L.reduce((m,x)=>m*x.o,1),ih=L.reduce((m,x)=>m*x.q,1);let para=+RL.tutar||0;
+  const ad=L.map((x,i)=>{const once=para;para=para*x.o;return `<div class="leg" style="grid-template-columns:1fr;padding:2px 14px 8px;border-top:none"><small>${i+1}. adım · ${hm(x.t)} · ${once?Math.round(once)+' TL → '+Math.round(para)+' TL':''}</small></div>`});
+  h+=`<div class="slip"><h3>Zincir ${zi+1}<small>${L.length} adım · ${hm(L[0].t)} → ${hm(L[L.length-1].t)}</small></h3>${L.map((x,i)=>slipLeg(x)+ad[i]).join('')}
+  <div class="tot"><div><small>Toplam oran</small><b>${f2(top)}</b></div><div style="text-align:right"><small>Zincirin tutma ihtimali</small><b>%${Math.round(ih*100)}</b></div></div></div>`});
+ h+=`<p class="lead" style="font-size:12.5px;color:var(--dim)">${NV?'Oranlar iddaa.com bülteninden.':'iddaa.com oranları yüklenmedi; oranlar tahmini.'} Test (bu sezon, 26 gün): zincirlerin %42'si tuttu, maç isabeti %72, ama getiri −%27. Rolling'in kazandırdığı kanıtlanmadı; tutarı buna göre seç.</p></main>`;
+ el.innerHTML=h;const r=()=>{rlSave();renderRoll()};
+ el.querySelectorAll('[data-rla]').forEach(b=>b.onclick=()=>{RL.adim=+b.dataset.rla;r()});el.querySelectorAll('[data-rlr]').forEach(b=>b.onclick=()=>{RL.ara=+b.dataset.rlr;r()});
+ el.querySelectorAll('[data-rlz]').forEach(b=>b.onclick=()=>{RL.zaman=b.dataset.rlz;r()});const ti=el.querySelector('#rlT');if(ti)ti.onchange=()=>{const v=parseFloat(String(ti.value).replace(',','.'));if(v>0){RL.tutar=v;r()}}}
 
 // ---- Kupon yapıcı: hedef orana (iddaa.com) en yüksek tutma ihtimaliyle, en fazla N maç ----
 let KY=(()=>{try{return JSON.parse(localStorage.getItem('oa_ky'))||null}catch(e){return null}})()||{hedef:3,maks:4,pz:['Taraf','Handikap','Üst/Alt','KG','Korner','MS+Alt/Üst'],zaman:'bugun',deger:false};KY.deger=false;if(!KY.pz.includes('MS+Alt/Üst')&&KY.pz.length>1)KY.pz.push('MS+Alt/Üst');
@@ -1408,7 +1444,7 @@ $('#vGuide').innerHTML=`<section><h3>Canlı maç motoru</h3><p>Maç oynanırken 
 <section><h3>Oranlar</h3><p>Önerinin yanındaki oran adil orandır; iddaa'nın canlı oranı payı yüzünden bunun altında olur.</p></section>`;
 {const b=document.getElementById('cpTopic');if(b)b.onclick=async()=>{const o=document.getElementById('cpOk');try{await navigator.clipboard.writeText('oran-canli-e4c4ee0367');o.textContent='Kopyalandı'}catch(e){o.textContent='Kopyalanamadı; elle yaz: oran-canli-e4c4ee0367'}}}
 
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));['vOzet','vMatches','vRecs','vBets','vBask','vSim','vGuide'].forEach(v=>$('#'+v).hidden=v!==t.dataset.v);if(t.dataset.v==='vOzet')renderOzet();if(t.dataset.v==='vSim')simRender();if(t.dataset.v==='vRecs')renderRecs();$('#tray').style.display=t.dataset.v==='vMatches'?'':'none';window.scrollTo(0,0);if(t.dataset.v==='vBets')renderKarne()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));['vOzet','vMatches','vRecs','vBets','vBask','vSim','vRoll','vGuide'].forEach(v=>$('#'+v).hidden=v!==t.dataset.v);if(t.dataset.v==='vRoll')renderRoll();if(t.dataset.v==='vOzet')renderOzet();if(t.dataset.v==='vSim')simRender();if(t.dataset.v==='vRecs')renderRecs();$('#tray').style.display=t.dataset.v==='vMatches'?'':'none';window.scrollTo(0,0);if(t.dataset.v==='vBets')renderKarne()});
 
 // ---------- Basketbol ----------
 const f1=v=>(+v).toFixed(1);

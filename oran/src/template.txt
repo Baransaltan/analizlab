@@ -1532,6 +1532,11 @@ try{renderBask()}catch(e){console.error('basketbol',e)}
 let simSpor='fb',bsLg='Tümü',bsOpen={};
 const sporSeg=()=>`<div class="seg" style="margin-top:12px">${[['fb','Futbol'],['bk','Basketbol']].map(([k,l])=>`<button aria-pressed="${simSpor===k}" data-spor="${k}">${l}</button>`).join('')}</div>`;
 function bsLim(d,thr=.7){const ks=Object.keys(d).sort((a,b)=>a-b);const u=ks.filter(k=>d[k]>=thr),a=ks.filter(k=>1-d[k]>=thr);return [u.length?u[u.length-1]:null,a.length?a[0]:null]}
+function bsIdd(m,ev,dp){const I=m.idd;if(!I||!I.rows||!I.rows.length)return '';const pc=p=>Math.round(p*100);
+ const ad=r=>r.k==='ms'?[ev+' kazanır',dp+' kazanır']:r.k==='h'?[`${ev} ${r.line>0?'+':''}${r.line}`,`${dp} ${-r.line>0?'+':''}${-r.line}`]:[`${r.lab} ${r.line} Üst`,`${r.lab} ${r.line} Alt`];
+ const sat=I.rows.map(r=>{if(!r.piy)return '';const i=r.mod[0]-r.piy[0]>=0?0:1,f=r.mod[i]-r.piy[i],gu=f>=.06&&r.mod[i]>=.55;
+  return `<div class="sm-r${gu?' sm-ok':''}"><span>${esc(ad(r)[i])}<small style="display:block;color:var(--dim);font-size:11px">iddaa ${r.o[i]?f2(r.o[i]):'–'} · piyasa %${pc(r.piy[i])} · model %${pc(r.mod[i])}</small></span><b>${f>0?'+':''}${pc(f)}</b><i>puan</i></div>`}).join('');
+ return `<div class="sm-g"><h4>iddaa.com baremleri · model ile piyasa</h4>${sat}<div style="font-size:11px;color:var(--dim);margin-top:6px">Her barem için modelin piyasadan daha olası bulduğu taraf ve aradaki fark (puan). Yeşil: model 6+ puan farklı ve %55+. Fark tek başına değer demek değil; basketbol karnesi gerçek baremlerle birikiyor. Bülten: ${I.ts?new Date(I.ts).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}):'–'}</div></div>`}
 function bsimRender(el){const S=D.bsim,K=(S&&S.karne&&S.karne.pazar)||{},pc=p=>Math.round(p*100);
  const GO=(S&&S.guven&&S.guven.ofs)||null;let cur={L:'',best:null};
  const guv=(p,key)=>{if(!GO)return p;const y=/üst$/.test(key||'')?'üst':/alt$/.test(key||'')?'alt':'diğer';return Math.min(.88,Math.max(.5,p+(GO.yon[y]||0)+(GO.lig[cur.L]||0)))};
@@ -1554,7 +1559,7 @@ function bsimRender(el){const S=D.bsim,K=(S&&S.karne&&S.karne.pazar)||{},pc=p=>M
   const eb=cur.best;h+=`<article class="sm-c">${eb?`<div class="sm-best">En güvenli: <b>${eb[0]}</b> · güven ${pc(eb[1])}</div>`:''}<div class="sm-h"><span>${L} · ${new Date(m.t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>
   <div class="sm-tt"><div>${crest(m.ev)}${esc(m.ev)}</div><div>${crest(m.dep)}${esc(m.dep)}</div></div>
   <div class="sm-sc">${Math.round(m.e[0])} – ${Math.round(m.e[1])}<small>beklenen skor · toplam ${(m.e[0]+m.e[1]).toFixed(1)} · fark ${(m.e[0]-m.e[1]>0?'+':'')}${(m.e[0]-m.e[1]).toFixed(1)} · ${ev} kazanır %${pc(m.ms)}</small><small>ilk yarı ${Math.round(m.e1[0])} – ${Math.round(m.e1[1])}</small></div>
-  <div class="sm-g"><h4>%70 sınırları — toplam, handikap</h4>${g}</div><div class="sm-g"><h4>Takım sayıları</h4>${t}</div><div class="sm-g"><h4>İlk yarı</h4>${i}</div>
+  <div class="sm-g"><h4>%70 sınırları — toplam, handikap</h4>${g}</div><div class="sm-g"><h4>Takım sayıları</h4>${t}</div><div class="sm-g"><h4>İlk yarı</h4>${i}</div>${bsIdd(m,ev,dp)}
   ${op?`<div class="sm-g"><h4>Toplam merdiveni (üst / alt)</h4>${lad(m.top,k=>k)}</div><div class="sm-g"><h4>Fark merdiveni (${ev} bu farktan fazla kazanır / kazanamaz)</h4>${lad(m.fark,k=>(+k>0?'':'')+k)}</div>`:''}
   <button class="sm-more" data-bso="${id}">${op?'Daha az':'Tüm baremler (merdiven)'}</button></article>`}
  if(Object.keys(K).length)h+=`<section class="sm-c"><h4>Basketbol simülasyon karnesi</h4><p class="sm-note">Bu sezon her maç yalnızca o güne kadarki veriyle simüle edildi; %70 sınır çizgileri gerçekte ne sıklıkla tuttu:</p>${Object.entries(K).map(([k,v])=>`<div class="sm-r${v.gercek>=.7?' sm-ok':''}"><span>${k}</span><b>%${pc(v.gercek)}</b><i>${v.n}</i></div>`).join('')}</section>`;

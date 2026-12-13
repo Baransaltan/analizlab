@@ -1,1 +1,1 @@
-{"kaynak": "espn", "response": []}
+{"kaynak": "espn", "response": [{"date": "2026-12-13T20:00Z", "status": {"short": "FT"}, "league": {"id": 12, "name": "NBA"}, "teams": {"home": {"name": "Brooklyn Nets"}, "away": {"name": "Boston Celtics"}}, "scores": {"home": {"quarter_1": 29, "quarter_2": 26, "quarter_3": 22, "quarter_4": 28, "over_time": null, "total": 105}, "away": {"quarter_1": 23, "quarter_2": 24, "quarter_3": 44, "quarter_4": 24, "over_time": null, "total": 115}}}]}

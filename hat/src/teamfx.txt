@@ -1,0 +1,45 @@
+# Takım eğilimleri: football-data arşivinden takımın son maçlarındaki korner ve kart ortalaması
+import sqlite3, unicodedata, re, difflib, numpy as np
+DB='/home/claude/data/archive.db'
+TDIV={17:'E0',18:'E1',8:'SP1',54:'SP2',35:'D1',44:'D2',23:'I1',53:'I2',34:'F1',182:'F2',52:'T1',238:'P1',37:'N1',38:'B1',36:'SC0',185:'G1',-102:'E2',-103:'E3',-104:'EC',-111:'SC1',-112:'SC2',-113:'SC3'}
+STOP={'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','bk','sv','vfb','vfl','tsg','club','de','calcio','istanbul','fsv','1','cfc','bc','ogc','stade','real','sporting','athletic','united','city','izmir','ankara'}
+def norm(n):
+    n=unicodedata.normalize('NFKD',n or '').encode('ascii','ignore').decode().lower()
+    t=[x for x in re.split(r'[^a-z0-9]+',n) if x and x not in STOP]; return ' '.join(t) or n
+def sim(a,b):
+    a,b=norm(a),norm(b)
+    if not a or not b: return 0
+    if a in b or b in a: return 0.95 if min(len(a),len(b))/max(len(a),len(b))>=0.5 else 0.7
+    return difflib.SequenceMatcher(None,a,b).ratio()
+con=sqlite3.connect(DB)
+ROWS=con.execute("SELECT div,date,home,away,hc,ac,hy,ay FROM m WHERE season IN('2425','2526','2627') AND hc IS NOT NULL ORDER BY date").fetchall()
+TEAMS={}
+for d,dt,h,a,hc,ac,hy,ay in ROWS:
+    for t in (h,a): TEAMS.setdefault((d,t),[]).append((hc+ac, None if hy is None else hy+ay))
+LAVG={}
+for (d,t),v in TEAMS.items():
+    for k,c in v: LAVG.setdefault(d,[[],[]]); LAVG[d][0].append(k); c is not None and LAVG[d][1].append(c)
+LAVG={d:(np.mean(v[0]),np.mean(v[1])) for d,v in LAVG.items()}
+GAVG=(np.mean([r[4]+r[5] for r in ROWS]),np.mean([r[6]+r[7] for r in ROWS if r[6] is not None]))
+def find(name,tid):
+    div=TDIV.get(tid); best=None
+    for (d,t) in TEAMS:
+        if div and d!=div: continue
+        s=sim(name,t)
+        if s>=(0.6 if div else 0.9) and (best is None or s>best[0]): best=(s,d,t)
+    return best
+def factor(d,t,i,last=40,prior=10):
+    v=[x[i] for x in TEAMS[(d,t)][-last:] if x[i] is not None]
+    if not v: return 1.0,0,None
+    m=np.mean(v); L=LAVG[d][i]; f=m/L
+    return (len(v)*f+prior)/(len(v)+prior),len(v),round(float(m),1)
+def expected(home,away,tid):
+    """(beklenen korner, beklenen kart, açıklama) veya None"""
+    a=find(home,tid); b=find(away,tid)
+    if not a or not b: return None
+    out=[]
+    for i in (0,1):
+        fa,na,ma=factor(a[1],a[2],i); fb,nb,mb=factor(b[1],b[2],i)
+        base=LAVG[a[1]][i] if a[1]==b[1] else GAVG[i]
+        out.append((base*fa*fb,ma,mb))
+    return {'kor':round(out[0][0],2),'krt':round(out[1][0],2),'kh':out[0][1],'ka':out[0][2],'ch':out[1][1],'ca':out[1][2],'th':a[2],'ta':b[2]}

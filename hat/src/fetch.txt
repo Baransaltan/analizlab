@@ -1,0 +1,164 @@
+# Günlük veri: sabah (yeni maç listesi, 4-5 ücretli istek) / akşam (sadece ücretsiz geçmiş oranlar ile tazeleme)
+import json, time, urllib.request, urllib.error, datetime as dt, os, sys, csv
+K=open('/home/claude/.oddspapi_key').read().strip(); B='https://api.oddspapi.io/v4/'
+APP='/home/claude/app'; DATA='/home/claude/data'
+# Aralık: sezonu biten MLS, Japonya, Brezilya, Norveç, İsveç ile kış arasına giren Meksika, Danimarka, Avusturya, İsviçre, Polonya çıkarıldı (basketbol günde 1 istek) (OddsPapi aylık kotası ay sonuna yetsin; Mart'ta geri eklenmeli)
+T={7: 'Şampiyonlar Ligi', 679: 'Avrupa Ligi', 34480: 'Konferans Ligi', 17: 'İngiltere Premier Lig', 18: 'İngiltere Championship', 8: 'İspanya La Liga', 54: 'İspanya La Liga 2', 35: 'Almanya Bundesliga', 44: 'Almanya 2. Bundesliga', 23: 'İtalya Serie A', 53: 'İtalya Serie B', 34: 'Fransa Ligue 1', 182: 'Fransa Ligue 2', 52: 'Türkiye Süper Lig', 238: 'Portekiz Liga', 37: 'Hollanda Eredivisie', 38: 'Belçika Pro Lig', 36: 'İskoçya Premiership', 185: 'Yunanistan Süper Lig', 155: 'Arjantin Liga'}
+UEFA={7:'UCL',679:'UEL',34480:'UECL'}
+MODE=sys.argv[1] if len(sys.argv)>1 else 'morning'
+HOURS=36
+def get(path,**p):
+    p['apiKey']=K; url=B+path+'?'+'&'.join(f'{k}={v}' for k,v in p.items())
+    for i in range(6):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'oran-analiz/1.0'}),timeout=180))
+        except urllib.error.HTTPError as e:
+            body=e.read().decode()[:300]
+            if e.code==429 and 'RATE' in body.upper(): time.sleep(3+3*i); continue
+            if e.code==404: return None
+            if e.code==403 and 'RESTRICTED' in body.upper(): return None   # Aralık 2026: ücretsiz plan başlamamış maçların geçmiş oranlarını vermiyor
+            if e.code>=500: time.sleep(5+5*i); continue
+            raise RuntimeError(f'{e.code} {body}')
+        except Exception: time.sleep(5)
+    return None
+def load(name,default):
+    p=os.path.join(APP,name)
+    try: return json.load(open(p))
+    except Exception: return default
+def price(mk,mid,oid):
+    try: return mk[str(mid)]['outcomes'][str(oid)]['players']['0']['price']
+    except: return None
+KEYS={'1':(101,101),'X':(101,102),'2':(101,103),'O25':(1010,1010),'U25':(1010,1011),'KGV':(104,104),'KGY':(104,105)}
+def series(m,mid,oid):
+    try: return sorted(m[str(mid)]['outcomes'][str(oid)]['players']['0'],key=lambda r:r['createdAt'])
+    except: return []
+def from_history(fid,start):
+    """opening, latest-before-start (closing once started), and final score if the match is over"""
+    h=get('historical-odds',fixtureId=fid,bookmakers='pinnacle'); t=time.time()
+    if not h: return None,t
+    m=h['bookmakers']['pinnacle']['markets']; op={}; cl={}
+    for k,(mi,oi) in KEYS.items():
+        s=[r for r in series(m,mi,oi) if r['createdAt']<start and r['price']>1]
+        if s: op[k]=s[0]['price']; cl[k]=s[-1]['price']
+    score=None; htr=None
+    best=None
+    for oid,v in m.get('10336',{}).get('outcomes',{}).items():
+        s=[r for r in sorted(v['players']['0'],key=lambda r:r['createdAt']) if r['active'] and r['createdAt']>start]
+        if s and (best is None or s[-1]['price']<best[0]): best=(s[-1]['price'],oid)
+    if best and best[0]<=1.10: score=CS.get(best[1])  # maç sonu kesinleşmemişse (geç gol riski) skoru kullanma
+    hb=None
+    for oid,lab in [('10208','1'),('10209','X'),('10210','2')]:
+        s=[r for r in series(m,10208,oid) if r['active'] and r['createdAt']>start]
+        if s and (hb is None or s[-1]['price']<hb[0]): hb=(s[-1]['price'],lab)
+    if hb and hb[0]<=1.12: htr=hb[1]
+    ser={}
+    for k in ('1','X','2'):
+        mi,oi=KEYS[k]; s=[r for r in series(m,mi,oi) if r['createdAt']<start and r['price']>1]
+        pts=[];last=None
+        for r in s:
+            if r['price']!=last: pts.append([r['createdAt'][:16],r['price']]); last=r['price']
+        if len(pts)>30:
+            step=len(pts)/29; pts=[pts[int(i*step)] for i in range(29)]+[pts[-1]]
+        ser[k]=pts
+    return {'open':op,'last':cl,'score':score,'htr':htr,'ser':ser},t
+CS=load('cs.json',{})
+now=dt.datetime.now(dt.timezone.utc); nowi=now.isoformat().replace('+00:00','Z')
+up=load('upcoming.json',{'matches':[]}); recent=load('recent.json',{}); teams=load('teams.json',{})
+prev={m['id']:m for m in up.get('matches',[])}
+# 1) maçı başlamış olanları "recent"e taşı (kapanış oranı + skor sonra doldurulur)
+for m in up.get('matches',[]):
+    if m['start']<=nowi and m['id'] not in recent:
+        recent[m['id']]={k:m[k] for k in ('id','start','lig','ev','dep','tid')} | {'closing':None,'score':None}
+# 2) yeni maç listesi
+# Kota koruması: sayılan istekleri atmadan önce kalan hakkı kontrol et; ay sonuna kadar her sabaha yetmeyecekse bugünü atla.
+def quota_ok(need):
+    try:
+        a=get('account') or {}
+        used=a.get('request_count', a.get('requestCount')); lim=a.get('request_limit', a.get('requestLimit'))
+        if used is None or lim is None: return True
+        import calendar
+        left=lim-used; days=calendar.monthrange(now.year,now.month)[1]-now.day
+        print(f'kota: {used}/{lim} kullanıldı, kalan {left}, ay sonuna {days} gün')
+        if left<need: print('KOTA KORUMASI: kalan istek bu sabah için yetmiyor; yeni liste alınmadı'); return False
+        return True
+    except Exception as e:
+        print('kota okunamadı',e); return True
+# iddaa (Nesine'deki oranlarla aynı) yalnızca en çok oynanan 5 turnuvada, günde 1 ek istek
+IDD=[7,679,52,17,8]
+QOK=quota_ok(-(-len(T)//5)+2) if MODE=='morning' else True
+if MODE=='morning' and not QOK:
+    out=[m for m in up.get('matches',[]) if m['start']>nowi]
+elif MODE=='morning':
+    fx=[]; ids=list(T)
+    for i in range(0,len(ids),5):
+        fx+=get('odds-by-tournaments',tournamentIds=','.join(map(str,ids[i:i+5])),bookmaker='pinnacle') or []; time.sleep(1.2)
+    IDO={}
+    try:
+        for f in get('odds-by-tournaments',tournamentIds=','.join(map(str,IDD)),bookmaker='iddaa') or []:
+            mk=f.get('bookmakerOdds',{}).get('iddaa',{}).get('markets',{})
+            o={k:price(mk,*v) for k,v in KEYS.items()}
+            o={k:v for k,v in o.items() if v and v>1.01}
+            if o: IDO[f['fixtureId']]=o
+        print('iddaa oranı alınan maç',len(IDO))
+    except Exception as e: print('iddaa oranları alınamadı',e)
+    need=[str(i) for f in fx for i in (f['participant1Id'],f['participant2Id']) if str(i) not in teams]
+    if need:
+        allp=get('participants',sportId=10) or {}
+        for i in set(need): teams[i]=allp.get(i,'?')
+    end=now+dt.timedelta(hours=HOURS); out=[]
+    for f in fx:
+        st=f['startTime']
+        if not(nowi<st<end.isoformat().replace('+00:00','Z')) or f.get('statusId')!=0: continue
+        mk=f.get('bookmakerOdds',{}).get('pinnacle',{}).get('markets',{})
+        o={k:price(mk,*v) for k,v in KEYS.items()}
+        if not all(o[k] for k in ['1','X','2','O25','U25']): continue
+        p=prev.get(f['fixtureId'],{})
+        out.append({'id':f['fixtureId'],'tid':f['tournamentId'],'start':st,'lig':T.get(f['tournamentId'],''),
+          'ev':teams.get(str(f['participant1Id']),'?'),'dep':teams.get(str(f['participant2Id']),'?'),'odds':o,'open':p.get('open'),'ser':p.get('ser'),
+          'iddaa':IDO.get(f['fixtureId']) or p.get('iddaa')})
+else:
+    out=[m for m in up.get('matches',[]) if m['start']>nowi]
+# 3) ücretsiz geçmiş oranlar: açılışı olmayanlar için açılış, akşam modunda herkes için güncel oran
+t=0
+for m in out:
+    if MODE=='morning' and m.get('open') and m.get('ser'): continue
+    time.sleep(max(0,5.3-(time.time()-t)))
+    r,t=from_history(m['id'],m['start'])
+    if r and r['open']:
+        m['open']=r['open']; m['ser']=r.get('ser')
+        if MODE!='morning' and all(r['last'].get(k) for k in ['1','X','2','O25','U25']): m['odds']={**m['odds'],**r['last']}
+    elif not m.get('open'):
+        # geçmiş oran alınamadı (ücretsiz plan kısıtı): ilk görülen oran açılış kabul edilir, seri o andan başlar
+        m['open']=dict(m['odds']); m['ser']={k:[[nowi[:16],m['odds'][k]]] for k in ('1','X','2') if m['odds'].get(k)}
+# 4) başlamış maçlar: kapanış oranı + skor (UEFA arşivine de eklenir)
+for fid,r0 in list(recent.items()):
+    if r0['start']<(now-dt.timedelta(days=6)).isoformat(): recent.pop(fid); continue
+    done_by=(dt.datetime.fromisoformat(r0['start'].replace('Z','+00:00'))+dt.timedelta(hours=2.5)).isoformat().replace('+00:00','Z')
+    if r0.get('closing') and (r0.get('score') or nowi<done_by): continue
+    if r0['start']>nowi: continue
+    time.sleep(max(0,5.3-(time.time()-t)))
+    r,t=from_history(fid,r0['start'])
+    if not r: continue
+    if r['last']: r0['closing']=r['last']; r0['open']=r['open']
+    if nowi>=done_by and r['score']: r0['score']=r['score']; r0['htr']=r['htr']
+U=f'{DATA}/uefa/uefa.csv'; os.makedirs(f'{DATA}/uefa',exist_ok=True)
+have=set()
+if os.path.exists(U): have={x['id'] for x in csv.DictReader(open(U))}
+cols=['id','div','season','date','home','away','psh','psd','psa','psch','pscd','psca','po25','pu25','co25','cu25','fthg','ftag','htr']
+new=[]
+for fid,r0 in recent.items():
+    if r0.get('tid') in UEFA and r0.get('score') and r0.get('closing') and fid not in have and ':' in r0['score']:
+        c=r0['closing']; o=r0.get('open') or c
+        if not all(c.get(k) for k in ['1','X','2','O25','U25']): continue
+        g1,g2=r0['score'].split(':'); y=r0['start'][:4]; mo=int(r0['start'][5:7]); s=f"{int(y[2:])-(mo<7):02d}{int(y[2:])+(mo>=7):02d}"
+        new.append({'id':fid,'div':UEFA[r0['tid']],'season':s,'date':r0['start'][:10],'home':r0['ev'],'away':r0['dep'],
+          'psh':o.get('1'),'psd':o.get('X'),'psa':o.get('2'),'psch':c['1'],'pscd':c['X'],'psca':c['2'],'po25':o.get('O25'),'pu25':o.get('U25'),
+          'co25':c['O25'],'cu25':c['U25'],'fthg':g1,'ftag':g2,'htr':r0.get('htr') or ''})
+if new:
+    newfile=not os.path.exists(U)
+    w=csv.DictWriter(open(U,'a',newline=''),fieldnames=cols)
+    if newfile: w.writeheader()
+    w.writerows(new)
+json.dump({'fetched':now.isoformat(),'mode':MODE,'matches':out},open(f'{APP}/upcoming.json','w'),ensure_ascii=False)
+json.dump(recent,open(f'{APP}/recent.json','w'),ensure_ascii=False)
+json.dump(teams,open(f'{APP}/teams.json','w'),ensure_ascii=False)
+print(MODE,len(out),'yaklaşan maç,',len(recent),'yakın geçmiş maç,',len(new),'yeni UEFA arşiv satırı')

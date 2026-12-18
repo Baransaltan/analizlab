@@ -1,0 +1,65 @@
+# Oran Analiz işlem hattı. Kullanım: python3 pipeline.py morning|evening
+import os, sys, subprocess, urllib.request, time
+MODE=sys.argv[1] if len(sys.argv)>1 else 'morning'
+W=os.path.dirname(os.path.abspath(__file__)); os.chdir(W)
+os.makedirs('/home/claude/data/fd',exist_ok=True); os.makedirs('/home/claude/data/uefa',exist_ok=True)
+LEAGUES=['E0','E1','SP1','SP2','D1','D2','I1','I2','F1','F2','T1','P1','N1','B1','SC0','G1','E2','E3','EC','SC1','SC2','SC3']
+# uygulamadan gelen UEFA arşivi
+import csv
+def merge_uefa():
+    rows={}
+    for p in [f'{W}/uefa_full.csv',f'{W}/uefa.csv','/home/claude/data/uefa/uefa.csv']:
+        if os.path.exists(p):
+            for r in csv.DictReader(open(p)):
+                if r.get('psch'): rows[r['id']]=r
+    if rows:
+        cols=list(next(iter(rows.values())).keys())
+        w=csv.DictWriter(open('/home/claude/data/uefa/uefa.csv','w',newline=''),fieldnames=cols); w.writeheader(); w.writerows(rows.values())
+merge_uefa()
+def dl(url,p):
+    req=urllib.request.Request(url,headers={'User-Agent':'oran-analiz/1.0'})
+    for i in range(4):
+        try: b=urllib.request.urlopen(req,timeout=60).read(); break
+        except Exception as e:
+            if i==3: raise
+            time.sleep(2+2*i)
+    open(p,'wb').write(b)
+for s in ['1617','1718','1819','1920','2021','2122','2223','2324','2425','2526']:
+    for l in LEAGUES:
+        p=f'/home/claude/data/fd/{l}_{s}.csv'
+        if not os.path.exists(p):
+            try: dl(f'https://football-data.co.uk/mmz4281/{s}/{l}.csv',p); time.sleep(.2)
+            except Exception as e: print('indirilemedi',l,s,e)
+os.makedirs('/home/claude/data/new',exist_ok=True)
+for c in ['BRA','ARG','USA','JPN','MEX','NOR','SWE','DNK','AUT','SWZ','POL']:
+    if MODE=='morning' or not os.path.exists(f'/home/claude/data/new/{c}.csv'):
+        try: dl(f'https://football-data.co.uk/new/{c}.csv',f'/home/claude/data/new/{c}.csv')
+        except Exception as e: print('indirilemedi',c,e)
+# güncel sezon her çalışmada yenilenir (maç sonu istatistikleri, xG); fixtures.csv: yaklaşan maçların hakemleri
+try: dl('https://raw.githubusercontent.com/martj42/international_results/master/results.csv','/home/claude/data/intl_results.csv')
+except Exception as e: print('milli sonuçlar indirilemedi',e)
+try: dl('https://football-data.co.uk/fixtures.csv','/home/claude/data/fixtures.csv')
+except Exception as e: print('fikstür indirilemedi',e)
+if True:
+    for l in LEAGUES:
+        try: dl(f'https://football-data.co.uk/mmz4281/2627/{l}.csv',f'/home/claude/data/fd/{l}_2627.csv')
+        except Exception as e: print('güncel sezon indirilemedi',l,e)
+# API-Football verisi kullanıcının bilgisayarındaki zamanlanmış betikten GitHub'a yazılır; bulut yalnızca oradan okur (API'ye istek atmaz)
+def gh_af():
+    import datetime as _d, re as _re, os as _os
+    t=_d.date.today(); paths=[f'fixtures?date={(t+_d.timedelta(days=i)).isoformat()}' for i in (-1,0,1,2)]+[f'injuries?date={(t+_d.timedelta(days=i)).isoformat()}' for i in (0,1,2)]
+    _os.makedirs('/home/claude/data/afc',exist_ok=True); n=0
+    for pth in paths:
+        fn='af__'+_re.sub(r'[^A-Za-z0-9]+','_',pth).strip('_')+'.json'
+        try: dl(f'https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/{fn}','/home/claude/data/afc/'+fn); n+=1
+        except Exception: pass
+    print('API-Football (bilgisayardan, GitHub üzerinden):',n,'dosya')
+try: gh_af()
+except Exception as e: print('API-Football GitHub okunamadı',e)
+for step,args in [('fetch.py',[MODE]),('apif.py',[]),('build_db.py',[]),('analyze.py',[]),('track.py',[]),('bask.py',[MODE]),('build.py',[])]:
+    if not os.path.exists(os.path.join(W,step)): continue
+    r=subprocess.run([sys.executable,os.path.join(W,step)]+args,cwd='/home/claude')
+    if r.returncode and step not in ('fetch.py','apif.py','intl.py','intl_eval.py','public_export.py','bask.py'): sys.exit(f'{step} başarısız')
+    if r.returncode and step=='fetch.py': print('UYARI: fetch.py başarısız (OddsPapi erişilemiyor); yedek mod ve sonuç takibiyle devam ediliyor')
+import shutil; shutil.copy('/home/claude/data/uefa/uefa.csv',f'{W}/uefa.csv') if os.path.exists('/home/claude/data/uefa/uefa.csv') else None
+print('tamam: index.html hazır')

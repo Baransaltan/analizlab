@@ -1,0 +1,199 @@
+# Tutmayan önerilerin maç sonrası incelemesi: maç nasıl oynandı, analiz mi yanıldı yoksa şans mı?
+# classify(): tek bir tutmayan seçimi gruplar. factors(): yanlış okumaların ortak noktalarını aramak için maç özellikleri.
+import sqlite3, datetime as dt, bisect
+DB='/home/claude/data/archive.db'
+GRP={'sans':'Şanssız','yanlis':'Yanlış okuma','dis':'Dış etken','dengeli':'Dengeli maç','nd':'Ayrım yok','veri':'İstatistik yok'}
+
+def _side(sel):
+    return 1 if sel.endswith(' 1') else (2 if sel.endswith(' 2') else 0)
+
+def _xg(sel,S,E,A):
+    """xG varsa (2026-27 ve sonrası) şut yerine pozisyon kalitesine bakar."""
+    g1,g2,x1,x2=S['g1'],S['g2'],S['x1'],S['x2']; r1,r2=S.get('r1') or 0,S.get('r2') or 0; t=g1+g2; T=x1+x2
+    nm={1:E,2:A}; f=lambda v:f'{v:.1f}'.replace('.',',')
+    if sel in ('MS 1','MS 2','ÇŞ 1-X','ÇŞ X-2'):
+        p=1 if sel in ('MS 1','ÇŞ 1-X') else 2; xp,xo=(x1,x2) if p==1 else (x2,x1); rp,ro=(r1,r2) if p==1 else (r2,r1)
+        if rp>0 and ro==0: return ('dis',f'{nm[p]} kırmızı kart gördü')
+        if xp-xo>=0.7: return ('sans',f'{nm[p]} pozisyon kalitesinde açık üstündü (xG {f(xp)}-{f(xo)}), sonucu alamadı')
+        if xo-xp>=0.3: return ('yanlis',f'{nm[p]} oyunda da geride kaldı (xG {f(xp)}-{f(xo)})')
+        return ('dengeli',f'maç dengeli geçti (xG {f(xp)}-{f(xo)})')
+    if sel in ('MS X','ÇŞ 1-2'):
+        if r1+r2>0: return ('dis','kırmızı kart dengeyi bozdu')
+        d=abs(x1-x2)
+        if sel=='MS X':
+            if d<=0.4: return ('sans',f'maç beklendiği gibi dengeliydi (xG {f(x1)}-{f(x2)}), skor farkı şanstan geldi')
+            if d>=1.0: return ('yanlis',f'bir taraf açık ara üstündü (xG {f(x1)}-{f(x2)})')
+            return ('dengeli',f'xG {f(x1)}-{f(x2)}')
+        if d>=1.0: return ('sans',f'bir taraf baskın oynadı (xG {f(x1)}-{f(x2)}) ama kazanamadı')
+        if d<=0.3: return ('yanlis',f'maç tamamen dengeli geçti (xG {f(x1)}-{f(x2)})')
+        return ('dengeli',f'xG {f(x1)}-{f(x2)}')
+    if sel[0].isdigit() and ('.5 Üst' in sel or '.5 Alt' in sel):
+        line=float(sel.split()[0])
+        if 'Üst' in sel:
+            if T>=line+0.6: return ('sans',f'toplam xG {f(T)} idi, gol {t} kaldı')
+            if T<=line-0.6: return ('yanlis',f'pozisyon az üretildi (toplam xG {f(T)})')
+            return ('dengeli',f'toplam xG {f(T)}, çizgiye yakın')
+        if r1+r2>0: return ('dis','kırmızı kart maçı açtı')
+        if T<=line-0.4: return ('sans',f'az pozisyona rağmen {t} gol çıktı (toplam xG {f(T)})')
+        if T>=line+0.6: return ('yanlis',f'maç açık geçti (toplam xG {f(T)})')
+        return ('dengeli',f'toplam xG {f(T)}, çizgiye yakın')
+    if sel=='KG Var':
+        z=[i for i,g in ((1,g1),(2,g2)) if g==0]; z=max(z,key=lambda i:(x1,x2)[i-1]); xz=(x1,x2)[z-1]
+        if xz>=1.2: return ('sans',f'{nm[z]} {f(xz)} xG üretti ama gol atamadı')
+        if xz<=0.5: return ('yanlis',f'{nm[z]} gol tehdidi yaratamadı ({f(xz)} xG)')
+        return ('dengeli',f'{nm[z]} {f(xz)} xG ile kaldı')
+    if sel=='KG Yok':
+        m=min(x1,x2)
+        if m<=0.6: return ('sans',f'az pozisyondan gol çıktı (zayıf tarafın xG\'si {f(m)})')
+        if m>=1.2: return ('yanlis',f'iki taraf da pozisyon buldu (xG {f(x1)}-{f(x2)})')
+        return ('dengeli',f'xG {f(x1)}-{f(x2)}')
+    return None
+
+def _one(sel,S,E,A):
+    """S: g1,g2,h1,h2,s1,s2,r1,r2,k,c. Dönüş (grup, gerekçe)."""
+    g1,g2,s1,s2,r1,r2=S['g1'],S['g2'],S.get('s1'),S.get('s2'),S.get('r1') or 0,S.get('r2') or 0
+    t=g1+g2; hs=s1 is not None and s2 is not None
+    nm={1:E,2:A}
+    if S.get('x1') is not None and S.get('x2') is not None and not sel.startswith(('Korner','Kart','İY')):
+        v=_xg(sel,S,E,A)
+        if v: return v
+    if sel.startswith('Korner') or sel.startswith('Kart'):
+        v=S.get('k') if sel.startswith('Korner') else S.get('c')
+        if v is None: return ('veri','')
+        line=float(sel.split()[1]); d=abs(v-line); w='korner' if sel.startswith('Korner') else 'kart'
+        return ('sans',f'{int(v)} {w} ile çizginin hemen {"altında" if v<line else "üstünde"} kaldı') if d<=1 else ('yanlis',f'{int(v)} {w}: beklentiden belirgin uzak')
+    if not hs: return ('veri','')
+    if sel in ('MS 1','MS 2','ÇŞ 1-X','ÇŞ X-2'):
+        p=1 if sel in ('MS 1','ÇŞ 1-X') else 2; o=3-p
+        sp,so=(s1,s2) if p==1 else (s2,s1); rp,ro=(r1,r2) if p==1 else (r2,r1)
+        if rp>0 and ro==0: return ('dis',f'{nm[p]} kırmızı kart gördü')
+        if sp+so==0: return ('dengeli','iki taraf da isabetli şut bulamadı')
+        if sp-so>=3 and sp/(sp+so)>=0.6: return ('sans',f'{nm[p]} isabetli şutta {sp}-{so} üstündü, sonucu alamadı')
+        if so-sp>=2: return ('yanlis',f'{nm[p]} oyunda da geride kaldı: isabetli şut {sp}-{so}')
+        return ('dengeli',f'maç dengeli geçti: isabetli şut {sp}-{so}')
+    if sel in ('MS X','ÇŞ 1-2'):
+        if r1+r2>0: return ('dis','kırmızı kart dengeyi bozdu')
+        if sel=='MS X':
+            w=1 if g1>g2 else 2; sw,sl=(s1,s2) if w==1 else (s2,s1)
+            if abs(s1-s2)<=2: return ('sans',f'maç beklendiği gibi dengeliydi (isabetli şut {s1}-{s2}), tek gol farkı belirledi')
+            if sw-sl>=4: return ('yanlis',f'{nm[w]} açık ara üstündü: isabetli şut {sw}-{sl}')
+            return ('dengeli',f'isabetli şut {s1}-{s2}')
+        if abs(s1-s2)>=4: return ('sans',f'bir taraf baskın oynadı (isabetli şut {s1}-{s2}) ama gol bulamadı')
+        if abs(s1-s2)<=1: return ('yanlis',f'maç tamamen dengeli geçti: isabetli şut {s1}-{s2}')
+        return ('dengeli',f'isabetli şut {s1}-{s2}')
+    if '.5 Üst' in sel or '.5 Alt' in sel:
+        line=float(sel.split()[0]); T=s1+s2
+        hi,lo={1.5:(9,5),2.5:(10,6),3.5:(12,8)}.get(line,(10,6))
+        if 'Üst' in sel:
+            if T>=hi: return ('sans',f'toplam {T} isabetli şut vardı, gol {t} kaldı')
+            if T<=lo: return ('yanlis',f'pozisyon az üretildi: toplam {T} isabetli şut')
+            return ('dengeli',f'toplam {T} isabetli şut, ortalama bir maç')
+        if r1+r2>0: return ('dis','kırmızı kart maçı açtı')
+        if T<=lo: return ('sans',f'az pozisyona rağmen {t} gol çıktı ({T} isabetli şut)')
+        if T>=hi: return ('yanlis',f'maç açık geçti: toplam {T} isabetli şut')
+        return ('dengeli',f'toplam {T} isabetli şut, ortalama bir maç')
+    if sel=='KG Var':
+        z=[i for i,g in ((1,g1),(2,g2)) if g==0]; z=min(z,key=lambda i:(s1,s2)[i-1])
+        sz=(s1,s2)[z-1]
+        if sz>=4: return ('sans',f'{nm[z]} {sz} isabetli şuta rağmen gol atamadı')
+        if sz<=1: return ('yanlis',f'{nm[z]} gol tehdidi yaratamadı ({sz} isabetli şut)')
+        return ('dengeli',f'{nm[z]} {sz} isabetli şutla kaldı')
+    if sel=='KG Yok':
+        m=min(s1,s2)
+        if m<=2: return ('sans',f'az pozisyondan gol çıktı (zayıf tarafın {m} isabetli şutu)')
+        if m>=4: return ('yanlis',f'iki taraf da pozisyon buldu (isabetli şut {s1}-{s2})')
+        return ('dengeli',f'isabetli şut {s1}-{s2}')
+    if sel.startswith('İY/MS'):
+        a,b=sel[6:].split('/'); ft='1' if g1>g2 else ('2' if g1<g2 else 'X')
+        if ft!=b:
+            gr,why=_one('MS '+b,S,E,A); return (gr,'maç sonucu: '+why)
+        return ('sans','maç sonucu doğru çıktı, ilk yarı farklı bitti')
+    return ('nd','')
+
+def classify(sel,S,E,A):
+    if '&' in sel:
+        from_ok=[]
+        for part in [x.strip() for x in sel.split('&')]:
+            ok=_hit(part,S)
+            if ok is False:
+                gr,why=_one(part,S,E,A); return (gr,f'{part} tutmadı: {why}' if why else '')
+        return ('nd','')
+    return _one(sel,S,E,A)
+
+def _hit(sel,S):
+    g1,g2=S['g1'],S['g2']; t=g1+g2
+    m={'MS 1':g1>g2,'MS X':g1==g2,'MS 2':g1<g2,'KG Var':g1>0 and g2>0,'KG Yok':g1==0 or g2==0}
+    if sel in m: return m[sel]
+    if '.5 ' in sel and sel[0].isdigit():
+        l=float(sel.split()[0]); return t>l if 'Üst' in sel else t<l
+    return None
+
+# ---- maç özellikleri (ortak nokta aramak için) ----
+class Hist:
+    """Lig maçlarından takım geçmişi: son maç tarihi ve son 5 maç puanı."""
+    def __init__(self):
+        con=sqlite3.connect(DB)
+        self.g={}
+        for div,date,h,a,fh,fa in con.execute("SELECT div,date,home,away,fthg,ftag FROM m WHERE fthg IS NOT NULL ORDER BY date"):
+            ph=3 if fh>fa else (1 if fh==fa else 0); pa=3 if fa>fh else (1 if fh==fa else 0)
+            self.g.setdefault(h,[]).append((date,ph)); self.g.setdefault(a,[]).append((date,pa))
+        self.st={}
+        for div,date,h,a,s1,s2,r1,r2 in con.execute("SELECT div,date,home,away,hst,ast,hr,ar FROM m"):
+            self.st[(div,date,h,a)]=(s1,s2,r1,r2)
+    def prev(self,team,date):
+        L=self.g.get(team)
+        if not L: return None,None
+        i=bisect.bisect_left(L,(date,))
+        if i==0: return None,None
+        last=L[i-1][0]
+        rest=(dt.date.fromisoformat(date[:10])-dt.date.fromisoformat(last[:10])).days
+        f=L[max(0,i-5):i]; pts=sum(p for _,p in f) if len(f)==5 else None
+        return rest,pts
+
+def factors(sel,cat,lig,date,pm,lift,mv,rest,pts,euro=None):
+    F={'Lig':lig,'Pazar':sel if not sel.startswith('İY/MS') else 'İY/MS','Kategori':cat}
+    s=_side(sel) if sel.startswith('MS') else 0
+    F['Taraf']='Ev sahibi seçimi' if s==1 else ('Deplasman seçimi' if s==2 else ('Beraberlik' if sel=='MS X' else 'Gol / diğer'))
+    if pm is not None: F['Piyasa olasılığı']='%60 üstü' if pm>=0.6 else ('%45-60' if pm>=0.45 else '%45 altı')
+    if lift is not None: F['Piyasadan farkımız']='6+ puan' if lift>=0.06 else ('3-6 puan' if lift>=0.03 else '3 puandan az')
+    if mv is not None: F['Oran hareketi']='Lehe döndü' if mv>=0.02 else ('Aleyhe döndü' if mv<=-0.02 else 'Sabit')
+    if rest is not None: F['Dinlenme']='3 gün ve altı' if rest<=3 else ('4-5 gün' if rest<=5 else '6+ gün')
+    if pts is not None: F['Son 5 maç formu']='Kötü (0-4 puan)' if pts<=4 else ('İyi (10+ puan)' if pts>=10 else 'Orta (5-9 puan)')
+    mo=int(date[5:7]); F['Sezon dönemi']='Sezon başı (Ağu-Eyl)' if mo in (7,8,9) else ('Sezon sonu (Nis-Haz)' if mo in (4,5,6) else 'Sezon ortası')
+    if euro is not None: F['Avrupa maçı']='Son 4 günde Avrupa maçı oynadı' if euro else 'Avrupa maçı yok'
+    return F
+
+# ---- Başarı gerçek mi? Her öneri grubunu piyasa olasılığına (yoksa modelin kendi olasılığına) karşı sınar ----
+import json as _json, math as _math, collections as _C
+def sig_key(cat,s):
+    if cat=='İY/MS':
+        t=s[-3:]; return 'İY/MS favori (1/1, 2/2)' if t in('1/1','2/2') else 'İY/MS X/X' if t=='X/X' else 'İY/MS sürpriz'
+    if cat in('Korner','Kart','Birleşik'): return cat+(' Üst' if 'Üst' in s else ' Alt' if 'Alt' in s else '')
+    return s
+def sig_compute(log):
+    rows=[]
+    for d in ('m','y'):
+        for v in (log.get(d) or {}).values():
+            for x in v.get('r',[]):
+                if x[7] is None or x[2] is None: continue
+                rows.append((v['d'],sig_key(x[0],x[1]),x[3] if x[3] is not None else x[2],x[3] is not None,int(x[7])))
+    rows.sort(); mid=rows[len(rows)//2][0] if rows else ''
+    G=_C.defaultdict(list)
+    for r in rows: G[r[1]].append(r)
+    out=[]
+    for k,L in G.items():
+        n=len(L)
+        if n<15: continue
+        df=lambda A:(sum(a[4] for a in A)-sum(a[2] for a in A))/len(A) if A else 0
+        A=[a for a in L if a[0]<mid]; B=[a for a in L if a[0]>=mid]
+        var=sum(a[2]*(1-a[2]) for a in L); hits=sum(a[4] for a in L)
+        z=(hits-sum(a[2] for a in L))/_math.sqrt(var) if var else 0
+        d=df(L); d1,d2=df(A),df(B)
+        if n<40: lab='az'
+        elif k=='İY/MS sürpriz' and hits<40: lab='sans'
+        elif z>=2 and d1>0 and d2>0: lab='gercek'
+        elif z<=-1.0 and d1<-0.02 and d2<-0.02 and n>=60: lab='zayif'
+        elif z>=1.5 and (d1<=0 or d2<=0): lab='sans'
+        else: lab='belirsiz'
+        out.append({'g':k,'n':n,'hit':round(hits/n,3),'exp':round(sum(a[2] for a in L)/n,3),'d':round(d,3),'d1':round(d1,3),'d2':round(d2,3),'z':round(z,1),'mkt':all(a[3] for a in L),'lab':lab})
+    out.sort(key=lambda x:-x['n']); return out

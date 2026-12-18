@@ -1,0 +1,53 @@
+# API-Football ağ katmanı. Bulut ortamının paylaşımlı IP'leri hesabın askıya alınmasına yol açtığı için
+# buluttan API-Football'a HİÇ istek gitmez. İstekler kullanıcının bilgisayarından curl ile yapılır:
+#   1) betik çalışır, önbellekte olmayan her istek yolu /home/claude/af_need.txt dosyasına yazılır (get() hata verir)
+#   2) `python3 afnet.py cmd <klasör>` bilgisayarda çalıştırılacak curl komutunu verir
+#   3) dosyalar buluta aktarılır, `python3 afnet.py import <dosya/klasör>...` önbelleğe alır, betik yeniden çalışır
+# Kullanım: python3 afnet.py need | cmd <klasör> | import <yol>... | clear
+import os, sys, json, re, time
+C='/home/claude/data/afc'; NEED='/home/claude/af_need.txt'
+os.makedirs(C,exist_ok=True)
+BASE='https://v3.football.api-sports.io/'
+def fname(path): return 'af__'+re.sub(r'[^A-Za-z0-9]+','_',path.lstrip('#/')).strip('_')+'.json'
+class Missing(RuntimeError): pass
+def get(path,max_age_min=None):
+    """önbellekteki yanıtın 'response' alanı; yoksa ihtiyaç listesine ekler ve Missing fırlatır"""
+    path=path.lstrip('#/'); p=os.path.join(C,fname(path))
+    if os.path.exists(p) and (max_age_min is None or time.time()-os.path.getmtime(p)<max_age_min*60):
+        d=json.load(open(p))
+        if d.get('errors'): raise RuntimeError(str(d['errors']))
+        return d.get('response',[])
+    have=set(open(NEED).read().split()) if os.path.exists(NEED) else set()
+    if path not in have: open(NEED,'a').write(path+'\n')
+    raise Missing('bilgisayardan alınacak: '+path)
+def need():
+    return [l.strip() for l in open(NEED)] if os.path.exists(NEED) else []
+if __name__=='__main__':
+    a=sys.argv[1:] or ['need']
+    if a[0]=='need': print('\n'.join(need()) or 'YOK')
+    elif a[0]=='clear':
+        if os.path.exists(NEED): os.remove(NEED)
+    elif a[0]=='cmd':
+        d=a[1] if len(a)>1 else 'oran_af'; K=open('/home/claude/.apifootball_key').read().strip(); n=need()
+        if not n: print('YOK'); sys.exit()
+        # her satır ayrı bir komut çağrısıdır (en çok 5 istek, dakikada 10 istek sınırı için aralarda 7 sn)
+        for j in range(0,len(n),5):
+            parts=[f'mkdir -p "{d}"']+(['sleep 7'] if j else [])
+            for i,p in enumerate(n[j:j+5]):
+                if i: parts.append('sleep 7')
+                parts.append(f'curl -sS -m 30 -H "x-apisports-key: {K}" "{BASE}{p}" -o "{d}/{fname(p)}"')
+            parts.append(f'ls "{d}"')
+            print(' && '.join(parts))
+    elif a[0]=='import':
+        n=0
+        for src in a[1:]:
+            fs=[os.path.join(r,f) for r,_,F in os.walk(src) for f in F] if os.path.isdir(src) else [src]
+            for f in fs:
+                b=os.path.basename(f)
+                if not (b.startswith('af__') and b.endswith('.json')): continue
+                try: d=json.load(open(f))
+                except Exception: print('okunamadı',b); continue
+                if isinstance(d.get('errors'),dict) and d['errors']: print('API hatası',b,d['errors'])
+                json.dump(d,open(os.path.join(C,b),'w')); n+=1
+        if os.path.exists(NEED): os.remove(NEED)
+        print('içe aktarıldı',n)

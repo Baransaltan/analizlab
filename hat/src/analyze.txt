@@ -1,0 +1,444 @@
+import datetime as dt
+import re
+import json, sys, numpy as np, math
+sys.path.insert(0,'/home/claude/app'); from engine import *
+X,Y,AM=load_archive()
+XB,YB,AB=load_bra()
+try:
+    import teaminfo
+except Exception:
+    teaminfo=None
+import teamfx
+CAL=json.load(open('/home/claude/app/calib.json')) if __import__('os').path.exists('/home/claude/app/calib.json') else {'cal':{},'steam':{}}
+LIG={'E0':'İngiltere Premier Lig','E1':'İngiltere Championship','SP1':'İspanya La Liga','SP2':'İspanya La Liga 2','D1':'Almanya Bundesliga','D2':'Almanya 2. Bundesliga','I1':'İtalya Serie A','I2':'İtalya Serie B','F1':'Fransa Ligue 1','F2':'Fransa Ligue 2','T1':'Türkiye Süper Lig','P1':'Portekiz Liga','N1':'Hollanda Eredivisie','B1':'Belçika Pro Lig','SC0':'İskoçya Premiership','G1':'Yunanistan Süper Lig','E2':'İng League One','E3':'İng League Two','EC':'İng National','SC1':'İskoçya 2. Lig','SC2':'İskoçya 3. Lig','SC3':'İskoçya 4. Lig'}
+d=json.load(open('/home/claude/app/upcoming.json'))
+recent=json.load(open('/home/claude/app/recent.json')) if __import__('os').path.exists('/home/claude/app/recent.json') else {}
+def nz(v): return None if v is None or (isinstance(v,float) and math.isnan(v)) else v
+BASE={k:round(float(np.nanmean(v)),3) for k,v in Y.items()}
+RAW=AM['raw']
+ALLK=np.nanmean(RAW[:,12]+RAW[:,13]); ALLC=np.nanmean(RAW[:,14]+RAW[:,15]); ALLG=np.nanmean(RAW[:,8]+RAW[:,9])
+IYC={}
+for a in '1X2':
+    for b in '1X2':
+        v=Y[f'İY/MS {a}/{b}']; ms=Y[f'MS {b}']; ok=~np.isnan(v)
+        IYC[f'{a}/{b}']=round(float(v[ok].sum()/ms[ok].sum()),3)
+AVG={'gol':round(float(ALLG),1),'kor':round(float(ALLK),1),'krt':round(float(ALLC),1)}
+
+# ---- Tekrar eden yanlışlar: 3 sezonluk geriye dönük testte (40 bin öneri) grup x lig bazında modelin hep aynı yönde yanıldığı yerler ----
+# Değer: [kategori düzeltmesinin ÜSTÜNE eklenecek sapma, örnek sayısı, sezon sezon sapma %]. Testte bu tablo 3 sezonun 3'ünde tahmini iyileştirdi;
+# 5 puandan fazla düşürdüğü öneriler model %63 derken %51-54 tuttu.
+HATA=json.loads('''{"2.5 Alt|B1":[0.042,154,[-0.8,13.0,23.8]],"2.5 Üst|B1":[-0.041,331,[-3.1,-6.3,-20.9]],"MS 1|B1":[0.031,146,[5.5,9.2,-4.3]],"Korner Üst|D1":[-0.042,488,[-3.4,-5.0,-10.6]],"2.5 Üst|D1":[0.048,377,[6.2,5.9,7.3]],"2.5 Alt|D1":[0.03,112,[7.0,21.9,-11.5]],"MS 1|D1":[-0.021,152,[-9.8,-11.1,27.4]],"MS 1|D2":[-0.022,176,[-4.5,-4.3,null]],"Kart Alt|D2":[-0.085,124,[-11.4,-19.1,null]],"MS 2|E0":[0.038,127,[10.7,13.9,-10.1]],"Korner Üst|E0":[0.058,522,[8.2,4.8,13.9]],"Kart Alt|E0":[-0.026,372,[-4.5,-5.5,3.7]],"2.5 Alt|E0":[-0.027,181,[-8.4,0.1,-4.5]],"Kart Alt|E1":[0.045,246,[6.5,9.1,9.6]],"İY/MS X/X|E1":[-0.022,287,[-2.5,-3.3,-3.6]],"Birleşik Alt|E1":[0.037,241,[10.7,4.3,1.2]],"Kart Üst|E1":[-0.091,175,[-15.5,-15.6,-25.2]],"Korner Alt|E1":[-0.044,172,[-9.4,-7.8,-12.4]],"Korner Üst|F1":[-0.076,272,[-13.3,-12.4,-8.0]],"Kart Alt|F1":[0.047,235,[7.1,7.2,12.9]],"MS 1|F1":[0.031,138,[-1.7,7.6,19.5]],"Birleşik Üst|F1":[0.022,237,[3.3,1.6,8.2]],"2.5 Alt|F2":[-0.024,469,[-6.5,0.7,1.9]],"İY/MS X/X|F2":[-0.02,184,[-0.7,-7.4,-1.2]],"Kart Üst|F2":[-0.083,211,[-24.0,0.7,null]],"2.5 Alt|G1":[-0.047,238,[-16.8,1.9,-4.9]],"Kart Üst|G1":[0.103,141,[18.7,22.8,null]],"2.5 Üst|G1":[0.027,156,[12.8,0.9,null]],"Kart Alt|G1":[-0.084,125,[-21.1,-15.4,null]],"Korner Alt|G1":[0.053,145,[11.6,9.8,null]],"Korner Üst|G1":[-0.023,104,[-5.3,-5.5,null]],"Birleşik Alt|I1":[-0.034,173,[-9.4,-3.0,-3.6]],"İY/MS favori|I1":[0.024,376,[5.2,1.3,3.1]],"MS 1|I1":[0.028,162,[5.3,6.5,2.5]],"Kart Alt|I1":[0.068,210,[11.2,11.8,17.0]],"2.5 Alt|I2":[-0.035,571,[-5.1,-2.7,-7.5]],"İY/MS X/X|I2":[0.022,210,[8.1,-2.3,10.0]],"Korner Alt|I2":[0.025,297,[-0.8,5.6,6.0]],"Kart Üst|I2":[0.088,366,[21.0,12.3,-10.1]],"Birleşik Üst|I2":[-0.023,102,[-2.5,-7.0,null]],"Birleşik Üst|N1":[-0.032,234,[-6.9,-9.9,10.0]],"Kart Alt|N1":[0.091,329,[9.0,14.7,23.5]],"MS 1|N1":[-0.021,143,[-3.8,-2.1,-14.4]],"Birleşik Alt|P1":[-0.022,125,[-4.5,0.9,-16.7]],"Kart Alt|P1":[-0.105,220,[-19.5,-14.9,-15.8]],"2.5 Üst|P1":[0.025,230,[3.6,0.2,10.1]],"Birleşik Üst|P1":[0.024,213,[9.2,-3.4,7.0]],"Kart Üst|P1":[0.053,163,[6.4,10.0,13.1]],"Korner Üst|SC0":[0.067,219,[17.1,7.8,6.8]],"Kart Alt|SC0":[0.052,172,[13.9,9.7,null]],"2.5 Alt|SC0":[-0.025,212,[-3.0,-6.7,null]],"2.5 Üst|SC0":[0.032,190,[4.1,9.6,null]],"İY/MS sürpriz|SP1":[0.022,207,[4.7,3.9,2.0]],"Korner Alt|SP1":[0.023,293,[7.8,1.2,-2.1]],"Birleşik Üst|SP1":[0.03,211,[2.5,8.9,3.8]],"Kart Üst|SP2":[0.022,582,[3.5,1.2,4.7]],"MS 1|SP2":[0.022,196,[0.8,8.8,-2.7]],"2.5 Üst|T1":[0.037,333,[2.8,6.2,8.9]],"Kart Alt|T1":[-0.115,271,[-16.3,-24.0,1.2]],"İY/MS favori|T1":[0.026,383,[1.2,5.2,4.0]],"Korner Üst|T1":[-0.029,376,[-3.5,-2.3,-12.2]],"2.5 Alt|T1":[0.026,247,[6.5,-0.0,10.4]]}''')
+RLIG={v:k for k,v in LIG.items()}
+def _gkey(cat,s):
+    if cat=='İY/MS':
+        t=s[-3:]; return 'İY/MS favori' if t in('1/1','2/2') else 'İY/MS X/X' if t=='X/X' else 'İY/MS sürpriz'
+    if cat in('Korner','Kart','Birleşik'): return cat+(' Üst' if 'Üst' in s else ' Alt' if 'Alt' in s else '')
+    return s
+def _hata(cat,s,lig):
+    return HATA.get(f"{_gkey(cat,s)}|{RLIG.get(LGN2.get(lig,lig))}")
+LGN2={'İng Premier':'İngiltere Premier Lig','İng Championship':'İngiltere Championship','İsp La Liga':'İspanya La Liga','İsp La Liga 2':'İspanya La Liga 2'}
+def _off(cat,s):
+    o,_=learned(f"C|{cat}")
+    ns,ds=LIVE.get(f"S|{s}",[0,0.0])
+    if ns>=30: o+=max(-0.06,min(0.06,(ds-ns*o)/(ns+100)))
+    return max(-0.12,min(0.12,o))
+def _ogr(out,cat,p,cands,base):
+    # Model X'i seçti; öğrenme her adayın olasılığını geçmiş sonuçlara göre düzeltip yeniden sıralar: X'i doğrular ya da Y'yi gösterir.
+    if not out or out[-1]['s']!=p['s']: return
+    sc=lambda r:r['h']+_off(cat,r['s'])-base(r)
+    best=max(cands,key=sc); o=_off(cat,p['s'])
+    g={'o':round(o,3)}
+    if best['s']!=p['s'] and sc(best)-sc(p)>=0.01: g.update(alt=best['s'],ah=round(min(0.98,best['h']+_off(cat,best['s'])),3),ad=round(sc(best)-sc(p),3))
+    out[-1]['ogr']=g
+def make_recs(m,rows,exp,P,fit):
+    R={r['s']:r for r in rows}; out=[]
+    def add(cat,pick,why,lift,kind):
+        t=(.12,.07) if kind=='b' else (.05,.025)
+        st='g' if lift>=t[0] else ('b' if lift>=t[1] else ('u' if kind=='m' else 'h'))
+        _ar,_of,_en=area(cat,m.get('lig',''))
+        # Öğrenme: kategori + seçim türü. Lige göre öğrenme ileri tarih testlerinde tahmini iyileştirmedi (kullanılmıyor).
+        _o=_off(cat,pick['s']) if not m.get('_bra') else 0.0
+        _hv=_hata(cat,pick['s'],m.get('lig','')) if not m.get('_bra') else None
+        if _hv:
+            if _hv[0]<=-0.05: return
+            _o=max(-0.15,min(0.15,_o+_hv[0]))
+        hadj=min(0.98,max(0.02,pick['h']+_o)); nn=pick.get('n',300) or 300
+        lb=hadj-(hadj*(1-hadj)/nn)**0.5; pc=max(0.01,min(lb,pick['m']) if pick['m'] is not None else lb)
+        out.append({'area':_ar,'aoff':round(_o,3),'hraw':pick['h'],'noal':bool(m.get('_bra')),'cat':cat,'s':pick['s'],'h':round(hadj,3),'pm':pick['m'],'min':round(1/pc,2),'lift':round(lift,3),'kind':kind,'st':st,'why':why})
+    _add0=add
+    def add(cat,pick,why,lift,kind):
+        k=len(out); _add0(cat,pick,why,lift,kind)
+        if len(out)>k:
+            hv=_hata(cat,pick['s'],m.get('lig',''))
+            if hv: out[-1]['hata']={'o':hv[0],'n':hv[1],'per':hv[2],'lig':m.get('lig','')}
+    pc=lambda v:'–' if v is None else f"%{round(v*100)}"
+    # Sonuç ve gol: piyasadan en çok ayrışan
+    c=[r for r in rows if r['m'] is not None and r['m']>=0.40 and 1.35<=r['min']<=2.3 and (r['s'].startswith(('MS','1.5','2.5','3.5','KG'))) and ' & ' not in r['s'] and (not m.get('_bra') or r['s'].startswith('MS'))]
+    if c and fit!='zayıf':
+        p=sorted(c,key=lambda r:(-(r['h']-r['m']),-r['h']))[0]
+        add('Sonuç ve gol',p,f"Benzer maçlarda {pc(p['h'])}, piyasa {pc(p['m'])}. Ortalama {exp['gol']} gol (genel {AVG['gol'] if not m.get('_bra') else 2.4}).",p['h']-p['m'],'m')
+        if not m.get('_bra'): _ogr(out,'Sonuç ve gol',p,c,lambda r:r['m'])
+    # Yüksek olasılık: piyasa ve benzer maçların ikisinin de %63+ gördüğü MS / 2.5 seçimi (düşük oranlı, isabet amaçlı). Maç başına en fazla bir.
+    if fit!='zayıf' and not m.get('_bra'):
+        _hc=[r for r in rows if r['s'] in ('MS 1','MS 2','2.5 Üst','2.5 Alt') and r.get('m') is not None and min(r['h'],r['m'])>=0.63 and not any(o['s']==r['s'] for o in out)]
+        if _hc:
+            _q=max(_hc,key=lambda r:min(r['h'],r['m']))
+            add('Yüksek olasılık',_q,f"Benzer maçlarda {pc(_q['h'])}, piyasa {pc(_q['m'])}. İkisi de %63 üstünde; oran düşük, amaç isabet.",_q['h']-_q['m'],'m')
+    # İY/MS: MS olasılığı x genel geçiş oranına göre
+    c=[r for r in rows if r['s'].startswith('İY/MS')]
+    if c and fit!='zayıf':
+        def ex(r):
+            a,b=r['s'][6:].split('/'); ms=R['MS '+b]; return (ms['m'] if ms['m'] is not None else ms['h'])*IYC[a+'/'+b]
+        p=sorted(c,key=lambda r:-(r['h']-ex(r)))[0]
+        top=sorted(c,key=lambda r:-r['h'])[:3]
+        if p['h']>=0.12:
+            add('İY/MS',p,f"MS oranlarından beklenen {pc(ex(p))}, benzer maçlarda {pc(p['h'])}. En olası sonuçlar: "+', '.join(f"{r['s'][6:]} {pc(r['h'])}" for r in top)+'.',p['h']-ex(p),'i')
+            _ogr(out,'İY/MS',p,[r for r in c if r['h']>=0.12],ex)
+    # Birleşik: ilişki katsayısı genel arşivden değil, bu maçın benzerlerinden alınır; sinyal ancak tek tek piyasalarda
+    # benzer maçlar piyasadan ayrışıyorsa doğar. Piyasanın açıkça zayıf gördüğü (olasılığı %40 altı) bir bileşen varsa önerilmez.
+    c=[r for r in rows if ' & ' in r['s'] and r['h']>=0.30]
+    if c and fit!='zayıf' and not m.get('_bra'):
+        def parts(r):
+            a,b=r['s'].split(' & '); return R.get(a),R.get(b)
+        def ok(r):
+            A_,B_=parts(r)
+            if not A_ or not B_: return False
+            return all(x['m'] is None or x['m']>=0.40 for x in (A_,B_))
+        def exj(r):
+            A_,B_=parts(r); pa=A_['m'] if A_['m'] is not None else A_['h']; pb=B_['m'] if B_['m'] is not None else B_['h']
+            rho=r['h']/max(1e-6,A_['h']*B_['h'])
+            return pa*pb*rho
+        c=[r for r in c if ok(r)]
+        if c:
+            p=sorted(c,key=lambda r:-(r['h']-exj(r)))[0]; lift=p['h']-exj(p)
+            if lift>=0.015:
+                add('Birleşik',p,f"Piyasa oranları ve bu maça benzeyenlerdeki ilişkiyle beklenen {pc(exj(p))}, benzer maçlarda birlikte gerçekleşme {pc(p['h'])}.",lift,'i')
+    for cat,pre,key in [('Korner','Korner','kor'),('Kart','Kart','krt')]:
+        if m.get('lig') in ('Şampiyonlar Ligi','Avrupa Ligi','Konferans Ligi') and not m.get('_tfx'): continue
+        c=[r for r in rows if r['s'].startswith(pre) and r['h']>=0.5 and BASE.get(r['s']) is not None]
+        if not c: continue
+        p=sorted(c,key=lambda r:-(r['h']-BASE[r['s']]))[0]; lift=p['h']-BASE[p['s']]
+        if lift<0.04: continue
+        tf=m.get('_tfx'); ad='korner' if key=='kor' else 'kart'
+        extra=f" {tf['th']} maç başı {tf['kh' if key=='kor' else 'ch']}, {tf['ta']} {tf['ka' if key=='kor' else 'ca']} {ad} görüyor." if tf else ''
+        rf=m.get('_ref')
+        if key=='krt' and rf and rf.get('cnt',0)>=5: extra+=f" Hakem {rf['n']} son {rf['cnt']} maçında ortalama {rf['avg']} kart gösterdi (lig {rf['lg']})." 
+        add(cat,p,f"Beklenen {exp[key]} {ad} (genel {AVG[key]}).{extra}",lift,'b')
+    return out
+JC={}
+for k in Y:
+    if ' & ' in k:
+        a,b=k.split(' & '); v=Y[k]; ok=~np.isnan(v)
+        JC[k]=round(float(v[ok].mean()/(Y[a][ok].mean()*Y[b][ok].mean())),3)
+
+# ---- öğrenme: geçmiş sezon testleri + canlı takip sonuçlarından, kategori x lig ve kategori x sinyal bazında düzeltme ----
+def cat_of(sel):
+    if ' & ' in sel: return 'Birleşik'
+    if sel.startswith('İY/MS'): return 'İY/MS'
+    if sel.startswith('Korner'): return 'Korner'
+    if sel.startswith('Kart'): return 'Kart'
+    if sel.startswith(('MS','ÇŞ','1.5','2.5','3.5','KG')): return 'Sonuç ve gol'
+    return None
+PRIOR=CAL.get('learn',{})
+LIVE={}
+SIG={}
+try:
+    _log=json.load(open('/home/claude/app/recs.json'))
+    import postmortem as _PM; SIG={g['g']:g for g in _PM.sig_compute(_log)}
+    LGN={'İng Premier':'İngiltere Premier Lig','İng Championship':'İngiltere Championship','İsp La Liga':'İspanya La Liga','İsp La Liga 2':'İspanya La Liga 2','Alm Bundesliga':'Almanya Bundesliga','Alm 2.Bundesliga':'Almanya 2. Bundesliga','İta Serie A':'İtalya Serie A','İta Serie B':'İtalya Serie B','Fra Ligue 1':'Fransa Ligue 1','Fra Ligue 2':'Fransa Ligue 2','Süper Lig':'Türkiye Süper Lig','Portekiz':'Portekiz Liga','Hollanda':'Hollanda Eredivisie','Belçika':'Belçika Pro Lig','İskoçya':'İskoçya Premiership','Yunanistan':'Yunanistan Süper Lig'}
+    for _e in list(_log.get('m',{}).values())+list(_log.get('y',{}).values()):
+        _e['l']=LGN.get(_e['l'],_e['l'])
+        for _r in _e['r']:
+            if _r[7] is None: continue
+            for _k in (f"C|{_r[0]}",f"CL|{_r[0]}|{_e['l']}",f"CS|{_r[0]}|{_r[6]}",f"S|{_r[1]}"):
+                _a=LIVE.setdefault(_k,[0,0.0]); _a[0]+=1; _a[1]+=_r[7]-_r[2]
+except Exception: pass
+WL,KS=2.0,150
+def learned(k):
+    nb,db=PRIOR.get(k,[0,0.0]); nl,dl=LIVE.get(k,[0,0.0])
+    en=nb+WL*nl
+    return ((db+WL*dl)/(en+KS) if en else 0.0), en
+def area(cat,lig):
+    off,en=learned(f"CL|{cat}|{lig}")
+    if en<150: return None,off,en
+    return ('zayif' if off<=-0.04 else 'guclu' if off>=0.03 else None),off,en
+# ---- İsabet ve Korner+ karnelerinden öğrenme (hiyerarşik büzme: önce genel sapma, sonra seçim türüne özgü sapma) ----
+def _klgrp(s):
+    if s.startswith('Kart'): return 'Kart '+s.split()[-1]
+    if s.startswith('En çok'): return 'En çok korner'
+    if 'handikap' in s: return 'Korner handikap'
+    if s.startswith('Ev sahibi korner'): return 'Ev sahibi korner Üst'
+    if s.startswith('Deplasman korner'): return 'Deplasman korner '+s.split()[-1]
+    if s.startswith('Toplam'): return 'Toplam korner'
+    return s
+def _shrink(P,kg,ks,cap,grp):
+    P=[p for p in P if p and p[2] is not None]
+    if not P: return 0.0,{},[]
+    g=sum(p[2]-p[1] for p in P)/(len(P)+kg); by={}
+    for p in P: by.setdefault(grp(p[0]),[]).append(p)
+    off={}; summ=[]
+    for k,v in by.items():
+        o=(sum(p[2]-p[1] for p in v)+ks*g)/(len(v)+ks); off[k]=round(max(-cap,min(cap,o)),3)
+        summ.append({'k':k,'n':len(v),'hit':round(sum(p[2] for p in v)/len(v),3),'exp':round(sum(p[1] for p in v)/len(v),3),'off':off[k]})
+    return round(max(-cap,min(cap,g)),3),off,sorted(summ,key=lambda x:-x['n'])
+try:
+    _E=list(_log.get('m',{}).values())+list(_log.get('y',{}).values())+list(_log.get('n',{}).values())
+    HG,HOFF,HSUM=_shrink([e.get('hp') for e in _E],150,100,0.08,lambda s:s)
+    KG,KOFF,KSUM=_shrink([e.get('kp') for e in _E],150,60,0.10,_klgrp)
+except Exception as _x:
+    print('isabet öğrenme hesaplanamadı',_x); HG,HOFF,HSUM,KG,KOFF,KSUM=0.0,{},[],0.0,{},[]
+HSEL=('MS 1','MS 2','ÇŞ 1-X','ÇŞ X-2','ÇŞ 1-2','1.5 Üst','2.5 Üst','2.5 Alt','3.5 Alt','KG Var','KG Yok')
+# Seçim yanlılığı: maç başına en yüksek olasılık seçildiğinde %67+ bantta geçmişte ~1 puan şişkinlik ölçüldü
+def hadj(s,h): return round(min(0.97,max(0.03,h-(0.01 if h>=0.67 else 0)+HOFF.get(s,HG))),3) if s in HSEL else h
+# Post-mortem dersi: tutmayan 'Korner 9.5 Alt' önerilerinin %71'i açık yanlış okumaydı (maç kornerli geçti).
+# Toplam korneri doğrudan tahmin eden korner modeli aynı yönü göstermiyorsa eski benzer-maç korner önerisi düşürülür.
+def kfilter(recs,kor):
+    km=(kor or {}).get('m')
+    if not km: return recs
+    out=[]
+    for r in recs:
+        if r['cat']=='Korner':
+            p=r['s'].split(); 
+            try: line=float(p[1])
+            except Exception: out.append(r); continue
+            lad=dict((l,v) for l,v in ((kor.get('lad') or {}).get('top') or []))
+            up=lad.get(line)
+            if up is None: up=km['tp'][1]
+            if (p[-1]=='Alt' and up>0.5) or (p[-1]=='Üst' and up<0.5): continue
+        out.append(r)
+    return out
+# ---- Maç okuması: 66 bin maçlık arşiv testinde (2016-2026, sezon sezon) oranın ÖTESİNDE bilgi taşıdığı kanıtlanan istatistikler ----
+# Gol/şut/ilk yarı/form istatistikleri MS, 2.5, İY sonuçlarında orana anlamlı bilgi eklemedi (log-kayıp kazancı <0.0003).
+# İstisna: iki takımın isabetli şut üretimi x rakip savunması (zayıf olan taraf). Zayıfsa KG Var, gol piyasasının beklediğinden ~3 puan az (10 sezonun 10'unda).
+OKU={'kg':{'c':[0.1978,1.1300,1.1936,0.2747],'i':1.5960,'bc':[0.1341,1.4516,1.5020],'bi':1.8987},'x1':{'c':[-0.4619,0.9549,0.3772,0.1403],'i':-1.1275,'bc':[-0.5749,1.4965,0.8923],'bi':-0.5337}}
+def _lgt(p): p=min(0.98,max(0.02,p)); return math.log(p/(1-p))
+def _sg(v): return 1/(1+math.exp(-v))
+def okuma(recs,P,PO,tih,tia,kor=None):
+    stkg=None
+    try:
+        if tih and tia and None not in (tih.get('satt'),tih.get('sdef'),tia.get('satt'),tia.get('sdef')):
+            stkg=math.log(min(tih['satt']*tia['sdef'],tia['satt']*tih['sdef'])+1e-3)
+    except Exception: stkg=None
+    def dlt(k):
+        if stkg is None or not P or PO is None: return None
+        z=[_lgt(PO),_lgt(P[0]),_lgt(P[2])]; M=OKU[k]
+        return _sg(M['i']+sum(a*b for a,b in zip(M['c'],z+[stkg])))-_sg(M['bi']+sum(a*b for a,b in zip(M['bc'],z)))
+    out=[]
+    for r in recs:
+        s=r['s']; g=_PM.sig_key(r['cat'],s) if SIG else None; sg=SIG.get(g) if g else None
+        r['sg']=sg['lab'] if sg else 'az'
+        if sg: r['sgt']=f"{g}: {sg['n']} öneride {round(sg['hit']*100)}% tuttu, {'piyasa' if sg['mkt'] else 'model'} %{round(sg['exp']*100)} bekliyordu ({'+' if sg['d']>=0 else ''}{round(sg['d']*100,1)} puan)."
+        if r['sg']=='zayif': continue
+        oku=[]
+        if 'KG' in s and ' & ' not in s:
+            d=dlt('kg')
+            if d is not None:
+                w='zayıf' if stkg<-0.48 else 'güçlü' if stkg>-0.054 else 'orta'
+                d_=d if 'Var' in s else -d
+                oku.append(f"İsabetli şut dengesi {w}: {('KG Var' if 'Var' in s else 'KG Yok')} ihtimalini {'+' if d_>=0 else ''}{round(d_*100,1)} puan etkiliyor (arşivde 10 sezonun 10'unda tutarlı).")
+                if d_<=-0.02: continue
+                r['h']=round(min(0.98,max(0.02,r['h']+d_)),3)
+        elif s.endswith('X/1') and r['cat']=='İY/MS':
+            d=dlt('x1')
+            if d is not None:
+                oku.append(f"İsabetli şut dengesi X/1 ihtimalini {'+' if d>=0 else ''}{round(d*100,1)} puan etkiliyor.")
+                r['h']=round(min(0.98,max(0.01,r['h']+d)),3)
+        elif r['cat'] in ('Sonuç ve gol','Birleşik') or r['cat']=='İY/MS':
+            oku.append("Takımların gol, şut, ilk yarı ve form istatistikleri bu pazarda oranın bilmediği bir şey söylemiyor (66 bin maç testi). Öneri benzer oranlı maçlara dayanıyor, istatistik desteği yok.")
+        elif r['cat']=='Korner' and kor and kor.get('lad'):
+            # Korner okuması: toplam korner arşivde zayıf öngörülüyor (r=0.17); takım korneri daha öngörülebilir. Model X'i zayıf görürse Y'yi önerir.
+            try:
+                L=float(s.split()[1]); up='Üst' in s
+                qt=dict((a_,b_) for a_,b_ in kor['lad'].get('top',[])).get(L)
+                qx=None if qt is None else (qt if up else 1-qt)
+                C_=[(f"Ev sahibi korner {l} Üst",q) for l,q in kor['lad'].get('ev',[])]+[(f"Deplasman korner {l} Üst",q) for l,q in kor['lad'].get('dep',[])]
+                C_=[c for c in C_ if 0.65<=c[1]<=0.80]
+                y=min(C_,key=lambda c:abs(c[1]-0.72)) if C_ else None
+                if qx is not None and qx<0.5: continue
+                if y:
+                    deg=qx is not None and qx<0.58
+                    r['kalt']={'s':y[0],'p':round(y[1],3),'x':None if qx is None else round(qx,3),'deg':deg}
+                    oku.append((f"Korner okuması: {s} değil, {y[0]}. " if deg else f"Korner okuması: {s} korunuyor; takım bazlı alternatif {y[0]}. ")+f"Korner modeli {s} için %{round((qx or 0)*100)}, {y[0]} için %{round(y[1]*100)} veriyor. Toplam korner zor öngörülüyor, takım korneri daha güvenilir.")
+                else:
+                    oku.append(f"Korner modeli {s} için %{round((qx or 0)*100)} veriyor; uygun takım bazlı alternatif yok.")
+            except Exception: pass
+        elif r['cat'] in ('Korner','Kart'):
+            oku.append("Bu pazarda öneri takım ve hakem istatistiklerinden geliyor; piyasa bu pazarı ana pazarlar kadar keskin fiyatlamıyor.")
+        r['oku']=oku; out.append(r)
+    return out
+LEARN_SUM=[]
+for _k in set(PRIOR)|set(LIVE):
+    if _k.startswith('CL|'):
+        _o,_n=learned(_k); _c,_l=_k.split('|')[1:]
+        if _n>=150: LEARN_SUM.append({'cat':_c,'lig':_l,'off':round(_o,3),'n':int(_n),'live':LIVE.get(_k,[0])[0]})
+LEARN_SUM.sort(key=lambda x:x['off'])
+res=[]
+# Hakem: football-data fikstüründe (İngiltere ve İskoçya) yaklaşan maçların hakemi var. Geçmiş testte (2016-2024 eğitim, 2024-26 test)
+# hakemin önceki maçlardaki kart ortalaması kart tahminini iyileştirdi: kayma = 0.43 x (hakem ortalaması - lig ortalaması), az maçlı hakem ligine çekilir.
+import csv as _csv, sqlite3 as _sq, datetime as _dt
+FIX=[]
+try:
+    for _r in _csv.DictReader(open('/home/claude/data/fixtures.csv',encoding='utf-8-sig',errors='ignore')):
+        if (_r.get('Referee') or '').strip():
+            try: FIX.append((_r['Div'],_dt.datetime.strptime(_r['Date'],'%d/%m/%Y').date(),_r['HomeTeam'],_r['AwayTeam'],_r['Referee'].strip()))
+            except Exception: pass
+except Exception: pass
+_RC=_sq.connect('/home/claude/data/archive.db')
+def referee(m,div):
+    if div not in ('E0','E1','SC0') or not FIX: return None
+    d0=_dt.date.fromisoformat(m['start'][:10]); best=None
+    for dv,dd,h,a_,ref in FIX:
+        if dv!=div or abs((dd-d0).days)>1: continue
+        s=teamfx.sim(m['ev'],h)+teamfx.sim(m['dep'],a_)
+        if s>=1.2 and (best is None or s>best[0]): best=(s,ref)
+    if not best: return None
+    ref=best[1]
+    try:
+        R=[x[0] for x in _RC.execute("SELECT hy+ay FROM m WHERE ref=? AND hy IS NOT NULL ORDER BY date DESC LIMIT 40",(ref,)).fetchall()]
+        L=[x[0] for x in _RC.execute("SELECT hy+ay FROM m WHERE div=? AND hy IS NOT NULL ORDER BY date DESC LIMIT 300",(div,)).fetchall()]
+    except Exception: return None
+    if not L: return None
+    lm=float(np.mean(L)); n=len(R); rm=float(np.mean(R)) if R else lm
+    rs=(n*rm+10*lm)/(n+10)
+    return {'n':ref,'avg':round(rm,1),'lg':round(lm,1),'cnt':n,'d':round(0.43*(rs-lm),2) if n>=5 else 0.0}
+try: INJ=json.load(open('/home/claude/data/apif/ours.json'))
+except Exception: INJ={}
+EU={}
+for _m in list(d['matches'])+list(recent.values()):
+    if _m.get('lig') in ('Şampiyonlar Ligi','Avrupa Ligi','Konferans Ligi'):
+        for _t in (_m.get('ev'),_m.get('dep')): EU.setdefault(_t,[]).append((_m['start'],_m['lig']))
+# ---- YEDEK MOD: OddsPapi'den maç gelmezse football-data fikstüründeki Betfair borsa oranları kullanılır.
+# Bu maçlar ayrı tutulur ('ymatches'): Alınacak, Başarı, öğrenme ve arşive karışmaz.
+YED=[]
+try:
+    import csv as _c2
+    _DT={v:k for k,v in teamfx.TDIV.items()}; _now=dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
+    def _f(r,k):
+        try: v=float(r.get(k) or 0); return v if v>1 else None
+        except Exception: return None
+    for r in _c2.DictReader(open('/home/claude/data/fixtures.csv',encoding='utf-8-sig',errors='ignore')):
+        div=r.get('Div'); tid_=_DT.get(div)
+        if not tid_ or not r.get('Date'): continue
+        try: st=dt.datetime.strptime(r['Date']+' '+(r.get('Time') or '15:00'),'%d/%m/%Y %H:%M').strftime('%Y-%m-%dT%H:%M:00.000Z')
+        except Exception: continue
+        if st<=_now: continue
+        src='Betfair'; o1,ox,o2,ov,un=[_f(r,k) for k in ('BFEH','BFED','BFEA','BFE>2.5','BFE<2.5')]
+        if not (o1 and ox and o2): src='ortalama'; o1,ox,o2=[_f(r,k) for k in ('AvgH','AvgD','AvgA')]
+        if not (ov and un): ov,un=_f(r,'Avg>2.5'),_f(r,'Avg<2.5')
+        if not (o1 and ox and o2 and ov and un): continue
+        if any(x['start'][:10]==st[:10] and teamfx.sim(x['ev'],r['HomeTeam'])+teamfx.sim(x['dep'],r['AwayTeam'])>=1.2 for x in d['matches']): continue
+        YED.append({'id':f"fd-{div}-{st[:10]}-{re.sub(r'[^a-z0-9]','',r['HomeTeam'].lower())}",'tid':tid_,'start':st,'lig':LIG.get(div,div),'ev':r['HomeTeam'],'dep':r['AwayTeam'],
+                    'odds':{'1':o1,'X':ox,'2':o2,'O25':ov,'U25':un},'open':{},'yedek':True,'src':src})
+except Exception as _e: print('yedek fikstür okunamadı',_e)
+print('yedek maç',len(YED))
+for m in list(d['matches'])+YED:
+    KSIM=None
+    o=m['odds']; op=m.get('open') or {}
+    h0=op.get('1') if op and all(op.get(k) for k in '1X2') else None
+    x,P,PO=features(o['1'],o['X'],o['2'],o['O25'],o['U25'],h0,op.get('X') if h0 else None,op.get('2') if h0 else None)
+    ndiv=NEWDIV.get(m.get('tid'))
+    if ndiv:
+        xb=np.array([P[0],P[2]]); msk=AB['div']==ndiv
+        if msk.sum()<500: msk=None
+        ph,rad,n=knn_bra(XB,YB,xb,mask=msk); cnt=knn.cnt; tfx=None
+        idx,dist=knn.last; sim=[]
+        for j in idx[:12]:
+            se,dv,dte,hm,aw=AB['meta'][j]; r=AB['raw'][j]
+            sim.append({'t':dte,'l':LIG.get(dv,dv),'ev':hm,'dep':aw,'o':[r[0],r[1],r[2],None],'s':f"{int(r[3])}-{int(r[4])}",'iy':'','k':None,'c':None,'f':round(float(dist[j]),3)})
+        R=AB['raw'][idx]; exp={'gol':round(float((R[:,3]+R[:,4]).mean()),1),'kor':None,'krt':None}; G=(R[:,3],R[:,4])
+        rad=rad*1.5  # 2 boyutlu uzayda yarıçap daha küçük; eşleşme ölçeğini lig modeliyle uyumlu tut
+    else:
+        ph,rad,n=knn(X,Y,x); cnt=knn.cnt
+        div=teamfx.TDIV.get(m.get('tid'))
+        for k,adj in CAL['cal'].get(div,{}).items():
+            if ph.get(k) is not None: ph[k]=min(0.99,max(0.01,ph[k]+adj))
+        idx0,_=knn.last; Rn=RAW[idx0]; tfx=None
+        try: tfx=teamfx.expected(m['ev'],m['dep'],m.get('tid'))
+        except Exception: tfx=None
+        if tfx:
+            for key,cols,w,pre in [('kor',(12,13),0.5,'Korner'),('krt',(14,15),0.65,'Kart')]:
+                tot=Rn[:,cols[0]]+Rn[:,cols[1]]; tot=tot[~np.isnan(tot)]
+                if len(tot)<40: continue
+                ek=tot.mean(); E=(1-w)*ek+w*float(tfx[key]); sh=tot+(E-ek)
+                for k in list(ph):
+                    if k.startswith(pre):
+                        line=float(k.split()[1]); ph[k]=float((sh>line).mean() if 'Üst' in k else (sh<line).mean())
+                tfx['e'+key]=round(E,1)
+        rf=None
+        try: rf=referee(m,div)
+        except Exception: rf=None
+        if rf and rf['d']:
+            tot=Rn[:,14]+Rn[:,15]; tot=tot[~np.isnan(tot)]
+            if len(tot)>=40:
+                base=float(tfx['ekrt']) if tfx and tfx.get('ekrt') is not None else float(tot.mean())
+                sh=tot+(base-tot.mean())+rf['d']
+                for k in list(ph):
+                    if k.startswith('Kart'):
+                        line=float(k.split()[1]); ph[k]=float((sh>line).mean() if 'Üst' in k else (sh<line).mean())
+                rf['e']=round(base+rf['d'],1)
+        m['_ref']=rf
+        idx,dist=knn.last; sim=[]
+        for j in idx[:12]:
+            se,dv,dte,hm,aw=AM['meta'][j]; r=AM['raw'][j]
+            iy=f"{int(r[10])}-{int(r[11])}" if not math.isnan(r[10]) else ''
+            sim.append({'t':dte,'l':LIG.get(dv,dv),'ev':hm,'dep':aw,'o':[r[3],r[4],r[5],r[6]],'s':f"{int(r[8])}-{int(r[9])}",'iy':iy,
+                        'k':nz(r[12]+r[13]) and int(r[12]+r[13]),'c':nz(r[14]+r[15]) and int(r[14]+r[15]),'f':round(float(dist[j]),3)})
+        R=RAW[idx]
+        def mn(a):
+            a=a[~np.isnan(a)]; return round(float(a.mean()),1) if len(a)>=40 else None
+        exp={'gol':mn(R[:,8]+R[:,9]),'kor':mn(R[:,12]+R[:,13]),'krt':mn(R[:,14]+R[:,15])}; G=(R[:,8],R[:,9])
+        _kc=R[:,12]+R[:,13]; _kc=_kc[~np.isnan(_kc)]
+        KSIM={'n':int(len(_kc)),'ort':round(float(_kc.mean()),1),'a85':round(float((_kc<=8).mean()),3),'u95':round(float((_kc>=10).mean()),3),'u105':round(float((_kc>=11).mean()),3),'r911':round(float(((_kc>=9)&(_kc<=11)).mean()),3),'u12':round(float((_kc>=12).mean()),3)} if len(_kc)>=40 else None
+        if tfx:
+            exp['kor']=tfx.get('ekor',exp['kor']); exp['krt']=tfx.get('ekrt',exp['krt'])
+        if m.get('_ref') and m['_ref'].get('e') is not None: exp['krt']=m['_ref']['e']
+    gh,ga=np.minimum(G[0],4).astype(int),np.minimum(G[1],4).astype(int)
+    grid=[[round(float(((gh==i)&(ga==j)).mean()),3) for j in range(5)] for i in range(5)]
+    fit='iyi' if rad<=0.07 else ('orta' if rad<=0.1 else 'zayıf')
+    mkt={'MS 1':P[0],'MS X':P[1],'MS 2':P[2],'ÇŞ 1-X':P[0]+P[1],'ÇŞ X-2':P[1]+P[2],'ÇŞ 1-2':P[0]+P[2],'2.5 Üst':PO,'2.5 Alt':1-PO}
+    if o.get('KGV') and o.get('KGY'):
+        kg=novig(o['KGV'],o['KGY']); mkt['KG Var']=kg[0]; mkt['KG Yok']=kg[1]
+    rows=[]
+    for k,p in ph.items():
+        if p is None: continue
+        nn=cnt[k]; lb=p-np.sqrt(p*(1-p)/nn); pm=mkt.get(k)
+        pc=max(0.01,min(lb,pm) if pm is not None else lb)
+        rows.append({'s':k,'h':round(p,3),'m':None if pm is None else round(float(pm),3),'min':round(1/pc,2),'n':nn})
+    ht=None
+    if not ndiv:
+        _p,_r,_n=knn(X,Y,x,k=2000,kmin=2000,r=0.0); _i,_=knn.last; RR=RAW[_i]
+        okh=~np.isnan(RR[:,10]); ht={}
+        for hs in ['0-0','1-0','0-1','1-1','2-0','0-2','2-1','1-2','2-2','3-0','0-3']:
+            a_,b_=map(int,hs.split('-')); sel=okh&(RR[:,10]==a_)&(RR[:,11]==b_)
+            nn_=int(sel.sum())
+            if nn_<40: continue
+            F=RR[sel]; fh,fa=F[:,8],F[:,9]; g2=(fh+fa)-(a_+b_)
+            ht[hs]={'n':nn_,'p':round(nn_/int(okh.sum()),3),'1':round(float((fh>fa).mean()),3),'X':round(float((fh==fa).mean()),3),'2':round(float((fh<fa).mean()),3),
+                    'g2':round(float(g2.mean()),2),'u25':round(float((fh+fa>2.5).mean()),3),'kg':round(float(((fh>0)&(fa>0)).mean()),3),'g2h':round(float((fh-a_).mean()),2),'g2a':round(float((fa-b_).mean()),2)}
+        _ok=okh; ht['_exp']={'h1':round(float(np.nanmean(RR[_ok,10])),2),'a1':round(float(np.nanmean(RR[_ok,11])),2),'h':round(float(np.nanmean(RR[:,8])),2),'a':round(float(np.nanmean(RR[:,9])),2)}
+    try:
+        tih=teaminfo.info(m['ev'],m.get('tid'),m['start'],EU.get(m['ev'])); tia=teaminfo.info(m['dep'],m.get('tid'),m['start'],EU.get(m['dep']))
+        if tih and tia: tih['h2h']=teaminfo.h2h(tih,tia,m['start'])
+    except Exception as _e: tih=tia=None
+    mv=None
+    if h0:
+        mv={'1':[op['1'],o['1']],'X':[op['X'],o['X']],'2':[op['2'],o['2']]}
+        if op.get('O25'): mv['2.5Ü']=[op['O25'],o['O25']]
+    try: _kor=teaminfo.korner_card(m['ev'],m['dep'],m.get('tid'),m['start'],[float(v) for v in P],float(PO),KSIM,(m.get('_ref') or {}).get('n'))
+    except Exception as _e: _kor=None
+    if _kor and _kor.get('m') and exp.get('kor') is not None: exp['kor']=_kor['beklenen']
+    for _rw in rows: _rw['ha']=hadj(_rw['s'],_rw['h'])
+    res.append({**{k:m[k] for k in('id','start','lig','ev','dep')},'kor':_kor,'odds':o,'idd':m.get('iddaa'),'mv':mv,'rows':rows,'n':n,'fit':fit,'sim':sim,'exp':exp,'ht':ht,'ti':[tih,tia],'ref':m.get('_ref'),'inj':INJ.get(m['id']),'grid':grid,'ser':m.get('ser'),'tfx':({k:(float(v) if isinstance(v,(int,float,np.floating)) else v) for k,v in tfx.items()} if tfx else None),'recs':kfilter(make_recs({**m,'_tfx':tfx,'_bra':bool(NEWDIV.get(m.get('tid')))},rows,exp,P,fit),_kor),
+                'uefa':m['lig'] in('Şampiyonlar Ligi','Avrupa Ligi','Konferans Ligi'),'bra':bool(NEWDIV.get(m.get('tid'))),'yedek':bool(m.get('yedek')),'src':m.get('src')})
+    try: res[-1]['recs']=okuma(res[-1]['recs'],[float(v) for v in P] if P is not None else None,float(PO) if PO is not None else None,tih,tia,res[-1].get('kor'))
+    except Exception as _e: print('okuma hatası',_e)
+    if m.get('yedek'):
+        for _r in res[-1]['recs']: _r['noal']=True
+res.sort(key=lambda r:r['start'])
+closing={fid:{'c':r['closing'],'s':r.get('score'),'ev':r['ev'],'dep':r['dep'],'start':r['start']} for fid,r in recent.items() if r.get('closing')}
+nu=int(sum(AM['div']==u for u in UEFA).sum()) if False else int(np.isin(AM['div'],list(UEFA)).sum())
+try: _milli=teaminfo.milli()
+except Exception as _e: print('milli hesaplanamadı',_e); _milli=None
+out={'hlearn':{'g':HG,'s':HSUM},'klearn':{'g':KG,'s':KSUM,'off':KOFF},'learn':LEARN_SUM,'base':BASE,'iyc':IYC,'steam':CAL.get('steam'),'avg':AVG,'fetched':d['fetched'],'mode':d.get('mode','morning'),'archive_n':int(len(X)),'uefa_n':nu,'matches':[r for r in res if not r.get('yedek')],'milli':_milli,'ymatches':[r for r in res if r.get('yedek')],'closing':closing}
+json.dump(out,open('/home/claude/app/data.json','w'),ensure_ascii=False)
+print(len(res),'maç analiz edildi; arşiv',len(X),'(UEFA',nu,')')

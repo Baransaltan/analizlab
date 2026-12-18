@@ -1,0 +1,99 @@
+# API-Football (ücretsiz plan, günde 100 istek): skorlar ve ilk yarı skorları (UEFA dahil tüm ligler),
+# biten maçların istatistikleri (xG, isabetli şut, korner, kart) ve yaklaşan maçların eksik oyuncuları.
+# Ücretsiz plan güncel sezonda yalnızca dün-bugün-yarın tarihleriyle ve maç numarasıyla sorguya izin veriyor, dakikada en çok 10 istek.
+import json, os, sys, time, urllib.request, datetime as dt
+sys.path.insert(0,'/home/claude/app')
+import teamfx
+APP='/home/claude/app'; D='/home/claude/data/apif'; os.makedirs(D,exist_ok=True)
+KEYF='/home/claude/.apifootball_key'
+if not os.path.exists(KEYF): print('api-football: anahtar yok, atlandı'); sys.exit(0)
+KEY=open(KEYF).read().strip()
+now=dt.datetime.now(dt.timezone.utc); today=now.date()
+import afnet
+def load(p,d):
+    try: return json.load(open(p))
+    except Exception: return d
+used=[0]
+def req(path): return afnet.get(path,None)
+def cached(name,path,max_age_min):
+    try: return afnet.get(path,max_age_min)
+    except afnet.Missing: return []
+    except Exception as e: print('api-football:',path,e); return []
+def fixtures(day):
+    old=day<today-dt.timedelta(days=1)
+    if old and not os.path.exists(os.path.join(afnet.C,afnet.fname(f'fixtures?date={day.isoformat()}'))): return []  # ücretsiz plan izin vermiyor
+    age=None if old else 90
+    return cached(f'fx_{day.isoformat()}',f'fixtures?date={day.isoformat()}',age)
+FX={}
+def fx_for(day):
+    if day not in FX: FX[day]=fixtures(day)
+    return FX[day]
+def find(start,ev,dep):
+    t=dt.datetime.fromisoformat(start.replace('Z','+00:00'))
+    best=None
+    for day in {t.date(),(t-dt.timedelta(hours=3)).date(),(t+dt.timedelta(hours=3)).date()}:
+        if day>today+dt.timedelta(days=1): continue
+        for f in fx_for(day):
+            ft=dt.datetime.fromisoformat(f['fixture']['date'])
+            if abs((ft-t).total_seconds())>25*60: continue
+            s=teamfx.sim(ev,f['teams']['home']['name'])+teamfx.sim(dep,f['teams']['away']['name'])
+            if s>=1.1 and (best is None or s>best[0]): best=(s,f)
+    return best[1] if best else None
+recent=load(f'{APP}/recent.json',{}); log=load(f'{APP}/recs.json',{'m':{}}); up=load(f'{APP}/upcoming.json',{'matches':[]})
+# 1) skorlar ve ilk yarı
+filled=0
+for fid,r0 in recent.items():
+    st=r0.get('start')
+    if not st or st>(now-dt.timedelta(hours=2.5)).isoformat().replace('+00:00','Z'): continue
+    if r0.get('score') and r0.get('ht') and r0.get('af'): continue
+    f=find(st,r0.get('ev',''),r0.get('dep',''))
+    if not f or f['fixture']['status']['short'] not in ('FT','AET','PEN'): continue
+    r0['af']=f['fixture']['id']
+    ft=f['score']['fulltime']; ht=f['score']['halftime']
+    if ft and ft.get('home') is not None and not r0.get('score'): r0['score']=f"{ft['home']}:{ft['away']}"; r0['src']='api-football'; filled+=1
+    if ht and ht.get('home') is not None:
+        r0['ht']=f"{ht['home']}:{ht['away']}"
+        if not r0.get('htr'): r0['htr']='1' if ht['home']>ht['away'] else ('2' if ht['home']<ht['away'] else 'X')
+# 2) istatistik: football-data kapsamı dışındaki (UEFA, Brezilya, ...) biten maçlar, en çok 10 istek
+FDT={17,18,8,54,35,44,23,53,34,182,52,238,37,38,36,185}
+need=[]
+for fid,e in log.get('m',{}).items():
+    r0=recent.get(fid)
+    if not r0 or not r0.get('af') or r0.get('st') or e.get('t') in FDT: continue
+    need.append((e['d'],fid))
+for _,fid in sorted(need,reverse=True)[:10]:
+    r0=recent[fid]
+    try: S=afnet.get(f"fixtures/statistics?fixture={r0['af']}",None)
+    except afnet.Missing: continue
+    except Exception as e: print('api-football istatistik:',e); continue
+    if len(S)!=2: continue
+    def g(t,k):
+        for s in t['statistics']:
+            if s['type']==k:
+                v=s['value']
+                if v is None: return 0
+                try: return float(str(v).rstrip('%'))
+                except Exception: return None
+        return None
+    h,a=S
+    r0['st']={'s1':g(h,'Shots on Goal'),'s2':g(a,'Shots on Goal'),'x1':g(h,'expected_goals'),'x2':g(a,'expected_goals'),
+              'r1':g(h,'Red Cards'),'r2':g(a,'Red Cards'),'k':(g(h,'Corner Kicks') or 0)+(g(a,'Corner Kicks') or 0),
+              'c':(g(h,'Yellow Cards') or 0)+(g(a,'Yellow Cards') or 0)}
+json.dump(recent,open(f'{APP}/recent.json','w'),ensure_ascii=False)
+# 3) yaklaşan maçların eksikleri (bugün ve yarın)
+inj={}
+for day in (today,today+dt.timedelta(days=1)):
+    for x in cached(f'inj_{day.isoformat()}',f'injuries?date={day.isoformat()}',180):
+        if (x['player'].get('reason') or '') in ('Off the roster','Inactive'): continue
+        L=inj.setdefault(x['fixture']['id'],{}).setdefault(x['team']['id'],[])
+        if any(p[0]==x['player']['name'] for p in L): continue
+        L.append([x['player']['name'],x['player'].get('type'),x['player'].get('reason')])
+out={}
+for m in up.get('matches',[]):
+    if m['start']<now.isoformat().replace('+00:00','Z'): continue
+    f=find(m['start'],m['ev'],m['dep'])
+    if not f: continue
+    I=inj.get(f['fixture']['id'],{})
+    out[m['id']]={'af':f['fixture']['id'],'h':I.get(f['teams']['home']['id'],[]),'a':I.get(f['teams']['away']['id'],[]),'ref':f['fixture'].get('referee')}
+json.dump(out,open(f'{D}/ours.json','w'),ensure_ascii=False)
+print(f"api-football: {filled} skor eklendi, {sum(1 for r in recent.values() if r.get('st'))} maçın istatistiği var, {len(out)} maç eşleşti ({sum(1 for v in out.values() if v['h'] or v['a'])} maçta eksik listesi), bilgisayardan alınacak {len(afnet.need())} istek")

@@ -1,0 +1,288 @@
+# Takım bilgileri: son 5 maç formu, güncel puan sırası, hücum/savunma endeksleri (lig ortalamasına göre)
+import sqlite3, numpy as np
+import teamfx
+DB='/home/claude/data/archive.db'
+con=sqlite3.connect(DB)
+ALL=con.execute("SELECT div,season,date,home,away,fthg,ftag,hst,ast,hxg,axg FROM m WHERE fthg IS NOT NULL ORDER BY date").fetchall()
+# isabetli şut sütunu arşivde yok; şut verisi olmadığından şimdilik gol + korner baskısı yerine gol ve isabetli şut eklenebilir
+BYDIV={}
+for d,s,dt,h,a,g1,g2,s1,s2,x1,x2 in ALL: BYDIV.setdefault(d,[]).append((s,dt,h,a,g1,g2,s1,s2,x1,x2))
+CUR={d:max(r[0] for r in v) for d,v in BYDIV.items()}
+TEAMS={}
+LAST={}
+for _d,_v in BYDIV.items():
+    for _r in _v:
+        for _t in (_r[2],_r[3]):
+            if _r[1]>LAST.get((_d,_t),''): LAST[(_d,_t)]=_r[1]
+for d,v in BYDIV.items():
+    for r in v:
+        for t in (r[2],r[3]): TEAMS.setdefault(d,set()).add(t)
+def find(name,tid):
+    div=teamfx.TDIV.get(tid) or {325:'BRA',155:'ARG',242:'USA',196:'JPN',27464:'MEX',20:'NOR',40:'SWE',39:'DNK',45:'AUT',215:'SWZ',202:'POL'}.get(tid)
+    best=None
+    for d,ts in TEAMS.items():
+        if div and d!=div: continue
+        if d in ('UCL','UEL','UECL'): continue
+        for t in ts:
+            s=teamfx.sim(name,t)
+            if s>=(0.6 if div else 0.9):
+                k=(round(s,2),LAST.get((d,t),''))  # eşit benzerlikte en güncel ligi seç (küme düşen/çıkan takımlar)
+                if best is None or k>best[3]: best=(s,d,t,k)
+    return best[:3] if best else None
+def info(name,tid,start=None,euro=None):
+    f=find(name,tid)
+    if not f: return None
+    _,d,t=f; v=BYDIV[d]
+    games=[r for r in v if (r[2]==t or r[3]==t) and (start is None or r[1]<start[:10])]
+    last=games[-10:]
+    form=[]
+    for s,dt,h,a,g1,g2,*_ in games[-5:]:
+        gf,ga=(g1,g2) if h==t else (g2,g1)
+        form.append('G' if gf>ga else 'B' if gf==ga else 'M')
+    gf=np.mean([(r[4] if r[2]==t else r[5]) for r in last]); ga=np.mean([(r[5] if r[2]==t else r[4]) for r in last])
+    recent=[r for r in v if r[1]>=v[-1][1][:4]] or v
+    lg=np.mean([r[4]+r[5] for r in v[-600:]])/2
+    # puan durumu (güncel sezon)
+    tab={}
+    for s,dt,h,a,g1,g2,*_ in v:
+        if s!=CUR[d]: continue
+        for tt,f_,a_ in ((h,g1,g2),(a,g2,g1)):
+            x=tab.setdefault(tt,[0,0,0]); x[0]+=1; x[1]+=3 if f_>a_ else 1 if f_==a_ else 0; x[2]+=f_-a_
+    pos=None
+    if t in tab and tab[t][0]>=3:
+        order=sorted(tab.items(),key=lambda kv:(-kv[1][1],-kv[1][2]))
+        pos=[k for k,_ in order].index(t)+1
+    sf=[(r[6] if r[2]==t else r[7]) for r in last if r[6] is not None]; sa=[(r[7] if r[2]==t else r[6]) for r in last if r[6] is not None]
+    ls=[x for r in v[-600:] if r[6] is not None for x in (r[6],r[7])]
+    satt=round(float(np.mean(sf)/np.mean(ls)),2) if len(sf)>=5 and ls else None
+    sdef=round(float(np.mean(sa)/np.mean(ls)),2) if len(sa)>=5 and ls else None
+    xf=[(r[8] if r[2]==t else r[9]) for r in last if r[8] is not None]; xa=[(r[9] if r[2]==t else r[8]) for r in last if r[8] is not None]
+    lx=[x for r in v[-600:] if r[8] is not None for x in (r[8],r[9])]
+    xatt=round(float(np.mean(xf)/np.mean(lx)),2) if len(xf)>=4 and len(lx)>=40 else None
+    xdef=round(float(np.mean(xa)/np.mean(lx)),2) if len(xa)>=4 and len(lx)>=40 else None
+    # dinlenme: son lig maçı ve (varsa) Avrupa maçı
+    rest=eu_last=nxt=None
+    if start:
+        import datetime as _d
+        st=_d.date.fromisoformat(start[:10]); lastd=games[-1][1] if games else None; eu_last=False
+        for e_d,_ in (euro or []):
+            if e_d[:10]<start[:10] and (lastd is None or e_d[:10]>lastd): lastd=e_d[:10]; eu_last=True
+            if start[:10]<e_d[:10]<=(st+_d.timedelta(days=4)).isoformat(): nxt=e_d[:10]
+        if lastd: rest=(st-_d.date.fromisoformat(lastd[:10])).days
+        if rest is not None and rest>21: rest=None
+    out={'xatt':xatt,'xdef':xdef,'xgf':round(float(np.mean(xf)),2) if xatt else None,'xga':round(float(np.mean(xa)),2) if xdef else None,'rest':rest,'eu':eu_last,'nexteu':nxt}
+    return {**out,'satt':satt,'sdef':sdef,'n':t,'d':d,'form':form,'pos':pos,'size':len(tab) or None,'pts':tab.get(t,[0,0,0])[1],'pl':tab.get(t,[0,0,0])[0],
+            'att':round(float(gf/lg),2),'def':round(float(ga/lg),2),'gf':round(float(gf),2),'ga':round(float(ga),2)}
+
+def h2h(a,b,start=None):
+    """İki takımın arşivdeki son 5 karşılaşması (lig maçları)."""
+    if not a or not b or a['d']!=b['d']: return []
+    v=BYDIV[a['d']]; t1,t2=a['n'],b['n']
+    L=[r for r in v if {r[2],r[3]}=={t1,t2} and (start is None or r[1]<start[:10])][-5:]
+    return [[r[1],r[2]==t1,int(r[4]),int(r[5])] for r in reversed(L)]
+
+
+# ---- Korner kartı ----
+# Korner kartı: lig eğilimi + maç tipi + iki takımın korner alışkanlığı → yön (Üst / Alt / net değil)
+# Dayanak (52 bin maç): takım korner alışkanlığı sezon içinde kalıcı (r≈0.56); gollü beklenti ve ev favorisi korneri artırır;
+# ev favorisi (≥%65) kornerlerin ~%69'unu alır; 9-11 aralığı her maç tipinde ~%33'te sabittir.
+_kcon=sqlite3.connect('/home/claude/data/archive.db')
+KROWS=_kcon.execute("SELECT div,season,date,home,away,hc,ac,hs,as_,hy,ay,hf,af,ref FROM m WHERE hc IS NOT NULL AND ac IS NOT NULL ORDER BY date").fetchall()
+KBY={}
+for r in KROWS: KBY.setdefault(r[0],[]).append(r)
+SEAS=sorted({r[1] for r in KROWS})
+KLG={}
+for d,v in KBY.items():
+    x=np.array([r[5]+r[6] for r in v if r[1] in SEAS[-2:]])
+    if len(x)>=150: KLG[d]=(round(float(x.mean()),1),round(float((x>=10).mean()),3))
+# maç tipi tablosu (arşivden ölçüldü): ortalama, 8.5 Alt, 9.5 Üst
+KTIP={'evfav_gollu':('Ev sahibi favori ve gollü beklenti',10.5,0.30,0.59),'gollu':('Gollü beklenti',10.5,0.30,0.58),
+     'golsuz':('Golsüz beklenti',9.1,0.45,0.43),'dengeli_golsuz':('Dengeli ve golsüz',9.3,0.43,0.45),'evfav':('Ev sahibi güçlü favori',10.4,0.32,0.57),
+     'normal':('Standart maç',9.8,0.37,0.51)}
+def ktip(P,PO):
+    ph,pa=P[0],P[2]
+    if ph>=0.6 and PO>=0.6: return 'evfav_gollu'
+    if PO>=0.62: return 'gollu'
+    if abs(ph-pa)<0.15 and PO<0.45: return 'dengeli_golsuz'
+    if PO<0.42: return 'golsuz'
+    if ph>=0.65: return 'evfav'
+    return 'normal'
+def kteam(div,t,side,start,k=10):
+    v=[r for r in KBY.get(div,[]) if r[2]<start[:10] and (r[3]==t if side=='h' else r[4]==t)][-k:]
+    if len(v)<4: return None
+    f=[(r[5] if side=='h' else r[6]) for r in v]; a=[(r[6] if side=='h' else r[5]) for r in v]
+    return {'n':len(v),'kaz':round(float(np.mean(f)),1),'ver':round(float(np.mean(a)),1),'son':[int(r[5]+r[6]) for r in v[-5:]]}
+
+# Korner modeli (37 bin maçla kuruldu, 2024-25 sonrası 12 bin maçta sınandı): toplam korner zor tahmin edilir (r=0.17),
+# ama hangi takımın daha çok korner kullanacağı ve takım kornerleri belirgin biçimde öngörülebilir (r=0.41 / 0.34).
+KTAB={"bh":[-0.8143,3.9467,-0.4039,0.4975,0.2771,0.124,0.1974,0.0393,-0.0164,0.1417,0.0013,-0.0249,0.0175,0.0502],"ba":[1.3501,-2.549,1.2678,1.489,-0.055,0.3243,-0.0096,0.1801,0.1958,0.0126,0.0025,0.0381,-0.0186,-0.0173],"fark":[[-9,-3,154,0.097,0.078,0.825,0.039,0.721],[-3,-2,470,0.198,0.079,0.723,0.138,0.628],[-2,-1,929,0.33,0.104,0.565,0.248,0.467],[-1,0,1908,0.413,0.111,0.476,0.312,0.382],[0,1,2796,0.504,0.103,0.393,0.403,0.297],[1,2,2868,0.588,0.106,0.306,0.489,0.222],[2,3,1795,0.68,0.089,0.231,0.577,0.155],[3,4,900,0.75,0.082,0.168,0.671,0.104],[4,5,415,0.851,0.053,0.096,0.786,0.07],[5,12,116,0.94,0.026,0.034,0.905,0.017]],"ev":[[0,4,883,0.431,0.298,0.178,0.091],[4,4.5,1336,0.56,0.396,0.262,0.162],[4.5,5,2180,0.675,0.511,0.366,0.244],[5,5.5,2613,0.711,0.562,0.408,0.276],[5.5,6,2296,0.753,0.614,0.473,0.344],[6,6.5,1467,0.819,0.684,0.55,0.427],[6.5,7,863,0.874,0.751,0.63,0.509],[7,8,626,0.898,0.802,0.698,0.597],[8,20,87,0.977,0.943,0.816,0.655]],"dep":[[0,3,419,0.494,0.301,0.158,0.081],[3,3.5,1130,0.579,0.382,0.219,0.126],[3.5,4,2328,0.676,0.491,0.323,0.199],[4,4.5,3056,0.74,0.577,0.411,0.262],[4.5,5,2525,0.794,0.643,0.486,0.322],[5,5.5,1537,0.848,0.697,0.545,0.405],[5.5,6.5,1188,0.891,0.791,0.653,0.503],[6.5,20,168,0.952,0.887,0.792,0.667]],"top":[[0,8.8,439,0.494,0.387,0.271],[8.8,9.2,1577,0.473,0.41,0.295],[9.2,9.6,2691,0.447,0.437,0.327],[9.6,10,2922,0.37,0.515,0.399],[10,10.4,2558,0.334,0.55,0.437],[10.4,10.8,1576,0.294,0.584,0.47],[10.8,20,588,0.276,0.611,0.512]],"evL":[[3.0,3.5,280,0.782,0.568,0.375,0.218,0.107,0.054,0.036,0.014],[3.5,4.0,717,0.837,0.66,0.469,0.346,0.222,0.12,0.061,0.029],[4.0,4.5,1765,0.884,0.728,0.566,0.405,0.265,0.165,0.087,0.045],[4.5,5.0,3006,0.921,0.815,0.67,0.503,0.359,0.241,0.155,0.096],[5.0,5.5,3620,0.94,0.846,0.717,0.567,0.409,0.278,0.181,0.109],[5.5,6.0,3029,0.955,0.87,0.759,0.62,0.477,0.347,0.234,0.158],[6.0,6.5,1913,0.967,0.901,0.815,0.68,0.55,0.428,0.31,0.212],[6.5,7.0,1041,0.981,0.94,0.877,0.761,0.644,0.514,0.374,0.277],[7.0,7.5,491,0.976,0.955,0.892,0.798,0.686,0.578,0.444,0.33],[7.5,8.0,195,1.0,0.959,0.908,0.836,0.754,0.651,0.528,0.379]],"depL":[[2.5,3.0,391,0.91,0.691,0.522,0.322,0.174,0.09,0.026,0.015],[3.0,3.5,1326,0.929,0.773,0.573,0.383,0.222,0.126,0.066,0.031],[3.5,4.0,2976,0.96,0.854,0.678,0.489,0.327,0.202,0.118,0.059],[4.0,4.5,4091,0.974,0.886,0.741,0.58,0.412,0.264,0.167,0.097],[4.5,5.0,3549,0.978,0.914,0.794,0.647,0.488,0.327,0.216,0.133],[5.0,5.5,2140,0.984,0.941,0.845,0.705,0.548,0.409,0.277,0.191],[5.5,6.0,1067,0.993,0.966,0.891,0.784,0.639,0.498,0.351,0.254],[6.0,6.5,412,0.995,0.968,0.915,0.835,0.692,0.566,0.415,0.325]],"totL":[[8.5,9.0,1043,0.765,0.644,0.521,0.397,0.282,0.184,0.119,0.075],[9.0,9.5,3778,0.785,0.677,0.543,0.433,0.318,0.226,0.149,0.097],[9.5,10.0,5403,0.827,0.731,0.618,0.502,0.383,0.278,0.193,0.128],[10.0,10.5,4038,0.874,0.784,0.673,0.558,0.442,0.341,0.241,0.168],[10.5,11.0,1587,0.894,0.82,0.723,0.597,0.488,0.379,0.292,0.216],[11.0,11.5,239,0.908,0.812,0.741,0.623,0.519,0.431,0.36,0.251]]}
+KTM={}
+for _r in KROWS:
+    if _r[7] is None or _r[8] is None: continue
+    KTM.setdefault((_r[0],_r[3]),[]).append((_r[2],_r[5],_r[6],_r[7],_r[8])); KTM.setdefault((_r[0],_r[4]),[]).append((_r[2],_r[6],_r[5],_r[8],_r[7]))
+def _kband(tb,x):
+    for r in tb:
+        if r[0]<=x<r[1]: return r
+    return tb[0] if x<tb[0][0] else tb[-1]
+def korner_model(dh,th,da,ta,start,P,PO):
+    d0=start[:10]
+    a=[r for r in KTM.get((dh,th),[]) if r[0]<d0][-15:]; b=[r for r in KTM.get((da,ta),[]) if r[0]<d0][-15:]
+    lg=[r for r in KBY.get(dh,[]) if r[2]<d0][-600:]
+    if len(a)<8 or len(b)<8 or len(lg)<200: return None
+    mean=lambda v,i: float(np.mean([r[i] for r in v]))
+    x=[1,P[0],P[2],PO,float(np.mean([r[5] for r in lg])),float(np.mean([r[6] for r in lg])),mean(a,1),mean(a,2),mean(b,1),mean(b,2),mean(a,3),mean(a,4),mean(b,3),mean(b,4)]
+    eh=float(np.dot(KTAB['bh'],x)); ea=float(np.dot(KTAB['ba'],x)); d=eh-ea
+    f=_kband(KTAB['fark'],d); e=_kband(KTAB['ev'],eh); p=_kband(KTAB['dep'],ea); tt=_kband(KTAB['top'],eh+ea)
+    return {'eh':round(eh,1),'ea':round(ea,1),'fark':round(d,1),'cok':[f[3],f[4],f[5]],'hnd':[f[6],f[7]],'evU':e[3:],'depU':p[3:],'tp':tt[3:],'n':[f[2],e[2],p[2]]}
+
+# ---- Korner merdiveni (her çizgi için Üst olasılığı; 2024-25 sonrası maçlarda ölçüldü) ----
+def _lad(tb,x,lines):
+    r=_kband(tb,x); return [[l,r[3+i]] for i,l in enumerate(lines)]
+# ---- Kart modeli: oranlar, lig ortalaması, iki takımın kart ve faul alışkanlığı, hakem (2024-25 sonrası testte r=0.28; yalnız oran+lig 0.25) ----
+KART={"b":[3.4324,-4.9327,-4.9247,0.8441,0.3104,0.2704,0.3509,0.273,0.3242,0.0026,0.0081,-0.1005,0.5809,-0.0313],"bh":[1.5131,-2.8371,-2.1357,0.5847,0.1754,0.2168,0.0304,0.0579,0.2882,0.0286,-0.0215,-0.097,0.3054,-0.0118],"ba":[1.9193,-2.0956,-2.7891,0.2594,0.135,0.0536,0.3205,0.2151,0.036,-0.026,0.0296,-0.0035,0.2756,-0.0195],"top":[[2.5,3.0,600,0.803,0.605,0.37,0.203,0.1,0.032,0.013],[3.0,3.5,2622,0.845,0.659,0.446,0.265,0.13,0.057,0.025],[3.5,4.0,5103,0.888,0.736,0.541,0.349,0.191,0.096,0.04],[4.0,4.5,3761,0.917,0.796,0.615,0.424,0.256,0.139,0.064],[4.5,5.0,2620,0.934,0.85,0.707,0.513,0.345,0.206,0.114],[5.0,5.5,1169,0.947,0.881,0.763,0.604,0.429,0.284,0.166],[5.5,6.0,214,0.93,0.888,0.813,0.706,0.505,0.318,0.234]],"ev":[[0.5,1.0,163,0.589,0.245,0.067,0.012],[1.0,1.5,2087,0.751,0.396,0.159,0.051],[1.5,2.0,7668,0.843,0.539,0.261,0.095],[2.0,2.5,5190,0.906,0.669,0.371,0.175],[2.5,3.0,1041,0.938,0.75,0.501,0.267]],"dep":[[1.0,1.5,465,0.774,0.419,0.163,0.071],[1.5,2.0,5525,0.861,0.586,0.306,0.119],[2.0,2.5,7485,0.909,0.684,0.393,0.174],[2.5,3.0,2549,0.938,0.765,0.515,0.266]]}
+KCM={}; KRF={}
+for _r in KROWS:
+    if _r[9] is None: continue
+    KCM.setdefault((_r[0],_r[3]),[]).append((_r[2],_r[9],_r[10],_r[11])); KCM.setdefault((_r[0],_r[4]),[]).append((_r[2],_r[10],_r[9],_r[12]))
+    if _r[13]: KRF.setdefault((_r[0],_r[13]),[]).append((_r[2],_r[9]+_r[10]))
+def kart_model(dh,th,da,ta,start,P,PO,ref=None):
+    d0=start[:10]
+    a=[r for r in KCM.get((dh,th),[]) if r[0]<d0][-15:]; b=[r for r in KCM.get((da,ta),[]) if r[0]<d0][-15:]
+    lg=[r for r in KBY.get(dh,[]) if r[2]<d0 and r[9] is not None][-600:]
+    if len(a)<8 or len(b)<8 or len(lg)<200: return None
+    lgk=float(np.mean([r[9]+r[10] for r in lg]))
+    mf=lambda v:float(np.mean([r[3] for r in v if r[3] is not None])) if any(r[3] is not None for r in v) else 12.0
+    rv=[x[1] for x in KRF.get((dh,ref),[]) if x[0]<d0] if ref else []
+    rdev=((sum(rv)+lgk*8)/(len(rv)+8)-lgk) if ref else 0.0
+    x=[1,P[0],P[2],PO,lgk,float(np.mean([r[1] for r in a])),float(np.mean([r[2] for r in a])),float(np.mean([r[1] for r in b])),float(np.mean([r[2] for r in b])),mf(a),mf(b),abs(P[0]-P[2]),rdev,1.0 if ref else 0.0]
+    e=float(np.dot(KART['b'],x)); eh=float(np.dot(KART['bh'],x)); ea=float(np.dot(KART['ba'],x))
+    return {'e':round(e,1),'eh':round(eh,1),'ea':round(ea,1),'ref':ref,'rdev':round(rdev,2) if ref else None,'rn':len(rv),
+            'top':_lad(KART['top'],e,[1.5,2.5,3.5,4.5,5.5,6.5,7.5]),'ev':_lad(KART['ev'],eh,[0.5,1.5,2.5,3.5]),'dep':_lad(KART['dep'],ea,[0.5,1.5,2.5,3.5])}
+def korner_card(ev,dep,tid,start,P,PO,ks=None,ref=None):
+    fh=find(ev,tid); fa=find(dep,tid)
+    if not fh or not fa: return None
+    div=fh[1]; th,ta=fh[2],fa[2]
+    H=kteam(div,th,'h',start); A=kteam(fa[1],ta,'a',start)
+    tk=ktip(P,PO); lg=KLG.get(div)
+    out={'lig':lg,'tip':KTIP[tk][0],'tipv':KTIP[tk][1:],'ev':H,'dep':A,'fav':None,'yon':None,'neden':[]}
+    if P[0]>=0.65: out['fav']='Ev sahibi güçlü favori: kornerlerin ~%69\'unu alması beklenir (normalde %55). Ev sahibi korner üst / korner handikapı toplamdan daha öngörülebilir.'
+    elif P[2]>=0.65: out['fav']='Deplasman güçlü favori: korner payı deplasmana kayar.'
+    sig=[]
+    if lg: sig.append(1 if lg[0]>=9.7 else -1 if lg[0]<=9.2 else 0); out['neden'].append(f"Lig ortalaması {lg[0]} ({'kornerli' if sig[-1]>0 else 'az kornerli' if sig[-1]<0 else 'orta'} lig)")
+    s2=1 if KTIP[tk][3]>=0.57 else -1 if KTIP[tk][2]>=0.43 else 0; sig.append(s2); out['neden'].append(f"Maç tipi: {KTIP[tk][0]} (ort. {KTIP[tk][1]})")
+    if H and A:
+        e=round((H['kaz']+A['ver'])/2+(A['kaz']+H['ver'])/2,1); out['beklenen']=e
+        s3=1 if e>=10.5 else -1 if e<=9.0 else 0; sig.append(s3)
+        out['neden'].append(f"Takım ortalamalarından beklenen toplam {e}")
+    out['sim']=ks
+    if ks:
+        s4=1 if ks['u95']>=0.57 else -1 if ks['a85']>=0.43 else 0; sig.append(s4)
+        out['neden'].append(f"Benzer oranlı {ks['n']} geçmiş maçta ort. {ks['ort']} korner")
+    try: out['m']=korner_model(div,th,fa[1],ta,start,P,PO)
+    except Exception: out['m']=None
+    if out.get('m'): out['beklenen']=round(out['m']['eh']+out['m']['ea'],1)
+    if out.get('m'):
+        try: out['lad']={'ev':_lad(KTAB['evL'],out['m']['eh'],[1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5]),'dep':_lad(KTAB['depL'],out['m']['ea'],[0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5]),'top':_lad(KTAB['totL'],out['beklenen'],[6.5,7.5,8.5,9.5,10.5,11.5,12.5,13.5])}
+        except Exception: out['lad']=None
+    try: out['kart']=kart_model(div,th,fa[1],ta,start,P,PO,ref)
+    except Exception: out['kart']=None
+    up=sum(1 for s in sig if s>0); dn=sum(1 for s in sig if s<0)
+    if up>=2 and dn==0: out['yon']='Üst'
+    elif dn>=2 and up==0: out['yon']='Alt'
+    out['uyum']=f"{max(up,dn)}/{len(sig)}"
+    return out
+
+
+# ---- Milli maçlar: oransız istatistik modeli (Elo + son 10 resmi maç gol ortalaması; 2023 sonrası 3.095 maçta sınandı) ----
+MILLI_FX=[('2026-11-16T15:00','Faroe Islands','Moldova'),('2026-11-16T15:00','Kazakhstan','Slovakia'),('2026-11-16T17:00','Estonia','Bulgaria'),('2026-11-16T17:00','Iceland','Luxembourg'),
+ ('2026-11-16T17:00','Lithuania','Liechtenstein'),('2026-11-16T19:45','Germany','Netherlands'),('2026-11-16T19:45','Greece','Serbia'),('2026-11-16T19:45','North Macedonia','Slovenia'),
+ ('2026-11-16T19:45','Switzerland','Scotland'),('2026-11-16T19:45','Gibraltar','Malta'),('2026-11-17T19:45','Denmark','Norway'),('2026-11-17T19:45','Wales','Portugal'),
+ ('2026-11-17T19:45','Hungary','Northern Ireland'),('2026-11-17T19:45','Ukraine','Georgia'),('2026-11-17T19:45','Israel','Austria'),('2026-11-17T19:45','Republic of Ireland','Kosovo'),
+ ('2026-11-17T19:45','Bosnia and Herzegovina','Romania'),('2026-11-17T19:45','Poland','Sweden')]
+MILLI_TR={'Faroe Islands':'Faroe Adaları','Moldova':'Moldova','Kazakhstan':'Kazakistan','Slovakia':'Slovakya','Estonia':'Estonya','Bulgaria':'Bulgaristan','Iceland':'İzlanda','Luxembourg':'Lüksemburg','Lithuania':'Litvanya','Liechtenstein':'Lihtenştayn','Germany':'Almanya','Netherlands':'Hollanda','Greece':'Yunanistan','Serbia':'Sırbistan','North Macedonia':'Kuzey Makedonya','Slovenia':'Slovenya','Switzerland':'İsviçre','Scotland':'İskoçya','Gibraltar':'Cebelitarık','Malta':'Malta','Denmark':'Danimarka','Norway':'Norveç','Wales':'Galler','Portugal':'Portekiz','Hungary':'Macaristan','Northern Ireland':'Kuzey İrlanda','Ukraine':'Ukrayna','Georgia':'Gürcistan','Israel':'İsrail','Austria':'Avusturya','Republic of Ireland':'İrlanda','Kosovo':'Kosova','Bosnia and Herzegovina':'Bosna Hersek','Romania':'Romanya','Poland':'Polonya','Sweden':'İsveç'}
+MILLI_EXTRA="""date,home_team,away_team,home_score,away_score,tournament,city,country,neutral
+2026-11-12,Turkey,Belgium,1,2,UEFA Nations League,,,FALSE
+2026-11-12,Armenia,Cyprus,1,1,UEFA Nations League,,,FALSE
+2026-11-12,Italy,France,3,1,UEFA Nations League,,,FALSE
+2026-11-12,Czech Republic,Spain,0,2,UEFA Nations League,,,FALSE
+2026-11-12,England,Croatia,2,1,UEFA Nations League,,,FALSE
+2026-11-12,Albania,Finland,2,0,UEFA Nations League,,,FALSE
+2026-11-12,San Marino,Belarus,0,2,UEFA Nations League,,,FALSE
+2026-11-12,Montenegro,Latvia,2,1,UEFA Nations League,,,FALSE
+2026-11-13,Moldova,Kazakhstan,2,1,UEFA Nations League,,,FALSE
+2026-11-13,Netherlands,Greece,7,0,UEFA Nations League,,,FALSE
+2026-11-13,Serbia,Germany,1,3,UEFA Nations League,,,FALSE
+2026-11-13,Scotland,North Macedonia,2,1,UEFA Nations League,,,FALSE
+2026-11-13,Slovenia,Switzerland,0,0,UEFA Nations League,,,FALSE
+2026-11-13,Slovakia,Faroe Islands,2,2,UEFA Nations League,,,FALSE
+2026-11-13,Bulgaria,Iceland,0,5,UEFA Nations League,,,FALSE
+2026-11-13,Luxembourg,Estonia,0,1,UEFA Nations League,,,FALSE
+2026-11-13,Andorra,Gibraltar,2,0,UEFA Nations League,,,FALSE
+2026-11-13,Liechtenstein,Azerbaijan,0,1,UEFA Nations League,,,FALSE
+2026-11-14,Kosovo,Israel,0,0,UEFA Nations League,,,FALSE
+2026-11-14,Norway,Wales,3,1,UEFA Nations League,,,FALSE
+2026-11-14,Georgia,Hungary,0,2,UEFA Nations League,,,FALSE
+2026-11-14,Portugal,Denmark,1,4,UEFA Nations League,,,FALSE
+2026-11-14,Northern Ireland,Ukraine,1,0,UEFA Nations League,,,FALSE
+2026-11-14,Austria,Republic of Ireland,1,0,UEFA Nations League,,,FALSE
+2026-11-14,Romania,Poland,2,1,UEFA Nations League,,,FALSE
+2026-11-14,Sweden,Bosnia and Herzegovina,3,2,UEFA Nations League,,,FALSE
+2026-11-15,Cyprus,Montenegro,1,4,UEFA Nations League,,,FALSE
+2026-11-15,Latvia,Armenia,0,0,UEFA Nations League,,,FALSE
+2026-11-15,Belarus,Albania,0,2,UEFA Nations League,,,FALSE
+2026-11-15,Finland,San Marino,7,2,UEFA Nations League,,,FALSE
+2026-11-15,Belgium,Italy,4,1,UEFA Nations League,,,FALSE
+2026-11-15,France,Turkey,2,1,UEFA Nations League,,,FALSE
+2026-11-15,Croatia,Czech Republic,2,1,UEFA Nations League,,,FALSE
+2026-11-15,Spain,England,2,3,UEFA Nations League,,,FALSE
+2026-11-16,Faroe Islands,Moldova,1,0,UEFA Nations League,,,FALSE
+2026-11-16,Kazakhstan,Slovakia,2,2,UEFA Nations League,,,FALSE
+2026-11-16,Estonia,Bulgaria,2,1,UEFA Nations League,,,FALSE
+2026-11-16,Iceland,Luxembourg,3,0,UEFA Nations League,,,FALSE
+2026-11-16,Lithuania,Liechtenstein,2,1,UEFA Nations League,,,FALSE
+2026-11-16,Germany,Netherlands,5,0,UEFA Nations League,,,FALSE
+2026-11-16,Greece,Serbia,1,0,UEFA Nations League,,,FALSE
+2026-11-16,North Macedonia,Slovenia,0,3,UEFA Nations League,,,FALSE
+2026-11-16,Switzerland,Scotland,4,0,UEFA Nations League,,,FALSE
+2026-11-16,Gibraltar,Malta,1,1,UEFA Nations League,,,FALSE
+"""
+def milli_extra(after):
+    # martj42 sonuç dosyası gecikmeli güncellendiği için elle eklenen son sonuçlar (yalnızca o dosyanın son tarihinden sonrakiler)
+    import csv, io
+    return [r for r in csv.DictReader(io.StringIO(MILLI_EXTRA)) if r['date']>after and r['home_score'] not in ('','NA')]
+def milli(path='/home/claude/data/intl_results.csv'):
+    import csv, collections, datetime as _dt
+    from math import exp, factorial
+    now=_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+    fx=[f for f in MILLI_FX if f[0]>now]
+    if not fx: return None
+    R=[r for r in csv.DictReader(open(path,encoding='utf-8')) if r['home_score'] not in ('','NA')]
+    R+=milli_extra(R[-1]['date'] if R else '')
+    E=collections.defaultdict(lambda:1500.0); H=collections.defaultdict(list); rows=[]
+    def K(t):
+        t=t.lower()
+        return 60 if t=='fifa world cup' else 50 if t in ('uefa euro','copa américa','african cup of nations','afc asian cup') else 20 if 'friendly' in t else 40
+    f10=lambda t:(float(np.mean([x[0] for x in H[t][-10:]])),float(np.mean([x[1] for x in H[t][-10:]])))
+    for r in R:
+        h,a=r['home_team'],r['away_team']; hs,as_=int(r['home_score']),int(r['away_score'])
+        d=E[h]+(0 if r['neutral']=='TRUE' else 100)-E[a]; off='friendly' not in r['tournament'].lower()
+        if r['date']>='2012' and off and len(H[h])>=8 and len(H[a])>=8: rows.append((d/400,hs,as_)+f10(h)+f10(a))
+        we=1/(1+10**(-d/400)); w=1 if hs>as_ else .5 if hs==as_ else 0; gd=abs(hs-as_); g=1 if gd<=1 else 1.5 if gd==2 else (11+gd)/8
+        k=K(r['tournament'])*g; E[h]+=k*(w-we); E[a]-=k*(w-we)
+        if off: H[h].append((hs,as_)); H[a].append((as_,hs))
+    A=np.array(rows,float); X=np.c_[np.ones(len(A)),A[:,0],A[:,3],A[:,4],A[:,5],A[:,6]]
+    def fit(y):
+        b=np.zeros(X.shape[1])
+        for _ in range(60):
+            mu=np.exp(X@b); b+=np.linalg.solve((X*mu[:,None]).T@X+1e-6*np.eye(len(b)),X.T@(y-mu))
+        return b
+    bh,ba=fit(A[:,1]),fit(A[:,2]); out=[]
+    for st,h,a in fx:
+        if len(H[h])<8 or len(H[a])<8: continue
+        x=np.array([1,(E[h]+100-E[a])/400,*f10(h),*f10(a)]); mh,ma=exp(float(x@bh)),exp(float(x@ba))
+        P=np.array([[exp(-mh)*mh**i/factorial(i)*exp(-ma)*ma**j/factorial(j) for j in range(10)] for i in range(10)]); P/=P.sum()
+        g=lambda fn:round(float(sum(P[i,j] for i in range(10) for j in range(10) if fn(i,j))),3)
+        out.append({'id':'nt-'+st[:10]+'-'+h.replace(' ','').lower(),'he':h,'ae':a,'start':st+':00.000Z','ev':MILLI_TR.get(h,h),'dep':MILLI_TR.get(a,a),'xg':[round(mh,2),round(ma,2)],
+          'rows':[{'s':s,'h':g(fn)} for s,fn in [('MS 1',lambda i,j:i>j),('MS X',lambda i,j:i==j),('MS 2',lambda i,j:i<j),('ÇŞ 1-X',lambda i,j:i>=j),('ÇŞ X-2',lambda i,j:i<=j),('ÇŞ 1-2',lambda i,j:i!=j),
+            ('1.5 Üst',lambda i,j:i+j>1),('2.5 Üst',lambda i,j:i+j>2),('2.5 Alt',lambda i,j:i+j<3),('3.5 Alt',lambda i,j:i+j<4),('KG Var',lambda i,j:i>0 and j>0),('KG Yok',lambda i,j:i==0 or j==0)]]})
+    return {'son':R[-1]['date'],'m':out,'res':[[r['date'],r['home_team'],r['away_team'],int(r['home_score']),int(r['away_score'])] for r in R if r['date']>='2026-11-01']}

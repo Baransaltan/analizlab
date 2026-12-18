@@ -1,0 +1,69 @@
+# Günlük performans özeti: son 36 saatte oynanan maçların sonuçlanan önerileri + 30 günlük toplam
+import json, re, sys, datetime as dt
+HRS=float(sys.argv[1]) if len(sys.argv)>1 else 36
+log=json.load(open('/home/claude/app/recs.json'))
+now=dt.datetime.now(dt.timezone.utc); a=(now-dt.timedelta(hours=HRS)).isoformat(); b=now.isoformat()
+ST={'g':'Güçlü','b':'Belirgin','u':'Piyasayla uyumlu','h':'Hafif'}
+isal=lambda r:r[0]=='Sonuç ve gol' and r[5]>=0.05 and re.match(r'^(MS [12]|2\.5 )',r[1])
+rows=[]; allr=[]; pend=0
+for e in log['m'].values():
+    for r in e['r']:
+        if r[7] is None:
+            if a<=e['d']<=b: pend+=1
+            continue
+        allr.append({'y':r[7],'p':r[2],'al':bool(isal(r)) and not r[0:1]==['x']})
+        if not (a<=e['d']<=b): continue
+        rows.append({'cat':r[0],'st':ST.get(r[6],r[6]),'lig':e['l'],'y':r[7],'p':r[2],'al':bool(isal(r)) and not e.get('noal')})
+def line(name,rs):
+    if not rs: return None
+    n=len(rs); h=sum(x['y'] for x in rs); p=sum(x['p'] for x in rs)/n
+    return f"{name}: {n} öneri, %{h/n*100:.0f} tuttu (beklenen %{p*100:.0f}, fark {'+' if h/n-p>=0 else ''}{(h/n-p)*100:.1f} puan)"
+tr=now+dt.timedelta(hours=3)
+out=[f"Günlük rapor ({(tr-dt.timedelta(days=1)).strftime('%d.%m')} maçları)"]
+if not rows:
+    out.append('Dünkü maçlardan henüz sonuçlanan öneri yok.')
+else:
+    out.append(line('Toplam',rows))
+    al=[x for x in rows if x['al']]
+    out.append(line('Alınacak',al) or 'Alınacak: dün sonuçlanan alınacak bahis yok')
+    for c in ['Sonuç ve gol','Birleşik','İY/MS','Korner','Kart']:
+        l=line(c,[x for x in rows if x['cat']==c]); l and out.append(l)
+    ligs={}
+    for x in rows: ligs.setdefault(x['lig'],[]).append(x)
+    ranked=sorted([(k,v) for k,v in ligs.items() if len(v)>=5],key=lambda kv:sum(x['y']-x['p'] for x in kv[1])/len(kv[1]),reverse=True)
+    if ranked:
+        out.append('En iyi lig: '+line(ranked[0][0],ranked[0][1]))
+        if len(ranked)>1: out.append('En zayıf lig: '+line(ranked[-1][0],ranked[-1][1]))
+if pend: out.append(f'{pend} öneri sonuç bekliyor (lig sonuçları 1-3 gün içinde gelir).')
+if allr:
+    n=len(allr); h=sum(x['y'] for x in allr); p=sum(x['p'] for x in allr)/n
+    out.append(f"Son 30 gün toplam: {n} öneri, %{h/n*100:.0f} tuttu (beklenen %{p*100:.0f})")
+# Basketbol (bask_rec.json: maç öncesi kaydedilen tahminler, sonuçlarla notlanmış)
+try:
+    R=json.load(open('/home/claude/app/bask_rec.json'))
+    G=[g for g in R.values() if g.get('res') and not g.get('bt')]
+    Y=[g for g in G if a<=g['t']<=b]
+    def bl(name,gs):
+        S=[g['best'] for g in gs if g.get('best') and g['best'].get('ok') is not None]
+        if not S: return None
+        w=sum(x['ok'] for x in S); r=sum((x['o']-1) if x['ok'] else -1 for x in S if x.get('o'))/max(1,len([x for x in S if x.get('o')]))
+        return f"{name}: {len(S)} seçim, {w} tuttu (%{w/len(S)*100:.0f}, beklenen %{sum(x['p'] for x in S)/len(S)*100:.0f}), iddaa getirisi {r*100:+.0f}%"
+    out.append('— Basketbol —')
+    out.append(bl('Dün',Y) or 'Dün: sonuçlanan basketbol seçimi yok.')
+    A=[x for g in Y for x in g['mk'] if x.get('al') and x.get('ok') is not None]
+    AT=[x for g in G for x in g['mk'] if x.get('al') and x.get('ok') is not None]
+    if A or AT:
+        def al(name,S):
+            if not S: return None
+            w=sum(x['ok'] for x in S); r=sum((x['o']-1) if x['ok'] else -1 for x in S)/len(S)
+            return f"{name}: {len(S)} seçim, {w} tuttu, iddaa getirisi {r*100:+.0f}%"
+        for l in (al('Alınacak dün',A),al('Alınacak toplam (canlı)',AT)):
+            l and out.append(l)
+    for lg in ('NBA','EuroLeague'):
+        l=bl(lg+' toplam',[g for g in G if g['lig']==lg]); l and out.append(l)
+    for g in sorted(Y,key=lambda g:g['t']):
+        x=g.get('best')
+        if x and x.get('ok')==0: out.append(f"✗ {g['ev']}-{g['dep']} {g['res']['fin'][0]}-{g['res']['fin'][1]}: {x['s']} ({x.get('neden','')})")
+except Exception as e:
+    out.append('Basketbol raporu hazırlanamadı: '+str(e)[:80])
+print('\n'.join(out))

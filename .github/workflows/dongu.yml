@@ -21,7 +21,7 @@ jobs:
         if: steps.k.outputs.atla != '1'
         run: |
           d(){ gh api -X POST "repos/$R/actions/workflows/$1/dispatches" -f ref=main && echo "$(date -u +%H:%M) $1 baslatildi" || echo "$1 baslatilamadi"; }
-          d fd.yml; d nesine.yml; sleep 7200
-          d nesine.yml; sleep 7200
-          d nesine.yml; sleep 6300
+          d fd.yml; d nesine.yml; d tam.yml; sleep 7200
+          d nesine.yml; d tam.yml; sleep 7200
+          d nesine.yml; d tam.yml; sleep 6300
           d dongu.yml

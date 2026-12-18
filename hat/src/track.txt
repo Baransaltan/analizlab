@@ -1,0 +1,385 @@
+# Öneri takibi: önerileri kaydeder, sonuçlanınca doğru/yanlış işaretler, başarı istatistiği üretir.
+import json, os, sqlite3, unicodedata, re, difflib, datetime as dt
+APP='/home/claude/app'; DB='/home/claude/data/archive.db'
+TDIV={-102:'E2',-103:'E3',-104:'EC',-111:'SC1',-112:'SC2',-113:'SC3',17:'E0',18:'E1',8:'SP1',54:'SP2',35:'D1',44:'D2',23:'I1',53:'I2',34:'F1',182:'F2',52:'T1',238:'P1',37:'N1',38:'B1',36:'SC0',185:'G1',325:'BRA',155:'ARG',242:'USA',196:'JPN',27464:'MEX',20:'NOR',40:'SWE',39:'DNK',45:'AUT',215:'SWZ',202:'POL'}
+def load(p,d):
+    try: return json.load(open(p))
+    except Exception: return d
+log=load(f'{APP}/recs.json',{'m':{},'agg':{}})
+data=json.load(open(f'{APP}/data.json')); up=load(f'{APP}/upcoming.json',{'matches':[]}); recent=load(f'{APP}/recent.json',{})
+tid={m['id']:m.get('tid') for m in up['matches']}
+now=dt.datetime.now(dt.timezone.utc); nowi=now.isoformat().replace('+00:00','Z')
+# 1) maç başlamadan önceki son öneriyi kaydet (başlayınca dondurulur)
+for m in data['matches']:
+    if m['start']<=nowi: continue
+    e=log['m'].get(m['id'])
+    rs=[[x['cat'],x['s'],x['h'],x['pm'],x['min'],x['lift'],x['st'],None] for x in m.get('recs',[])]
+    log['m'][m['id']]={'d':m['start'],'l':m['lig'],'t':tid.get(m['id']) or (e or {}).get('t'),'e':m['ev'],'a':m['dep'],'r':rs}
+    # ilk görülen öneri (sabah listesi) ayrıca dondurulur; 'r' maç öncesi son öneridir
+    log['m'][m['id']]['r0']=(e or {}).get('r0') or [list(x) for x in rs]
+    if (e or {}).get('hp'): log['m'][m['id']]['hp']=e['hp']
+# 2) sonuçlandırma
+STOP={'fc','afc','cf','sc','ac','as','ss','ssc','us','cd','ud','sd','rc','rcd','fk','sk','bk','sv','vfb','vfl','tsg','club','de','calcio','istanbul','fsv','1','cfc','bc','ogc','stade','real','sporting','athletic','united','city'}
+def norm(n):
+    n=unicodedata.normalize('NFKD',n or '').encode('ascii','ignore').decode().lower()
+    toks=[t for t in re.split(r'[^a-z0-9]+',n) if t and t not in STOP]
+    return ' '.join(toks) or n
+def sim(a,b):
+    a,b=norm(a),norm(b)
+    if not a or not b: return 0
+    if a in b or b in a: return 0.95
+    return difflib.SequenceMatcher(None,a,b).ratio()
+con=sqlite3.connect(DB)
+def fd_result(e):
+    div=TDIV.get(e.get('t'))
+    if not div: return None
+    d=dt.date.fromisoformat(e['d'][:10])
+    rows=con.execute("SELECT home,away,fthg,ftag,hthg,htag,hc,ac,hy,ay,hst,ast,hr,ar,date,hxg,axg FROM m WHERE div=? AND date BETWEEN ? AND ? AND fthg IS NOT NULL",
+                     (div,(d-dt.timedelta(days=1)).isoformat(),(d+dt.timedelta(days=1)).isoformat())).fetchall()
+    best=None
+    for r in rows:
+        s1,s2=sim(e['e'],r[0]),sim(e['a'],r[1])
+        ok=(s1>=0.5 and s2>=0.5) or (max(s1,s2)>=0.9 and min(s1,s2)>=0.3)
+        if ok and (best is None or s1+s2>best[0]): best=(s1+s2,r)
+    if not best: return None
+    fh,fa,g1,g2,h1,h2,c1,c2,y1,y2,s1,s2,r1,r2,fdd,x1,x2=best[1]
+    return {'g1':g1,'g2':g2,'h1':h1,'h2':h2,'k':None if c1 is None else c1+c2,'k1':c1,'k2':c2,'c':None if y1 is None else y1+y2,'src':'fd',
+            's1':s1,'s2':s2,'r1':r1,'r2':r2,'fh':fh,'fa':fa,'fd':fdd,'x1':x1,'x2':x2}
+def live_result(fid):
+    r=recent.get(fid)
+    if not r or not r.get('score') or ':' not in r['score']: return None
+    g1,g2=map(int,r['score'].split(':'))
+    o={'g1':g1,'g2':g2,'htr':r.get('htr'),'src':'live'}
+    if r.get('ht') and ':' in r['ht']: o['h1'],o['h2']=map(int,r['ht'].split(':'))
+    st=r.get('st') or {}
+    if st.get('k') is not None: o['k']=st['k']
+    if st.get('c') is not None: o['c']=st['c']
+    return o
+def settle(sel,R):
+    g1,g2=R['g1'],R['g2']; t=g1+g2
+    ht=None
+    if R.get('h1') is not None: h1,h2=R['h1'],R['h2']; ht='1' if h1>h2 else ('2' if h1<h2 else 'X'); htg=h1+h2
+    else: ht=R.get('htr'); htg=None
+    ft='1' if g1>g2 else ('2' if g1<g2 else 'X')
+    simple={'MS 1':ft=='1','MS X':ft=='X','MS 2':ft=='2','ÇŞ 1-X':ft!='2','ÇŞ X-2':ft!='1','ÇŞ 1-2':ft!='X',
+            '1.5 Üst':t>1.5,'1.5 Alt':t<1.5,'2.5 Üst':t>2.5,'2.5 Alt':t<2.5,'3.5 Üst':t>3.5,'3.5 Alt':t<3.5,
+            'KG Var':g1>0 and g2>0,'KG Yok':g1==0 or g2==0}
+    if sel in simple: return simple[sel]
+    if ' & ' in sel:
+        a,b=sel.split(' & ')
+        return (simple[a] and simple[b]) if a in simple and b in simple else None
+    if sel.startswith('İY/MS'):
+        if not ht: return None
+        a,b=sel[6:].split('/'); return ht==a and ft==b
+    if sel in ('İY 1','İY X','İY 2'): return None if not ht else ht==sel[3:]
+    if sel.startswith('İY ') and htg is not None:
+        line=float(sel.split()[1]); return htg>line if 'Üst' in sel else htg<line
+    if R.get('k1') is not None and (sel.startswith('En çok korner') or 'korner' in sel.lower() and not sel.startswith('Korner ')):
+        k1,k2=R['k1'],R['k2']
+        if sel=='En çok korner: Ev sahibi': return k1>k2
+        if sel=='En çok korner: Deplasman': return k2>k1
+        if sel=='Korner handikap: Ev −1.5': return k1-k2>=2
+        if sel=='Korner handikap: Dep −1.5': return k2-k1>=2
+        p=sel.split(); line=float(p[-2]); v=k1 if sel.startswith('Ev sahibi') else k2 if sel.startswith('Deplasman') else k1+k2
+        return v>line if p[-1]=='Üst' else v<line
+    if sel.startswith('Korner') and R.get('k') is not None:
+        line=float(sel.split()[1]); return R['k']>line if 'Üst' in sel else R['k']<line
+    if sel.startswith('Kart') and R.get('c') is not None:
+        line=float(sel.split()[1]); return R['c']>line if 'Üst' in sel else R['c']<line
+    return None
+# İsabet modu: maç başına, tahmini oranı 1.30 ve üstü olan en yüksek olasılıklı seçim (ilk görüldüğü anda dondurulur)
+HSEL=('MS 1','MS 2','ÇŞ 1-X','ÇŞ X-2','ÇŞ 1-2','1.5 Üst','2.5 Üst','2.5 Alt','3.5 Alt','KG Var','KG Yok')
+def hit_pick(m,fl=1.30):
+    if m.get('fit')=='zayıf': return None
+    hv=lambda r:r.get('ha',r['h'])
+    c=[dict(r,h=hv(r)) for r in m.get('rows',[]) if r['s'] in HSEL and 0.55<=hv(r)<=0.93/fl]
+    return max(c,key=lambda r:r['h']) if c else None
+KOFF=(data.get('klearn') or {}).get('off') or {}; KGL=(data.get('klearn') or {}).get('g') or 0.0
+def _kg(s):
+    if s.startswith('Kart'): return 'Kart '+s.split()[-1]
+    if s.startswith('En çok'): return 'En çok korner'
+    if 'handikap' in s: return 'Korner handikap'
+    if s.startswith('Ev sahibi korner'): return 'Ev sahibi korner Üst'
+    if s.startswith('Deplasman korner'): return 'Deplasman korner '+s.split()[-1]
+    return 'Toplam korner'
+def korner_pick(m):
+    k=((m.get('kor') or {}).get('m'))
+    if not k: return None
+    S=[]
+    if k['cok'][0]>=0.66: S.append(('En çok korner: Ev sahibi',k['cok'][0],1))
+    if k['cok'][2]>=0.6: S.append(('En çok korner: Deplasman',k['cok'][2],1))
+    if k['hnd'][0]>=0.62: S.append(('Korner handikap: Ev −1.5',k['hnd'][0],1))
+    if k['hnd'][1]>=0.6: S.append(('Korner handikap: Dep −1.5',k['hnd'][1],1))
+    for l,i in ((3.5,0),(4.5,1),(5.5,2),(6.5,3)):
+        if 0.68<=k['evU'][i]<=0.80: S.append((f'Ev sahibi korner {l} Üst',k['evU'][i],0))
+    for l,i in ((2.5,0),(3.5,1),(4.5,2),(5.5,3)):
+        if 0.68<=k['depU'][i]<=0.80: S.append((f'Deplasman korner {l} Üst',k['depU'][i],0))
+        if 0.68<=1-k['depU'][i]<=0.80: S.append((f'Deplasman korner {l} Alt',round(1-k['depU'][i],3),0))
+    KR=(m.get('kor') or {}).get('kart')
+    if KR:
+        for l,p in KR['top']:
+            if 0.62<=p<=0.80: S.append((f'Kart {l} Üst',p,0))
+            if 0.62<=1-p<=0.80: S.append((f'Kart {l} Alt',round(1-p,3),0))
+    if k['tp'][1]>=0.58: S.append(('Toplam korner 9.5 Üst',k['tp'][1],0))
+    if 1-k['tp'][1]>=0.58: S.append(('Toplam korner 9.5 Alt',round(1-k['tp'][1],3),0))
+    if not S: return None
+    S=[(a,round(min(0.97,max(0.03,b+KOFF.get(_kg(a),KGL))),3),c) for a,b,c in S]
+    s=max(S,key=lambda x:(x[2],x[1])); return [s[0],s[1],None]
+for m in data['matches']:
+    e=log['m'].get(m['id'])
+    if e is None or m['start']<=nowi: continue
+    if not e.get('hp'):
+        p=hit_pick(m)
+        if p: e['hp']=[p['s'],p['h'],None]
+    if not e.get('kp'):
+        kp=korner_pick(m)
+        if kp: e['kp']=kp
+for fid,e in log['m'].items():
+    if e['d']>(now-dt.timedelta(hours=3)).isoformat(): continue
+    if all(r[7] is not None for r in e['r']) and all(r[7] is not None for r in (e.get('r0') or [])) and not (e.get('hp') and e['hp'][2] is None) and not (e.get('kp') and e['kp'][2] is None and 'x' not in e) and ('x' in e or (not TDIV.get(e.get('t')) and not (recent.get(fid) or {}).get('st')) or e['d']<(now-dt.timedelta(days=12)).isoformat()): continue
+    R=fd_result(e)
+    L=live_result(fid)
+    for r in e['r']:
+        if r[7] is not None: continue
+        v=settle(r[1],R) if R else None
+        if v is None and L: v=settle(r[1],L)
+        if v is not None: r[7]=1 if v else 0
+    for r in (e.get('r0') or []):
+        if r[7] is None:
+            v=settle(r[1],R) if R else None
+            if v is None and L: v=settle(r[1],L)
+            if v is not None: r[7]=1 if v else 0
+    for _k in ('kp',):
+        _x=e.get(_k)
+        if _x and _x[2] is None and R: 
+            v=settle(_x[0],R)
+            if v is not None: _x[2]=1 if v else 0
+    hp=e.get('hp')
+    if hp and hp[2] is None:
+        v=settle(hp[0],R) if R else None
+        if v is None and L: v=settle(hp[0],L)
+        if v is not None: hp[2]=1 if v else 0
+    if not R and L and (recent.get(fid) or {}).get('st') and 'x' not in e:
+        e['x']={k:v for k,v in recent[fid]['st'].items()}
+    if R:
+        e['sc']=f"{int(R['g1'])}-{int(R['g2'])}"
+        if R.get('s1') is not None: e['x']={k:R.get(k) for k in ('h1','h2','k','c','s1','s2','r1','r2','fh','fa','fd','x1','x2')}
+    elif L: e['sc']=f"{L['g1']}-{L['g2']}"
+# 3) eski kayıtları özetle (30 günden eski, sonuçlanmış)
+cut=(now-dt.timedelta(days=30)).isoformat()
+for fid in list(log['m']):
+    e=log['m'][fid]
+    if e['d']<cut:
+        for r in e['r']:
+            if r[7] is None: continue
+            k=f"{r[0]}|{r[6]}|{e['l']}"; a=log['agg'].setdefault(k,[0,0,0.0]); a[0]+=1; a[1]+=r[7]; a[2]+=r[2]
+        del log['m'][fid]
+json.dump(log,open(f'{APP}/recs.json','w'),ensure_ascii=False,separators=(',',':'))
+# 4) istatistik
+rows=[]  # (cat, st, lig, hit, p)
+for k,(n,h,sp) in log['agg'].items():
+    c,s,l=k.split('|'); rows.append((c,s,l,n,h,sp))
+import re as _re
+isal=lambda r:r[0]=='Sonuç ve gol' and r[5]>=0.05 and _re.match(r'^(MS [12]|2\.5 )',r[1])
+alr=[0,0,0.0]
+recent_list=[]; daily={}; cal={}
+try:
+    import postmortem as PM
+    _H=PM.Hist()
+except Exception: PM=None
+PMS={'g':{},'gs':{},'rows':[]}
+UEFA_T=(7,679,34480)
+CLOS=data.get('closing') or {}
+def _nv(*o):
+    s=sum(1/x for x in o); return [1/x/s for x in o]
+def close_p(fid,sel):
+    c=(CLOS.get(fid) or {}).get('c') or (recent.get(fid) or {}).get('closing')
+    if not c or not c.get('1'): return None
+    h,x,a=_nv(c['1'],c['X'],c['2']); m={'MS 1':h,'MS X':x,'MS 2':a,'ÇŞ 1-X':h+x,'ÇŞ X-2':x+a,'ÇŞ 1-2':h+a}
+    if sel in m: return m[sel]
+    if sel in ('2.5 Üst','2.5 Alt') and c.get('O25') and c.get('U25'):
+        o,u=_nv(c['O25'],c['U25']); return o if sel=='2.5 Üst' else u
+    return None
+def euro_before(team,d):
+    lo=(dt.datetime.fromisoformat(d.replace('Z','+00:00'))-dt.timedelta(days=4)).isoformat()
+    for f2,e2 in list(log['m'].items())+[(k,{'t':v.get('tid'),'e':v.get('ev'),'a':v.get('dep'),'d':v.get('start')}) for k,v in recent.items()]:
+        if e2.get('t') in UEFA_T and e2.get('d') and lo<=e2['d'].replace('+00:00','Z')<d and team in (e2.get('e'),e2.get('a')): return True
+    return False
+def live_factors(fid,e,r):
+    sel=r[1]; side=1 if sel in ('MS 1','ÇŞ 1-X') else (2 if sel in ('MS 2','ÇŞ X-2') else 0)
+    x=e.get('x') or {}; rest=pts=None
+    if x.get('fh') and x.get('fd'):
+        if side: rest,pts=_H.prev(x['fh'] if side==1 else x['fa'],x['fd'])
+        else:
+            a,_=_H.prev(x['fh'],x['fd']); b,_=_H.prev(x['fa'],x['fd']); rest=min([v for v in (a,b) if v is not None],default=None)
+    teams=[e['e'] if side==1 else e['a']] if side else [e['e'],e['a']]
+    eu=any(euro_before(t,e['d']) for t in teams) if e.get('t') not in UEFA_T else None
+    cp=close_p(fid,sel); mv=None if (cp is None or r[3] is None) else cp-r[3]
+    return PM.factors(sel,r[0],e['l'],e['d'],r[3],r[5],mv,rest,pts,eu)
+pending=0
+for fid,e in log['m'].items():
+    for r in e['r']:
+        if r[7] is None:
+            if e['d']<nowi: pending+=1
+            continue
+        rows.append((r[0],r[6],e['l'],1,r[7],r[2]))
+        if isal(r): alr[0]+=1; alr[1]+=r[7]; alr[2]+=r[2]
+        daily.setdefault(e['d'][:10],[0,0,0.0]); dd=daily[e['d'][:10]]; dd[0]+=1; dd[1]+=r[7]; dd[2]+=r[2]
+        b_=min(4,int(r[2]*5)); cb=cal.setdefault(b_,[0,0,0.0]); cb[0]+=1; cb[1]+=r[7]; cb[2]+=r[2]
+        pmx=None
+        if PM and e.get('sc'):
+            S=dict(e.get('x') or {}); g=e['sc'].split('-'); S['g1'],S['g2']=int(g[0]),int(g[1])
+            gr,why=PM.classify(r[1],S,e['e'],e['a']) if r[7]==0 else (None,'')
+            if r[7]==0:
+                pmx=[gr,why]; PMS['g'][gr]=PMS['g'].get(gr,0)+1
+                if r[0]=='Sonuç ve gol': PMS['gs'][gr]=PMS['gs'].get(gr,0)+1
+            try: PMS['rows'].append({'y':r[7],'h':r[2],'grp':pmx[0] if pmx else None,'F':live_factors(fid,e,r)})
+            except Exception: pass
+        recent_list.append({'d':e['d'],'m':f"{e['e']} – {e['a']}",'sc':e.get('sc'),'cat':r[0],'s':r[1],'p':r[2],'min':r[4],'st':r[6],'ok':r[7],'pm':pmx})
+def group(idx):
+    g={}
+    for row in rows:
+        k=row[idx]; a=g.setdefault(k,[0,0,0.0]); a[0]+=row[3]; a[1]+=row[4]; a[2]+=row[5]
+    return [{'k':k,'n':a[0],'hit':a[1],'p':round(a[2]/a[0],3)} for k,a in sorted(g.items(),key=lambda x:-x[1][0])]
+tot=[sum(r[3] for r in rows),sum(r[4] for r in rows),sum(r[5] for r in rows)]
+data['track']={'n':tot[0],'hit':tot[1],'p':round(tot[2]/tot[0],3) if tot[0] else None,'pending':pending,
+  'cat':group(0),'st':group(1),'lig':group(2),'recent':sorted(recent_list,key=lambda x:x['d'],reverse=True)[:60],
+  'logged':sum(len(e['r']) for e in log['m'].values()),
+  'daily':[{'d':k,'n':v[0],'hit':v[1],'p':round(v[2],3)} for k,v in sorted(daily.items())],
+  'cal':[{'b':k,'n':v[0],'hit':round(v[1]/v[0],3),'p':round(v[2]/v[0],3)} for k,v in sorted(cal.items())],
+  'al':{'n':alr[0],'hit':alr[1],'p':round(alr[2]/alr[0],3) if alr[0] else 0}}
+data['backtest']=load(f'{APP}/backtest.json',None)
+_r0=[r for e in log['m'].values() for r in (e.get('r0') or []) if r[7] is not None and r[0]=='Sonuç ve gol']
+data['track']['ilk']={'n':len(_r0),'hit':sum(r[7] for r in _r0),'p':round(sum(r[2] for r in _r0)/len(_r0),3)} if _r0 else None
+# ---- YEDEK MOD takibi: Betfair oranlı öneriler ana takipten ayrı tutulur
+YL=log.setdefault('y',{}); _INV={v:k for k,v in TDIV.items()}
+_LGN={'İng Premier':'İngiltere Premier Lig','İng Championship':'İngiltere Championship','İsp La Liga':'İspanya La Liga','İsp La Liga 2':'İspanya La Liga 2','Alm Bundesliga':'Almanya Bundesliga','Alm 2.Bundesliga':'Almanya 2. Bundesliga','İta Serie A':'İtalya Serie A','İta Serie B':'İtalya Serie B','Fra Ligue 1':'Fransa Ligue 1','Fra Ligue 2':'Fransa Ligue 2','Süper Lig':'Türkiye Süper Lig','Portekiz':'Portekiz Liga','Hollanda':'Hollanda Eredivisie','Belçika':'Belçika Pro Lig','İskoçya':'İskoçya Premiership','Yunanistan':'Yunanistan Süper Lig'}
+for _e in YL.values(): _e['l']=_LGN.get(_e['l'],_e['l'])
+for m in data.get('ymatches',[]):
+    if m['start']<=nowi: continue
+    div=m['id'].split('-')[1]
+    _old=YL.get(m['id']) or {}
+    YL[m['id']]={'d':m['start'],'l':m['lig'],'t':_INV.get(div),'e':m['ev'],'a':m['dep'],'src':m.get('src'),
+                 'r':[[x['cat'],x['s'],x['h'],x['pm'],x['min'],x['lift'],x['st'],None] for x in m.get('recs',[])]}
+    _p=_old.get('hp') or (lambda p:[p['s'],p['h'],None] if p else None)(hit_pick(m)); _q=_old.get('kp') or korner_pick(m)
+    if _p: YL[m['id']]['hp']=_p
+    if _q: YL[m['id']]['kp']=_q
+for fid,e in list(YL.items()):
+    if e['d']<(now-dt.timedelta(days=60)).isoformat(): YL.pop(fid); continue
+    _open=[x for x in (e.get('hp'),e.get('kp')) if x and x[2] is None]
+    if e['d']>(now-dt.timedelta(hours=2.5)).isoformat().replace('+00:00','Z') or (all(r[7] is not None for r in e['r']) and not _open): continue
+    R=fd_result(e)
+    if not R: continue
+    e['sc']=f"{int(R['g1'])}-{int(R['g2'])}"
+    if R.get('s1') is not None: e['x']={k:R.get(k) for k in ('h1','h2','k','c','s1','s2','r1','r2','fh','fa','fd','x1','x2')}
+    for _x in _open:
+        v=settle(_x[0],R)
+        if v is not None: _x[2]=1 if v else 0
+    for r in e['r']:
+        if r[7] is None:
+            v=settle(r[1],R)
+            if v is not None: r[7]=int(v)
+import re as _ry
+def _yst(G):
+    n=len(G)
+    return {'n':n,'hit':round(sum(r[7] for r in G)/n,3),'exp':round(sum(r[2] for r in G)/n,3),'pm':round(sum((r[3] or r[2]) for r in G)/n,3)} if n else None
+_all=[(e,r) for e in YL.values() for r in e['r'] if r[7] is not None]
+_sg=[r for e,r in _all if r[0]=='Sonuç ve gol']
+# Milli maçlar (oransız istatistik modeli): İsabet seçimi maç öncesi dondurulur, sonuç dosyasından sonuçlandırılır
+NL=log.setdefault('n',{}); _ML=data.get('milli') or {}
+for m in _ML.get('m',[]):
+    if m['start']<=nowi or m['id'] in NL: continue
+    p=hit_pick({'rows':m['rows']})
+    if p: NL[m['id']]={'d':m['start'],'e':m['ev'],'a':m['dep'],'he':m['he'],'ae':m['ae'],'hp':[p['s'],p['h'],None]}
+for e in NL.values():
+    if e['hp'][2] is not None: continue
+    for d0,h,a,g1,g2 in _ML.get('res',[]):
+        if h==e['he'] and a==e['ae'] and abs((dt.date.fromisoformat(d0)-dt.date.fromisoformat(e['d'][:10])).days)<=1:
+            e['sc']=f'{g1}-{g2}'; v=settle(e['hp'][0],{'g1':g1,'g2':g2})
+            if v is not None: e['hp'][2]=1 if v else 0
+            break
+def _kar(L):
+    L=[x for x in L if x and x[2] is not None]
+    return {'n':len(L),'hit':sum(x[2] for x in L),'exp':round(sum(x[1] for x in L)/len(L),3)} if L else None
+_ally=list(YL.values())
+data['htrack']=_kar([e.get('hp') for e in list(log['m'].values())+_ally])
+data['htrack_parts']={'ana':_kar([e.get('hp') for e in log['m'].values()]),'yedek':_kar([e.get('hp') for e in _ally]),'milli':_kar([e.get('hp') for e in NL.values()]),
+  'bekleyen':sum(1 for e in list(log['m'].values())+_ally+list(NL.values()) if e.get('hp') and e['hp'][2] is None and e['d']<nowi)}
+data['ktrack']=_kar([e.get('kp') for e in list(log['m'].values())+_ally])
+data['ktrack_one']=_kar([e.get('kp') for e in list(log['m'].values())+_ally if e.get('kp') and (e['kp'][0].startswith('En çok') or 'handikap' in e['kp'][0])])
+data['hrecent']=[{'d':e['d'],'m':f"{e['e']} – {e['a']}",'sc':e.get('sc'),'s':x[0],'p':x[1],'ok':x[2],'t':t} for t,E in (('milli',NL.values()),('yedek',_ally),('ana',log['m'].values())) for e in E for x in [e.get('hp') if t!='kor' else None] if x and x[2] is not None]
+data['hrecent']+= [{'d':e['d'],'m':f"{e['e']} – {e['a']}",'sc':e.get('sc'),'s':e['kp'][0],'p':e['kp'][1],'ok':e['kp'][2],'t':'korner'} for e in list(log['m'].values())+_ally if e.get('kp') and e['kp'][2] is not None]
+data['hrecent']=sorted(data['hrecent'],key=lambda x:x['d'],reverse=True)[:40]
+data['ytrack']={'tum':_yst([r for e,r in _all]),'sg':_yst(_sg),
+  'al':_yst([r for r in _sg if (r[5] or 0)>=0.05 and _ry.match(r'^(MS [12]|2\.5 )',r[1])]),
+  'guven':_yst([r for r in _sg if r[2]>=0.62 and (r[5] or 0)>=0.05]),
+  'pending':sum(1 for e in YL.values() for r in e['r'] if r[7] is None and e['d']<nowi),
+  'recent':[{'d':e['d'],'m':f"{e['e']} – {e['a']}",'sc':e.get('sc'),'s':r[1],'p':r[2],'ok':r[7],'pm':(r[8] if len(r)>8 else None)} for e,r in sorted(_all,key=lambda x:x[0]['d'],reverse=True) if r[0]=='Sonuç ve gol'][:30]}
+def _pats(R):
+    if not R: return []
+    n=len(R); base=(sum(x['y'] for x in R)-sum(x['h'] for x in R))/n; out=[]
+    keys=sorted({k for x in R for k in x['F']})
+    for k in keys:
+        if k=='Kategori': continue
+        for v in sorted({x['F'][k] for x in R if k in x['F']}):
+            G=[x for x in R if x['F'].get(k)==v]
+            if len(G)<25: continue
+            ex=(sum(x['y'] for x in G)-sum(x['h'] for x in G))/len(G)-base
+            lost=[x for x in G if x['y']==0]; yr=sum(1 for x in lost if x['grp']=='yanlis')
+            if abs(ex)>=0.06: out.append({'f':k,'v':v,'n':len(G),'ex':round(ex,3),'hit':round(sum(x['y'] for x in G)/len(G),3),'exp':round(sum(x['h'] for x in G)/len(G),3),'yan':yr,'lost':len(lost)})
+    return sorted(out,key=lambda p:p['ex'])
+# İstatistiği eksik sonuçlanmış maçları arşivden geriye dönük doldur
+_bf=0
+for _E in (log['m'],YL):
+    for _e in _E.values():
+        if _e.get('sc') and not (_e.get('x') or {}).get('s1'):
+            try:
+                _R=fd_result(_e)
+                if _R and _R.get('s1') is not None: _e['x']={k:_R.get(k) for k in ('h1','h2','k','c','s1','s2','r1','r2','fh','fa','fd','x1','x2')}; _bf+=1
+            except Exception: pass
+print('post-mortem için istatistik dolduruldu:',_bf)
+# Yedek moddaki (Betfair) tutmayan öneriler de 'Neden tutmadı?' analizine girer
+YPM=0
+if PM:
+    for _f,_e in YL.items():
+        if not _e.get('sc'): continue
+        for _r in _e['r']:
+            if _r[7] is None: continue
+            _S=dict(_e.get('x') or {}); _g=_e['sc'].split('-'); _S['g1'],_S['g2']=int(_g[0]),int(_g[1])
+            try:
+                _px=None
+                if _r[7]==0:
+                    _gr,_why=PM.classify(_r[1],_S,_e['e'],_e['a']); _px=[_gr,_why]; PMS['g'][_gr]=PMS['g'].get(_gr,0)+1; YPM+=1
+                    if _r[0]=='Sonuç ve gol': PMS['gs'][_gr]=PMS['gs'].get(_gr,0)+1
+                if len(_r)<9: _r.append(_px)
+                else: _r[8]=_px
+                PMS['rows'].append({'y':_r[7],'h':_r[2],'grp':_px[0] if _px else None,'F':PM.factors(_r[1],_r[0],_e['l'],_e['d'],_r[3],_r[5],None,None,None,None)})
+            except Exception: pass
+data['pm']={'g':PMS['g'],'gs':PMS['gs'],'n':len(PMS['rows']),'lost':sum(PMS['g'].values()),
+            'pats':_pats(PMS['rows']),'yedek':YPM,'hist':(load(f'{APP}/calib.json',{}) or {}).get('pm')}
+json.dump(log,open(f'{APP}/recs.json','w'),ensure_ascii=False,separators=(',',':'))
+try:
+    import postmortem as _PMS; data['sig']=_PMS.sig_compute(log)
+except Exception as _e: print('anlamlılık hesaplanamadı',_e)
+json.dump(data,open(f'{APP}/data.json','w'),ensure_ascii=False)
+import re as _r2
+AL=[f"{m['ev']} – {m['dep']}: {x['s']} (Nesine'de en az {x['min']})" for m in data['matches'] if m['start']>nowi for x in m.get('recs',[]) if not x.get('noal') and x.get('area')!='zayif' and x['cat']=='Sonuç ve gol' and x['lift']>=0.05 and _r2.match(r'^(MS [12]|2\.5 )',x['s'])]
+# izci listesi: zamanlanmış görev bu maçlar için haber/kadro taraması yapar (Alınacak kuralı, öğrenme puanı eklenmemiş olasılıkla)
+try:
+    import re as _rz, datetime as _dz
+    _now=_dz.datetime.now(_dz.timezone.utc); _iz=[]
+    for _m in data.get('matches',[])+data.get('ymatches',[]):
+        try: _st=_dz.datetime.fromisoformat(_m['start'].replace('Z','+00:00'))
+        except Exception: continue
+        if not (_now<_st<_now+_dz.timedelta(hours=36)): continue
+        _RW={r['s']:r for r in _m.get('rows',[])}
+        for _r in _m.get('recs',[]):
+            if _r.get('cat')!='Sonuç ve gol': continue
+            _w=_RW.get(_r['s'],{}); _h=_w.get('h',_r.get('h',0)); _mm=_w.get('m'); _pm=min(_h,_mm) if _mm is not None else _h
+            _v=(not _r.get('noal') and _r.get('area')!='zayif' and (_r.get('lift') or 0)>=0.05 and _rz.match(r'^(MS [12]|2\.5 )',_r['s']))
+            _p=(_pm>=0.63 and _r.get('area')!='zayif' and not (_r.get('hata') and _r['hata']['o']<=-0.03) and _r.get('sg')!='zayif')
+            if _v or _p: _iz.append(f"izci: {_m['id']} | {_m['ev']} - {_m['dep']} | {_m['lig']} | {_m['start'][:16]} | {_r['s']}")
+    for _l in _iz[:12]: print(_l)
+except Exception as _e: print('izci listesi hatası',_e)
+print('alınacak:',len(AL),'; '.join(AL) if AL else '-')
+print('takip: kayıtlı öneri',data['track']['logged'],'sonuçlanan',tot[0],'bekleyen',pending)

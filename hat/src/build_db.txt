@@ -1,0 +1,57 @@
+import csv, glob, sqlite3, os, datetime
+DBP='/home/claude/data/archive.db'
+db = sqlite3.connect(DBP)
+db.execute('DROP TABLE IF EXISTS m')
+cols = ['div','season','date','home','away','fthg','ftag','hthg','htag','htr',
+ 'psh','psd','psa','psch','pscd','psca','avgh','avgd','avga','avgch','avgcd','avgca',
+ 'o25','u25','co25','cu25','ahh','ahline','aha','cahh','cahline','caha','hc','ac','hy','ay','hr','ar','hst','ast','hxg','axg','hs','as_','hf','af','ref']
+db.execute(f"CREATE TABLE m ({','.join(cols)})")
+def f(r,*ks):
+    for k in ks:
+        v=r.get(k)
+        if v not in (None,''):
+            try: return float(v)
+            except: pass
+    return None
+n=0
+for p in sorted(glob.glob('/home/claude/data/fd/*.csv')):
+    div,season=os.path.basename(p)[:-4].split('_')
+    for r in csv.DictReader(open(p,encoding='utf-8-sig',errors='ignore')):
+        if not r.get('HomeTeam'): continue
+        d=r['Date']
+        try: d=datetime.datetime.strptime(d,'%d/%m/%Y' if len(d)==10 else '%d/%m/%y').date().isoformat()
+        except: continue
+        row=[div,season,d,r['HomeTeam'],r['AwayTeam'],f(r,'FTHG'),f(r,'FTAG'),f(r,'HTHG'),f(r,'HTAG'),r.get('HTR') or None,
+          f(r,'PSH'),f(r,'PSD'),f(r,'PSA'),f(r,'PSCH'),f(r,'PSCD'),f(r,'PSCA'),
+          f(r,'AvgH','BbAvH'),f(r,'AvgD','BbAvD'),f(r,'AvgA','BbAvA'),f(r,'AvgCH'),f(r,'AvgCD'),f(r,'AvgCA'),
+          f(r,'P>2.5','Avg>2.5','BbAv>2.5'),f(r,'P<2.5','Avg<2.5','BbAv<2.5'),f(r,'PC>2.5','AvgC>2.5'),f(r,'PC<2.5','AvgC<2.5'),
+          f(r,'PAHH','AvgAHH','BbAvAHH'),f(r,'AHh','BbAHh'),f(r,'PAHA','AvgAHA','BbAvAHA'),f(r,'PCAHH','AvgCAHH'),f(r,'AHCh'),f(r,'PCAHA','AvgCAHA'),
+          f(r,'HC'),f(r,'AC'),f(r,'HY'),f(r,'AY'),f(r,'HR'),f(r,'AR'),f(r,'HST'),f(r,'AST'),
+          f(r,'HxG'),f(r,'AxG'),f(r,'HS'),f(r,'AS'),f(r,'HF'),f(r,'AF'),(r.get('Referee') or '').strip() or None]
+        db.execute(f"INSERT INTO m VALUES ({','.join('?'*len(cols))})",row); n+=1
+# 'new' formatlı ligler (Brezilya, Arjantin, MLS, Japonya, ...): yalnızca 1X2 kapanış oranı ve skor
+for BR in sorted(glob.glob('/home/claude/data/new/*.csv')):
+    code=os.path.basename(BR)[:-4]
+    for r in csv.DictReader(open(BR,encoding='utf-8-sig',errors='ignore')):
+        if not r.get('Home') or r.get('HG') in (None,''): continue
+        try: d=datetime.datetime.strptime(r['Date'],'%d/%m/%Y').date().isoformat()
+        except: continue
+        h,dr,a=f(r,'PSCH','AvgCH'),f(r,'PSCD','AvgCD'),f(r,'PSCA','AvgCA')
+        if not (h and dr and a): continue
+        row={c:None for c in cols}
+        row.update(div=code,season=r['Season'],date=d,home=r['Home'],away=r['Away'],fthg=f(r,'HG'),ftag=f(r,'AG'),psch=h,pscd=dr,psca=a)
+        db.execute(f"INSERT INTO m VALUES ({','.join('?'*len(cols))})",[row[c] for c in cols]); n+=1
+# UEFA rows built from OddsPapi history (no half-time goals; half-time result only)
+U='/home/claude/data/uefa/uefa.csv'
+if os.path.exists(U):
+    HTR={'1':'H','X':'D','2':'A'}
+    for r in csv.DictReader(open(U)):
+        if not r.get('psch'): continue
+        row={c:None for c in cols}
+        row.update(div=r['div'],season=r['season'],date=r['date'],home=r['home'],away=r['away'],fthg=f(r,'fthg'),ftag=f(r,'ftag'),
+            htr=HTR.get(r.get('htr') or ''),psh=f(r,'psh'),psd=f(r,'psd'),psa=f(r,'psa'),psch=f(r,'psch'),pscd=f(r,'pscd'),psca=f(r,'psca'),
+            o25=f(r,'po25'),u25=f(r,'pu25'),co25=f(r,'co25'),cu25=f(r,'cu25'))
+        db.execute(f"INSERT INTO m VALUES ({','.join('?'*len(cols))})",[row[c] for c in cols]); n+=1
+db.commit()
+print(n,'satir')
+print(db.execute("SELECT div,COUNT(*),SUM(psch IS NOT NULL AND co25 IS NOT NULL),SUM(hc IS NOT NULL) FROM m GROUP BY div").fetchall())

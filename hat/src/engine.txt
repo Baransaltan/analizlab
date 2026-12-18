@@ -1,0 +1,85 @@
+import sqlite3, numpy as np
+DB='/home/claude/data/archive.db'
+UEFA=('UCL','UEL','UECL')
+def novig(*odds):
+    inv=np.array([1/o for o in odds]); return inv/inv.sum()
+NAN=np.nan
+def load_archive(exclude_season=None):
+    q="""SELECT season,div,date,home,away,psh,psd,psa,psch,pscd,psca,co25,cu25,fthg,ftag,hthg,htag,hc,ac,hy,ay,htr FROM m
+         WHERE psch>1 AND pscd>1 AND psca>1 AND co25>1 AND cu25>1 AND fthg IS NOT NULL"""
+    rows=sqlite3.connect(DB).execute(q).fetchall()
+    if exclude_season: rows=[r for r in rows if r[0]!=exclude_season]
+    META=[r[:5] for r in rows]
+    A=np.array([[NAN if v is None else v for v in r[5:21]] for r in rows],dtype=float)
+    htr=np.array([r[21] or '' for r in rows])
+    psh,psd,psa,ch,cd,ca,o,u,hg,ag,hh,ha,hc,ac,hy,ay=A.T
+    inv=np.stack([1/ch,1/cd,1/ca]);P=inv/inv.sum(0)
+    iv=np.stack([1/o,1/u]);PO=(iv/iv.sum(0))[0]
+    ok=psh>1; inv0=np.stack([1/np.where(ok,psh,ch),1/np.where(ok,psd,cd),1/np.where(ok,psa,ca)]);P0=inv0/inv0.sum(0)
+    X=np.stack([P[0],P[2],PO,P[0]-P0[0]],1)
+    tg=hg+ag; ht=hh+ha; cor=hc+ac; crd=hy+ay
+    def B(cond,valid): return np.where(valid,cond.astype(float),NAN)
+    vH=~np.isnan(ht); vC=~np.isnan(cor); vK=~np.isnan(crd); vR=vH|(htr!='')
+    # half-time result: from goals when known, else from stored result letter (UEFA)
+    h1=np.where(vH,hh>ha,htr=='H'); hx=np.where(vH,hh==ha,htr=='D'); h2=np.where(vH,hh<ha,htr=='A')
+    al=np.ones(len(hg),bool)
+    Y={'MS 1':B(hg>ag,al),'MS X':B(hg==ag,al),'MS 2':B(hg<ag,al),'ÇŞ 1-X':B(hg>=ag,al),'ÇŞ X-2':B(hg<=ag,al),'ÇŞ 1-2':B(hg!=ag,al),
+     '1.5 Üst':B(tg>1.5,al),'1.5 Alt':B(tg<1.5,al),'2.5 Üst':B(tg>2.5,al),'2.5 Alt':B(tg<2.5,al),'3.5 Üst':B(tg>3.5,al),'3.5 Alt':B(tg<3.5,al),
+     'KG Var':B((hg>0)&(ag>0),al),'KG Yok':B((hg==0)|(ag==0),al),
+     'İY 1':B(h1,vR),'İY X':B(hx,vR),'İY 2':B(h2,vR),'İY 0.5 Üst':B(ht>0.5,vH),'İY 1.5 Üst':B(ht>1.5,vH),'İY 1.5 Alt':B(ht<1.5,vH),
+     'Korner 8.5 Üst':B(cor>8.5,vC),'Korner 9.5 Üst':B(cor>9.5,vC),'Korner 9.5 Alt':B(cor<9.5,vC),'Korner 10.5 Üst':B(cor>10.5,vC),
+     'Kart 3.5 Üst':B(crd>3.5,vK),'Kart 4.5 Üst':B(crd>4.5,vK),'Kart 4.5 Alt':B(crd<4.5,vK)}
+    fr={'1':hg>ag,'X':hg==ag,'2':hg<ag}; hr_={'1':h1,'X':hx,'2':h2}
+    for a in '1X2':
+        for b in '1X2': Y[f'İY/MS {a}/{b}']=B(hr_[a]&fr[b],vR)
+    J={'1':hg>ag,'X':hg==ag,'2':hg<ag}
+    for a in '1X2':
+        for ou,c in [('2.5 Üst',tg>2.5),('2.5 Alt',tg<2.5)]: Y[f'MS {a} & {ou}']=B(J[a]&c,al)
+        if a!='X': Y[f'MS {a} & KG Var']=B(J[a]&(hg>0)&(ag>0),al)
+    Y['KG Var & 2.5 Üst']=B((hg>0)&(ag>0)&(tg>2.5),al); Y['KG Yok & 2.5 Alt']=B(((hg==0)|(ag==0))&(tg<2.5),al)
+    Y['KG Var & 2.5 Alt']=B((hg>0)&(ag>0)&(tg<2.5),al); Y['KG Yok & 2.5 Üst']=B(((hg==0)|(ag==0))&(tg>2.5),al)
+    divs=np.array([m[1] for m in META])
+    return X,Y,{'P':P,'PO':PO,'meta':META,'raw':A,'div':divs,'P0':P0}
+W=np.array([1,1,1,0.5])
+def knn(X,Y,x,k=800,kmin=150,r=0.07):  # 3 sezon testi: 800 komşu, 400 ve 1500'den çok az daha iyi kalibre
+    d=np.sqrt((((X-x)*W)**2).sum(1)); idx=np.argpartition(d,k)[:k]
+    idx=idx[np.argsort(d[idx])]; n=max(kmin,int((d[idx]<=r).sum())); idx=idx[:n]
+    knn.last=(idx,d)
+    out={};cnt={}
+    for m,v in Y.items():
+        vv=v[idx]; ok=~np.isnan(vv); cnt[m]=int(ok.sum())
+        out[m]=float(vv[ok].mean()) if ok.sum()>=40 else None
+    knn.cnt=cnt
+    return out, float(d[idx].max()), n
+def features(h,dr,a,o25,u25,h0=None,d0=None,a0=None):
+    P=novig(h,dr,a); PO=novig(o25,u25)[0]
+    P0=novig(h0,d0,a0) if h0 else P
+    return np.array([P[0],P[2],PO,P[0]-P0[0]]),P,PO
+
+NEWDIV={325:'BRA',155:'ARG',242:'USA',196:'JPN',27464:'MEX',20:'NOR',40:'SWE',39:'DNK',45:'AUT',215:'SWZ',202:'POL'}
+def load_bra(exclude_season=None,div=None):
+    """Yeni format ligler: yalnızca 1X2 kapanış oranı + tam maç skoru"""
+    q="SELECT season,div,date,home,away,psch,pscd,psca,fthg,ftag FROM m WHERE div IN (%s) AND fthg IS NOT NULL AND psch>1"%','.join("'%s'"%d for d in NEWDIV.values())
+    rows=sqlite3.connect(DB).execute(q).fetchall()
+    if div: rows=[r for r in rows if r[1]==div]
+    if exclude_season: rows=[r for r in rows if r[0]!=exclude_season]
+    META=[r[:5] for r in rows]; A=np.array([r[5:] for r in rows],dtype=float)
+    ch,cd,ca,hg,ag=A.T; inv=np.stack([1/ch,1/cd,1/ca]); P=inv/inv.sum(0)
+    X=np.stack([P[0],P[2]],1); tg=hg+ag; al=np.ones(len(hg),bool)
+    B=lambda c:c.astype(float)
+    Y={'MS 1':B(hg>ag),'MS X':B(hg==ag),'MS 2':B(hg<ag),'ÇŞ 1-X':B(hg>=ag),'ÇŞ X-2':B(hg<=ag),'ÇŞ 1-2':B(hg!=ag),
+       '1.5 Üst':B(tg>1.5),'1.5 Alt':B(tg<1.5),'2.5 Üst':B(tg>2.5),'2.5 Alt':B(tg<2.5),'3.5 Üst':B(tg>3.5),'3.5 Alt':B(tg<3.5),
+       'KG Var':B((hg>0)&(ag>0)),'KG Yok':B((hg==0)|(ag==0))}
+    J={'1':hg>ag,'X':hg==ag,'2':hg<ag}
+    for a in '1X2':
+        for ou,c in [('2.5 Üst',tg>2.5),('2.5 Alt',tg<2.5)]: Y[f'MS {a} & {ou}']=B(J[a]&c)
+        if a!='X': Y[f'MS {a} & KG Var']=B(J[a]&(hg>0)&(ag>0))
+    Y['KG Var & 2.5 Üst']=B((hg>0)&(ag>0)&(tg>2.5)); Y['KG Yok & 2.5 Alt']=B(((hg==0)|(ag==0))&(tg<2.5))
+    Y['KG Var & 2.5 Alt']=B((hg>0)&(ag>0)&(tg<2.5)); Y['KG Yok & 2.5 Üst']=B(((hg==0)|(ag==0))&(tg>2.5))
+    return X,Y,{'P':P,'meta':META,'raw':A,'div':np.array([m[1] for m in META])}
+def knn_bra(X,Y,x,k=300,mask=None):
+    d=np.sqrt(((X-x)**2).sum(1))
+    if mask is not None: d=np.where(mask,d,np.inf)
+    idx=np.argsort(d)[:k]; knn.last=(idx,d)
+    knn.cnt={m:k for m in Y}
+    return {m:float(v[idx].mean()) for m,v in Y.items()}, float(d[idx].max()), k

@@ -1,0 +1,78 @@
+name: Tam guncelleme (sabah/aksam/gece)
+# Claude zamanlanmis gorevlerinin yaptigi isin aynisi, Claude oturumu olmadan: hat/src altindaki hat (pipeline) calisir,
+# sonuc oran/base.json'a ve hat/src'deki durum dosyalarina yazilir, GitHub Pages kopyasi yeniden kurulur.
+# Saat dilimleri (TR): sabah 10:30-15:00 (morning, ucretli OddsPapi istekleri), aksam 16:30-21:00 ve gece 01:00-05:00 (evening).
+# Her dilimde en fazla bir kez calisir; dongu.yml her 2 saatte tetikler. API-Football'a istek atilmaz (anahtar verilmez).
+on:
+  workflow_dispatch:
+    inputs:
+      zorla: { description: 'Dilim kontrolunu atla (morning/evening)', required: false, default: '' }
+  schedule: [{cron: '47 8 * * *'}, {cron: '41 14 * * *'}, {cron: '9 23 * * *'}]
+permissions: { contents: write, actions: write }
+concurrency: { group: tam, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env: { GH_TOKEN: '${{ github.token }}', ODDSPAPI_KEY: '${{ secrets.ODDSPAPI_KEY }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dilim
+        id: d
+        run: |
+          s=$(TZ=Europe/Istanbul date +%H%M); g=$(TZ=Europe/Istanbul date +%Y-%m-%d)
+          if [ $s -ge 1030 ] && [ $s -lt 1500 ]; then dl=sabah; mod=morning
+          elif [ $s -ge 1630 ] && [ $s -lt 2100 ]; then dl=aksam; mod=evening
+          elif [ $s -ge 0100 ] && [ $s -lt 0500 ]; then dl=gece; mod=evening
+          else dl=; mod=; fi
+          z="${{ github.event.inputs.zorla }}"; if [ -n "$z" ]; then dl=elle-$(date +%s); mod=$z; fi
+          son=$(cat hat/son.txt 2>/dev/null || echo)
+          if [ -z "$dl" ] || [ "$son" = "$g $dl" ]; then echo "dilim yok ya da bugun yapildi ($s, $son)"; exit 0; fi
+          echo "yap=1" >> $GITHUB_OUTPUT; echo "mod=$mod" >> $GITHUB_OUTPUT; echo "etiket=$g $dl" >> $GITHUB_OUTPUT
+      - name: Klasor
+        if: steps.d.outputs.yap == '1'
+        run: sudo mkdir -p /home/claude/data/fd-arsiv && sudo chown -R $USER /home/claude
+      - if: steps.d.outputs.yap == '1'
+        uses: actions/cache@v4
+        with: { path: /home/claude/data/fd-arsiv, key: fd-arsiv-v1 }
+      - name: Hazirlik
+        if: steps.d.outputs.yap == '1'
+        run: |
+          mkdir -p /home/claude/app /home/claude/data/fd
+          cp /home/claude/data/fd-arsiv/*.csv /home/claude/data/fd/ 2>/dev/null || true
+          cd hat/src && for p in pipeline:pipeline.py build_db:build_db.py engine:engine.py fetch:fetch.py analyze:analyze.py track:track.py teamfx:teamfx.py calib:calib.json cs:cs.json upcoming:upcoming.json recent:recent.json teams:teams.json uefa:uefa.csv uefa_full:uefa_full.csv recs:recs.json backtest_lig:backtest.json teaminfo:teaminfo.py postmortem:postmortem.py apif:apif.py afnet:afnet.py report:report.py bask:bask.py bask_data:bask_data.json bask_odds:bask_odds.json bask_rec:bask_rec.json; do s=${p%%:*}; d=${p#*:}; [ -f $s.txt ] && cp $s.txt /home/claude/app/$d; done
+          cp $GITHUB_WORKSPACE/oran/src/template.txt /home/claude/app/template.html; cp $GITHUB_WORKSPACE/oran/src/build.txt /home/claude/app/build.py
+          if [ -n "$ODDSPAPI_KEY" ]; then printf '%s' "$ODDSPAPI_KEY" > /home/claude/.oddspapi_key; else echo "UYARI: ODDSPAPI_KEY yok"; fi
+          pip install -q numpy
+      - name: Hat
+        if: steps.d.outputs.yap == '1'
+        run: |
+          cd /home/claude/app && timeout 3600 python3 pipeline.py ${{ steps.d.outputs.mod }} 2>&1 | tee /home/claude/run.log
+          grep -q 'tamam: index.html hazır' /home/claude/run.log
+      - name: Arsivi sakla
+        if: steps.d.outputs.yap == '1' && always()
+        run: |
+          mkdir -p /home/claude/data/fd-arsiv
+          for f in /home/claude/data/fd/*.csv; do case $f in *_2627.csv) ;; *) cp $f /home/claude/data/fd-arsiv/;; esac; done
+      - name: Sonuclari yaz
+        if: steps.d.outputs.yap == '1'
+        run: |
+          A=/home/claude/app
+          for p in upcoming:upcoming.json recent:recent.json teams:teams.json uefa:uefa.csv recs:recs.json bask_odds:bask_odds.json bask_rec:bask_rec.json; do s=${p%%:*}; d=${p#*:}; [ -f $A/$d ] && cp $A/$d hat/src/$s.txt; done
+          cp $A/base.json oran/base.json
+          (cd /home/claude && python3 app/report.py > /home/claude/rapor.txt 2>/dev/null) || echo "rapor yazilamadi" > /home/claude/rapor.txt
+          python3 - <<'PY'
+          import json, datetime as dt
+          p = 'af/rapor.json'
+          try: R = json.load(open(p))
+          except Exception: R = []
+          log = open('/home/claude/run.log').read()
+          al = [l for l in log.splitlines() if l.startswith(('alınacak:', 'basketbol:', 'takip:'))]
+          R.append(dict(t=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), tur='${{ steps.d.outputs.etiket }}', metin=open('/home/claude/rapor.txt').read().strip()[:4000], satirlar=al[-6:]))
+          json.dump(R[-60:], open(p, 'w'), ensure_ascii=False, indent=0)
+          PY
+          echo "${{ steps.d.outputs.etiket }}" > hat/son.txt
+          git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
+          python3 tools/oran_sayfa.py | tail -2 || true
+          git add hat/src oran/base.json oran/index.html af/rapor.json hat/son.txt; git commit -qm "Tam guncelleme: ${{ steps.d.outputs.etiket }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

@@ -1,0 +1,697 @@
+# Oran Analiz — basketbol (NBA + EuroLeague).
+# Oranlar: OddsPapi iddaa (iddaa.com oranlarıyla aynı). Günde en fazla 1 sayılan istek (sabah); gün içinde önbellek kullanılır.
+# Model:
+#   EuroLeague: takım hücum/savunma reytingleri (son maçlara daha çok ağırlık veren ridge regresyon, ev sahibi avantajı) -> beklenen skor.
+#   NBA: bu sezonun sonuçları henüz elimizde yok; beklenen fark ve toplam iddaa'nın ana handikap/toplam çizgisinden alınır (marjsız).
+#   Çeyrekler: liglerin geçmiş çeyrek payları (NBA 2022-25, EuroLeague 2024-26).
+# Henüz iddaa'ya karşı geriye dönük test edilmedi; olasılıklar bilgi amaçlıdır.
+import json, os, sys, math, time, datetime as dt, urllib.request, difflib, re
+import numpy as np
+APP = os.path.dirname(os.path.abspath(__file__))
+P_ = lambda n: os.path.join(APP, n)
+KEYF = '/home/claude/.oddspapi_key'
+LIG = {132: 'NBA', 138: 'EuroLeague'}
+SD = {'NBA': {'m': 15.2, 't': 19.3}, 'EuroLeague': {'m': 12.0, 't': 19.0}}   # 2025-26 NBA sezonunda ve EuroLeague testinde ölçülen model hataları
+SD_PIYASA = {'NBA': {'m': 12.8, 't': 18.5}, 'EuroLeague': {'m': 12.0, 't': 15.5}}  # iddaa çizgisinden olasılık çıkarırken
+
+def _get(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'oran-analiz/1.0'}), timeout=180))
+
+def fetch_odds(mode):
+    """iddaa basketbol oranları: yalnız sabah güncellemesinde 1 sayılan istek (OddsPapi aylık 250 kotası); diğer güncellemeler önbelleği kullanır."""
+    c = P_('bask_odds.json')
+    try:
+        old = json.load(open(c))
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old['t'])).total_seconds() / 3600
+        if mode != 'morning' and age < 40: return old
+        if mode == 'morning' and age < 6: return old
+    except Exception: old = None
+    try:
+        K = open(KEYF).read().strip()
+        d = _get(f'https://api.oddspapi.io/v4/odds-by-tournaments?bookmaker=iddaa&tournamentIds=132,138&apiKey={K}')
+        keep = set(json.load(open(P_('bask_data.json')))['markets'])
+        for f in d:  # yalnız kullanılan pazarlar saklanır (dosya küçük kalsın)
+            mk = f.get('bookmakerOdds', {}).get('iddaa', {}).get('markets', {})
+            for k in [k for k in mk if k not in keep]: del mk[k]
+        out = {'t': dt.datetime.now(dt.timezone.utc).isoformat(), 'fx': d}
+        json.dump(out, open(c, 'w')); return out
+    except Exception as e:
+        print('basketbol oranları alınamadı:', e); return old
+
+def norm_cdf(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+def el_ratings(rows, now):
+    T = sorted({r[1] for r in rows} | {r[3] for r in rows}); ix = {t: i for i, t in enumerate(T)}; n = len(T)
+    X = []; y = []; w = []
+    for r in rows:
+        d = (now - dt.datetime.fromisoformat(r[0] + ':00+00:00')).days
+        wt = 0.5 ** (max(d, 0) / 120)
+        h, a = ix[r[1]], ix[r[3]]
+        v = np.zeros(2 * n + 2); v[0] = 1; v[1] = 0 if r[9] else 1; v[2 + h] = 1; v[2 + n + a] = -1; X.append(v); y.append(r[5]); w.append(wt)
+        v = np.zeros(2 * n + 2); v[0] = 1; v[2 + a] = 1; v[2 + n + h] = -1; X.append(v); y.append(r[6]); w.append(wt)
+    X = np.array(X); y = np.array(y, float); W = np.sqrt(np.array(w))
+    lam = 4.0; R = np.eye(2 * n + 2) * lam; R[0, 0] = R[1, 1] = 0
+    b = np.linalg.solve((X * W[:, None] ** 2).T @ X + R, (X * W[:, None] ** 2).T @ y)
+    names = {}
+    for r in rows: names[r[1]] = r[2]; names[r[3]] = r[4]
+    return {'mu': b[0], 'hfa': b[1], 'off': {t: b[2 + ix[t]] for t in T}, 'def': {t: b[2 + n + ix[t]] for t in T}, 'names': names}
+
+def match_team(name, names):
+    k = re.sub(r'\b(kk|bc|sk|fc|basket|basketball|istanbul|belgrade|tel-aviv)\b', '', name.lower()).strip()
+    best, bs = None, 0
+    for code, nm in names.items():
+        s = difflib.SequenceMatcher(None, k, re.sub(r'\b(kk|bc|sk|fc|basket|basketball|istanbul|belgrade|tel aviv|tel-aviv)\b', '', nm.lower())).ratio()
+        if k.split()[0] in nm.lower(): s += .35
+        if s > bs: bs, best = s, code
+    return best if bs > .55 else None
+
+def nba_sakat():
+    """ESPN NBA sakatlık listesi (GitHub Actions saatte bir günceller). {takım: [{ad, durum, tarih, not, donus}]}"""
+    try: return _get(f'https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/nba_injuries.json?t={int(time.time())}')
+    except Exception as e: print('NBA sakatlık listesi okunamadı', e); return None
+
+def sakat_ozet(L, st):
+    """Maç günü için: oynamaz / şüpheli; son 4 günde gelen haber 'yeni' (model bunu henüz skorlarda görmedi)."""
+    out = []
+    t0 = dt.datetime.fromisoformat(st.replace('Z', '+00:00'))
+    for x in L or []:
+        d = (x.get('durum') or '').lower()
+        if d not in ('out', 'day-to-day', 'doubtful', 'questionable'): continue
+        try: yas = (t0 - dt.datetime.fromisoformat(x['tarih'].replace('Z', '+00:00'))).days
+        except Exception: yas = 99
+        dn = x.get('donus') or ''
+        if d == 'out' and dn and dn < st[:10]: continue   # dönüş tarihi geçmiş
+        out.append({'ad': x.get('ad'), 'd': 'oynamaz' if d == 'out' else 'şüpheli', 'yeni': yas <= 4, 'not': x.get('not', '')[:120]})
+    return out
+
+def nba_rows():
+    """NBA sonuçları (ESPN arşivi, GitHub Actions her gün günceller): [tarih, ev, ev, dep, dep, ev skor, dep skor, çeyrekler, çeyrekler, 0]"""
+    R = []
+    for nm in ('2025-26', '2026-27'):
+        try: R += _get(f'https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/nba_espn_{nm}.json?t={int(time.time())}')
+        except Exception as e: print('NBA arşivi okunamadı', nm, e)
+    out = []
+    for d, h, a, hq, aq, hs, as_ in R:
+        if d[:10] < '2025-10-21' or ('2026-06-30' < d[:10] < '2026-10-20'): continue   # hazırlık maçları hariç
+        out.append([d[:16].replace('Z', ''), h, h, a, a, hs, as_, hq[:4], aq[:4], 0])
+    out.sort(key=lambda r: r[0]); return out
+
+def b2b_map(rows):
+    """takım -> son oynadığı tarih (art arda gün etkisi için)"""
+    last = {}
+    for r in rows:
+        for t in (r[1], r[3]): last[t] = r[0][:10]
+    return last
+
+def nba_box():
+    """Tempo modeli verisi: ESPN takım kutu istatistikleri (GitHub Actions her sabah günceller)."""
+    R = []
+    for nm in ('2025-26', '2026-27'):
+        try: R += _get(f'https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/nba_box_{nm}.json?t={int(time.time())}')
+        except Exception as e: print('NBA kutu istatistiği okunamadı', nm, e)
+    out = []
+    for d, h, a, H, A in R:
+        if d[:10] < '2025-10-21' or ('2026-06-30' < d[:10] < '2026-10-20'): continue
+        if None in (H.get('fga'), H.get('orb'), H.get('tov'), H.get('fta'), A.get('fga'), A.get('orb'), A.get('tov'), A.get('fta')): continue
+        poss = (H['fga'] - H['orb'] + H['tov'] + 0.44 * H['fta'] + A['fga'] - A['orb'] + A['tov'] + 0.44 * A['fta']) / 2
+        out.append({'d': d[:16].replace('Z', ''), 'h': h, 'a': a, 'hs': H['pts'], 'as': A['pts'], 'poss': poss, 'pace': poss * 48 / H['min'], 'min': H['min']})
+    out.sort(key=lambda r: r['d']); return out
+
+def nba_pace_fit(rows, now, hl=60, lam=5.0, hlp=90, lamp=5.0):
+    """Tempo + 100 hücum başına verimlilik (2025-26'da seçilen ayarlar). Beklenen sayı = tempo × verim / 100."""
+    last = {}
+    for r in rows:
+        dd = dt.date.fromisoformat(r['d'][:10]); r['bb'] = [1 if last.get(t) and (dd - last[t]).days <= 1 else 0 for t in (r['h'], r['a'])]
+        for t in (r['h'], r['a']): last[t] = dd
+    T = sorted({r['h'] for r in rows} | {r['a'] for r in rows}); ix = {t: i for i, t in enumerate(T)}; n = len(T)
+    X = []; y = []; w = []; Xp = []; yp = []; wp = []
+    for r in rows:
+        age = (now - dt.datetime.fromisoformat(r['d'] + ':00+00:00')).days
+        if age < 0: continue
+        h, a = ix[r['h']], ix[r['a']]
+        for o, dd_, pts, bb, home in ((h, a, r['hs'], r['bb'][0], 1), (a, h, r['as'], r['bb'][1], 0)):
+            v = np.zeros(2 * n + 3); v[0] = 1; v[1] = home; v[2] = bb; v[3 + o] = 1; v[3 + n + dd_] = -1; X.append(v); y.append(100 * pts / r['poss']); w.append(0.5 ** (age / hl))
+        v = np.zeros(n + 1); v[0] = 1; v[1 + h] = 1; v[1 + a] = 1; Xp.append(v); yp.append(r['pace']); wp.append(0.5 ** (age / hlp))
+    X = np.array(X); W = np.array(w); Rg = np.eye(2 * n + 3) * lam; Rg[:3, :3] = 0
+    b = np.linalg.solve((X * W[:, None]).T @ X + Rg, (X * W[:, None]).T @ np.array(y))
+    Xp = np.array(Xp); Wp = np.array(wp); Rp = np.eye(n + 1) * lamp; Rp[0, 0] = 0
+    c = np.linalg.solve((Xp * Wp[:, None]).T @ Xp + Rp, (Xp * Wp[:, None]).T @ np.array(yp))
+    return {'tip': 'pace', 'ix': ix, 'n': n, 'b': b, 'c': c, 'names': {t: t for t in T}, 'last': {t: d.isoformat() for t, d in last.items()}}
+
+def nba_pace_pred(M, h, a, bh, ba):
+    ix, n, b, c = M['ix'], M['n'], M['b'], M['c']
+    pace = c[0] + c[1 + ix[h]] + c[1 + ix[a]]
+    eh = b[0] + b[1] + b[2] * bh + b[3 + ix[h]] - b[3 + n + ix[a]]; ea = b[0] + b[2] * ba + b[3 + ix[a]] - b[3 + n + ix[h]]
+    return pace * eh / 100, pace * ea / 100, pace
+
+def nba_ratings(rows, now, hl=60, lam=3.0):
+    """2025-26'da skor hatasına göre seçilen ayarlar: 60 gün yarı ömür, ridge 3; art arda gün oynayan takım için ayrı katsayı."""
+    T = sorted({r[1] for r in rows} | {r[3] for r in rows}); ix = {t: i for i, t in enumerate(T)}; n = len(T)
+    last = {}; X = []; y = []; w = []
+    for r in rows:
+        dd = dt.date.fromisoformat(r[0][:10]); bb = []
+        for t in (r[1], r[3]):
+            p = last.get(t); bb.append(1 if p and (dd - p).days <= 1 else 0)
+        for t in (r[1], r[3]): last[t] = dd
+        d = (now - dt.datetime.fromisoformat(r[0] + ':00+00:00')).days
+        if d < 0: continue
+        wt = 0.5 ** (d / hl); h, a = ix[r[1]], ix[r[3]]
+        v = np.zeros(2 * n + 3); v[0] = 1; v[1] = 1; v[2] = bb[0]; v[3 + h] = 1; v[3 + n + a] = -1; X.append(v); y.append(r[5]); w.append(wt)
+        v = np.zeros(2 * n + 3); v[0] = 1; v[2] = bb[1]; v[3 + a] = 1; v[3 + n + h] = -1; X.append(v); y.append(r[6]); w.append(wt)
+    X = np.array(X); y = np.array(y, float); W = np.array(w)
+    Rg = np.eye(2 * n + 3) * lam; Rg[0, 0] = Rg[1, 1] = Rg[2, 2] = 0
+    b = np.linalg.solve((X * W[:, None]).T @ X + Rg, (X * W[:, None]).T @ y)
+    return {'mu': b[0], 'hfa': b[1], 'b2b': b[2], 'off': {t: b[3 + ix[t]] for t in T}, 'def': {t: b[3 + n + ix[t]] for t in T},
+            'names': {t: t for t in T}, 'last': {t: d.isoformat() for t, d in last.items()}}
+
+def lines(mk, M):
+    """iddaa pazarlarından ana çizgileri çıkar (iki tarafın oranı en yakın olan çizgi)."""
+    def two(mid):
+        m = M.get(mid); o = mk[mid]['outcomes']
+        if not m: return None
+        out = {}
+        for oc in m['outcomes']:
+            k = str(oc['outcomeId'])
+            if k in o:
+                try: out[oc['outcomeName']] = o[k]['players']['0']['price']
+                except Exception: pass
+        return m, out
+    G = {}
+    for mid in mk:
+        r = two(mid)
+        if not r: continue
+        m, o = r; nm = m['marketName']; h = m.get('handicap')
+        G.setdefault(nm, []).append((h, o))
+    def main(nm, a, b):
+        c = [(h, o) for h, o in G.get(nm, []) if a in o and b in o and o[a] > 1 and o[b] > 1]
+        if not c: return None
+        h, o = min(c, key=lambda x: abs(x[1][a] - x[1][b]))
+        return {'line': h, a: o[a], b: o[b]}
+    res = {}
+    w = G.get('Winner (incl. overtime)')
+    if w and '1' in w[0][1] and '2' in w[0][1]: res['ms'] = {'1': w[0][1]['1'], '2': w[0][1]['2']}
+    res['hnd'] = main('Handicap (incl. overtime)', '1', '2')
+    res['tot'] = main('Over Under (incl. overtime)', 'Over', 'Under')
+    res['iy'] = main('Over Under First Half', 'Over', 'Under')
+    res['q1'] = main('Over Under First Quarter', 'Over', 'Under')
+    res['iyh'] = main('Handicap First Half', '1', '2')
+    return res
+
+def devig(a, b): q = 1 / a + 1 / b; return (1 / a) / q
+
+# ---- Günün seçimi (kullanıcının okuma tarzı): iddaa'nın açtığı TÜM çizgilerde oranı 1.35-1.65 olan seçenekler içinden
+# iddaa'nın marjsız olasılığı en yüksek olan. 272 NBA maçı testinde %71 isabet (getiri -%2.6); model olasılığıyla seçmek %59'da kaldı,
+# modelle veto etmek de sonucu bozdu. Model görüşü yalnız bilgi olarak gösterilir.
+SECIM = {'omin': 1.35, 'omax': 1.65}
+TAKIM_SD = {'NBA': 11.4, 'EuroLeague': 11.4}
+AD = {'tot': 'Toplam sayı', 'iy': 'İlk yarı toplam', 'hnd': 'Handikap', 'iyh': 'İlk yarı handikap', 'ms': 'Maç sonucu', 'q1': '1. çeyrek toplam'}
+def tum_secenekler(mk, M, h, a, em, et, sd, q):
+    out = []; pair = {}
+    for mid, v in mk.items():
+        m = M.get(str(mid))
+        if not m: continue
+        nm = m['marketName']; hd = m.get('handicap') or 0
+        ty = {'Over Under (incl. overtime)': 'tot', 'Over Under First Half': 'iy', 'Handicap (incl. overtime)': 'hnd', 'Handicap First Half': 'iyh', 'Winner (incl. overtime)': 'ms', 'Over Under First Quarter': 'q1'}.get(nm)
+        if not ty: continue
+        for oc in m['outcomes']:
+            k = str(oc['outcomeId'])
+            if k not in v['outcomes']: continue
+            try: o = v['outcomes'][k]['players']['0']['price']
+            except Exception: continue
+            n = oc['outcomeName']
+            if ty in ('tot', 'iy', 'q1'):
+                mu = et * {'tot': 1, 'iy': q[0] + q[1], 'q1': q[0]}[ty]; s_ = sd['t'] * {'tot': 1, 'iy': .68, 'q1': .47}[ty]
+                p = 1 - norm_cdf((hd - mu) / s_); p = p if n == 'Over' else 1 - p
+                lab = f"{AD[ty]} {hd:g} {'Üst' if n == 'Over' else 'Alt'}"
+            elif ty in ('hnd', 'iyh'):
+                f_ = 1 if ty == 'hnd' else .5; p = 1 - norm_cdf((-hd - em * f_) / (sd['m'] * (1 if ty == 'hnd' else .7))); p = p if n == '1' else 1 - p
+                lab = f"{AD[ty]}: {h} {hd:+g}" if n == '1' else f"{AD[ty]}: {a} {-hd:+g}"
+            else:
+                p = 1 - norm_cdf(-em / sd['m']); p = p if n == '1' else 1 - p; lab = f"{h if n == '1' else a} kazanır"
+            x = {'ty': ty, 'n': n, 'ln': hd, 'o': o, 'pmod': round(p, 3), 's': lab}
+            out.append(x); pair.setdefault((ty, hd), []).append(x)
+    for v in pair.values():
+        if len(v) == 2:
+            z = 1 / v[0]['o'] + 1 / v[1]['o']
+            for x in v: x['pm'] = round((1 / x['o']) / z, 3)
+    return [x for x in out if 'pm' in x]
+def secim_sonuc(x, res):
+    fin, q = res['fin'], res.get('q'); ty, n, hd = x['ty'], x['n'], x['ln']
+    if ty == 'tot': t = sum(fin)
+    elif ty == 'iy': t = sum(q[0]) + sum(q[1]) if q else None
+    elif ty == 'q1': t = sum(q[0]) if q else None
+    if ty in ('tot', 'iy', 'q1'):
+        if t is None or t == hd: return None
+        return int((t > hd) == (n == 'Over'))
+    if ty in ('hnd', 'ms'): v = fin[0] - fin[1] + hd
+    else:
+        if not q: return None
+        v = q[0][0] + q[1][0] - q[0][1] - q[1][1] + hd
+    if v == 0: return None
+    return int((v > 0) == (n == '1'))
+
+# ---- Alınacak kuralı (basketbol çalışması, 1 Aralık 2026) ----
+# NBA 2026-27 + EuroLeague 2026-27 geriye dönük test, iddaa maç önü son oranları, zaman ayrımlı doğrulama:
+# 272 NBA + 70 EuroLeague maçında ~1.260 kural denendi; iki yarıda ve iki ligde de kazandıran tek kalıp:
+# maç sonucunda model iddaa'dan en az 8 puan yüksek olasılık veriyor ve oran 2.00-3.50 (41 seçim, %46 isabet, +%25).
+# Örnek küçük: DENEME kuralı. Hata kalıbı öğrenmesi ve canlı kayıt bunu sürekli sınar.
+AL = {'ty': ('ms',), 'kenar': 0.08, 'omin': 2.00, 'omax': 3.50}
+def etiketler(x, lg, b2b=(0, 0)):
+    """Hata kalıbı öğrenmesi için seçimin özellikleri."""
+    o = x.get('o') or 0; e = x['p'] - x['pm']
+    t = [f'lig:{lg}', f'pazar:{x["ty"]}', 'oran:' + ('<1.70' if o < 1.7 else '1.70-2.20' if o < 2.2 else '2.20-3.00' if o < 3 else '3.00+'),
+         'kenar:' + ('<3' if e < .03 else '3-6' if e < .06 else '6-10' if e < .10 else '10+')]
+    if x['ty'] in ('ms', 'hnd'):
+        t.append('taraf:' + ('ev' if x['y'] == '1' else 'deplasman')); t.append('rol:' + ('favori' if x['pm'] >= .5 else 'sürpriz'))
+        if b2b[0 if x['y'] == '1' else 1]: t.append('yorgun:art arda gün')
+        if b2b[1 if x['y'] == '1' else 0]: t.append('rakip yorgun:art arda gün')
+    else: t.append('yön:' + ('üst' if x['y'] == 'o' else 'alt'))
+    return t
+def alinir(x, src, engel=()):
+    if src != 'model' or x['ty'] not in AL['ty'] or not x.get('o'): return False
+    if not (AL['omin'] <= x['o'] < AL['omax'] and x['p'] - x['pm'] >= AL['kenar']): return False
+    return not any(t in engel for t in x.get('tag', []))
+
+def build(mode='evening', learn=None, od=None, now=None, rows=None, nba=None):
+    learn = learn or {}; bt = od is not None   # bt: geriye dönük test çağrısı
+    DD = json.load(open(P_('bask_data.json'))); meta = DD['meta']; M = DD['markets']; PN = DD['participants']
+    od = od or fetch_odds(mode)
+    if not od: return None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    rows = rows if rows is not None else DD['el']
+    try:
+        if bt: raise Exception('geriye dönük test')  # bilgisayardaki zamanlanmış betiğin GitHub'a yazdığı güncel EuroLeague sezonu (varsa)
+        g = _get('https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/el_season.json?t=%d' % time.time())
+        have = {(r[0], r[1]) for r in rows}
+        for x in g.get('data', []):
+            if not x.get('played'): continue
+            L, Rr = x['local'], x['road']; pl, pr = L.get('partials', {}), Rr.get('partials', {}); k = (x['utcDate'][:16], L['club']['code'])
+            if k in have: continue
+            rows.append([k[0], L['club']['code'], L['club']['name'], Rr['club']['code'], Rr['club']['name'], L['score'], Rr['score'],
+                         [pl.get(f'partials{i}') for i in range(1, 5)], [pr.get(f'partials{i}') for i in range(1, 5)], int(bool(x.get('isNeutralVenue')))])
+    except Exception: pass
+    R = el_ratings(rows, now)
+    NR = None
+    try:
+        nr = nba_rows() if nba is None else nba
+        bx = nba_box() if nba is None else None
+        if bx: NR = nba_pace_fit([r for r in bx if r['d'] < now.isoformat()[:16]], now)   # bask-2.0: tempo modeli (eski modele göre toplam hatası -0.53 sayı, %95 GA [-0.85,-0.21])
+        elif nr: NR = nba_ratings([r for r in nr if r[0] < now.isoformat()[:16]], now)   # yedek: eski takım modeli
+    except Exception as e: print('NBA modeli kurulamadı:', e)
+    SK = None if od.get('_bt') else nba_sakat()
+    SKT = (SK or {}).get('takim', {}); SK_t = (SK or {}).get('t')
+    out = []
+    for f in od['fx']:
+        lg = LIG.get(f.get('tournamentId'))
+        st = f.get('startTime', '')
+        if not lg or st < now.isoformat()[:19]: continue
+        h, a = PN.get(str(f['participant1Id']), '?'), PN.get(str(f['participant2Id']), '?')
+        L = lines(f.get('bookmakerOdds', {}).get('iddaa', {}).get('markets', {}), M)
+        if not L.get('hnd') and not L.get('tot'): continue
+        sd = SD_PIYASA[lg]; q = meta['nba_q'] if lg == 'NBA' else meta['el_q']
+        # piyasa (iddaa marjsız) beklentisi
+        mm = -L['hnd']['line'] if L.get('hnd') else None   # ev sahibi -5.5 -> beklenen fark ~ +5.5
+        mt = L['tot']['line'] if L.get('tot') else None
+        if L.get('hnd'):
+            p1 = devig(L['hnd']['1'], L['hnd']['2']); mm = -L['hnd']['line'] + sd['m'] * (math.sqrt(2) * _erfinv(2 * p1 - 1))
+        if L.get('tot'):
+            po = devig(L['tot']['Over'], L['tot']['Under']); mt = L['tot']['line'] + sd['t'] * (math.sqrt(2) * _erfinv(2 * po - 1))
+        src = 'piyasa'; bb2 = (0, 0)
+        hc = ac = None
+        if lg == 'EuroLeague':
+            hc, ac = match_team(h, R['names']), match_team(a, R['names'])
+            if hc and ac:
+                eh = R['mu'] + R['hfa'] + R['off'][hc] - R['def'][ac]; ea = R['mu'] + R['off'][ac] - R['def'][hc]
+                em, et = eh - ea, eh + ea; src = 'model'
+            else: em, et = mm, mt
+        else:
+            em, et = mm, mt
+            if NR:
+                hc, ac = match_team(h, NR['names']), match_team(a, NR['names'])
+                if hc and ac:
+                    d0 = st[:10]; prev = (dt.date.fromisoformat(d0) - dt.timedelta(days=1)).isoformat()
+                    bh = 1 if NR['last'].get(hc) == prev else 0; ba = 1 if NR['last'].get(ac) == prev else 0
+                    if NR.get('tip') == 'pace': eh, ea, tempo = nba_pace_pred(NR, hc, ac, bh, ba)
+                    else:
+                        eh = NR['mu'] + NR['hfa'] + NR['off'][hc] - NR['def'][ac] + NR['b2b'] * bh
+                        ea = NR['mu'] + NR['off'][ac] - NR['def'][hc] + NR['b2b'] * ba
+                    em, et = eh - ea, eh + ea; src = 'model'; bb2 = (bh, ba)
+        sd = SD[lg] if src == 'model' else SD_PIYASA[lg]
+        if em is None or et is None: continue
+        raw = [round(em, 2), round(et, 2)]
+        Lr = learn.get(lg, {})
+        em += Lr.get('bm', 0); et += Lr.get('bt', 0)          # öğrenilen sistematik hata düzeltmesi
+        sd = {'m': Lr.get('sm', sd['m']), 't': Lr.get('st', sd['t'])}  # öğrenilen belirsizlik
+        q = Lr.get('q', q)                                     # öğrenilen çeyrek payları
+        eh, ea = (et + em) / 2, (et - em) / 2
+        def pr_hnd(line): return 1 - norm_cdf((-line - em) / sd['m'])     # ev sahibi handikap(line) kazanır
+        def pr_over(line, mean, s): return 1 - norm_cdf((line - mean) / s)
+        def _skt(nm):
+            if nm in SKT: return SKT[nm]
+            son = nm.split()[-1].lower()   # takma ad (Celtics, Rockets) tek başına ayırt edicidir
+            c = [k for k in SKT if k.split()[-1].lower() == son]
+            return SKT[c[0]] if len(c) == 1 else []
+        sk_ev = sakat_ozet(_skt(h), st) if lg == 'NBA' and SKT else []
+        sk_dep = sakat_ozet(_skt(a), st) if lg == 'NBA' and SKT else []
+        mk = []
+        if L.get('ms'):
+            p = 1 - norm_cdf((0 - em) / sd['m']); pm = devig(L['ms']['1'], L['ms']['2'])
+            mk += [{'k': 'Maç sonucu', 's': f'{h} kazanır', 'p': p, 'pm': pm, 'o': L['ms']['1'], 'ty': 'ms', 'y': '1', 'ln': 0}, {'k': 'Maç sonucu', 's': f'{a} kazanır', 'p': 1 - p, 'pm': 1 - pm, 'o': L['ms']['2'], 'ty': 'ms', 'y': '2', 'ln': 0}]
+        if L.get('hnd'):
+            ln = L['hnd']['line']; p = pr_hnd(ln); pm = devig(L['hnd']['1'], L['hnd']['2'])
+            mk += [{'k': 'Handikap', 's': f'{h} {ln:+g}', 'p': p, 'pm': pm, 'o': L['hnd']['1'], 'ty': 'hnd', 'y': '1', 'ln': ln}, {'k': 'Handikap', 's': f'{a} {-ln:+g}', 'p': 1 - p, 'pm': 1 - pm, 'o': L['hnd']['2'], 'ty': 'hnd', 'y': '2', 'ln': ln}]
+        if L.get('tot'):
+            ln = L['tot']['line']; p = pr_over(ln, et, sd['t']); pm = devig(L['tot']['Over'], L['tot']['Under'])
+            mk += [{'k': 'Toplam sayı', 's': f'{ln:g} Üst', 'p': p, 'pm': pm, 'o': L['tot']['Over'], 'ty': 'tot', 'y': 'o', 'ln': ln}, {'k': 'Toplam sayı', 's': f'{ln:g} Alt', 'p': 1 - p, 'pm': 1 - pm, 'o': L['tot']['Under'], 'ty': 'tot', 'y': 'u', 'ln': ln}]
+        if L.get('iy'):
+            ln = L['iy']['line']; m1 = et * (q[0] + q[1]); p = pr_over(ln, m1, sd['t'] * 0.68); pm = devig(L['iy']['Over'], L['iy']['Under'])
+            mk += [{'k': 'İlk yarı toplam', 's': f'İY {ln:g} Üst', 'p': p, 'pm': pm, 'o': L['iy']['Over'], 'ty': 'iy', 'y': 'o', 'ln': ln}, {'k': 'İlk yarı toplam', 's': f'İY {ln:g} Alt', 'p': 1 - p, 'pm': 1 - pm, 'o': L['iy']['Under'], 'ty': 'iy', 'y': 'u', 'ln': ln}]
+        if L.get('q1'):
+            ln = L['q1']['line']; m1 = et * q[0]; p = pr_over(ln, m1, sd['t'] * 0.47); pm = devig(L['q1']['Over'], L['q1']['Under'])
+            mk += [{'k': '1. çeyrek toplam', 's': f'1.Ç {ln:g} Üst', 'p': p, 'pm': pm, 'o': L['q1']['Over'], 'ty': 'q1', 'y': 'o', 'ln': ln}, {'k': '1. çeyrek toplam', 's': f'1.Ç {ln:g} Alt', 'p': 1 - p, 'pm': 1 - pm, 'o': L['q1']['Under'], 'ty': 'q1', 'y': 'u', 'ln': ln}]
+        for x in mk:
+            x['p'] = round(min(.97, max(.03, x['p'])), 3); x['pm'] = round(x['pm'], 3); x['min'] = round(1.05 / x['p'], 2) if x['p'] > 0 else None
+            # "model > oran" etiketi yalnız maç sonucunda: geriye dönük testte toplam/yarı/çeyrek pazarlarında model iddaa çizgisinden kötüydü
+            x['deger'] = bool(x['o'] and x['min'] and x['o'] >= x['min'] and src == 'model' and x['ty'] == 'ms')
+            x['tag'] = etiketler(x, lg, bb2)
+            if lg == 'NBA' and x['ty'] in ('ms', 'hnd'):
+                kendi = sk_ev if x['y'] == '1' else sk_dep
+                if any(p['yeni'] for p in kendi): x['tag'].append('sakat:seçilen takımda yeni eksik')
+                if any(p['yeni'] and p['d'] == 'oynamaz' for p in kendi): x['uyari'] = 'Seçilen takımda yeni eksik: ' + ', '.join(p['ad'] + ' (' + p['d'] + ')' for p in kendi if p['yeni'])
+            x['al'] = alinir(x, src, learn.get('_engel', ()))
+        # Öne çıkan seçim (isabet odaklı): NBA'de yalnız maç sonucu (olasılıklar iddaa çizgisinden geldiği için yarı/çeyrek tahminleri test edilmedi);
+        # EuroLeague'de model olasılığı en yüksek seçim.
+        # EuroLeague geriye dönük test (70 maç): maç sonucu/handikap seçimleri iddaa favorisinden iyi, toplam sayı pazarları kötü -> yalnız MS/handikap.
+        cand = [x for x in mk if (x['ty'] == 'ms' if lg == 'NBA' else x['ty'] in ('ms', 'hnd')) and x['p'] >= .6]
+        best = max(cand, key=lambda x: x['p'], default=None)
+        # Piyasa karşılaştırma katmanı (modeli değiştirmez): çizgiler etrafında olasılık merdiveni + ayrışma sınıfı
+        pk = {}
+        if L.get('tot'):
+            ln = L['tot']['line']; d = et - ln
+            pk['toplam'] = {'model': round(et, 1), 'cizgi': ln, 'fark': round(d, 1),
+                            'merdiven': [[l, round(pr_over(l, et, sd['t']), 3)] for l in (ln - 5, ln, ln + 5)],
+                            'sinif': 'uyumlu' if abs(d) < 4 else ('Üst yönünde ayrışıyor' if d > 0 else 'Alt yönünde ayrışıyor')}
+        if L.get('hnd'):
+            ln = L['hnd']['line']; d = em - (-ln)
+            pk['handikap'] = {'model': round(em, 1), 'cizgi': ln, 'fark': round(d, 1),
+                              'merdiven': [[l, round(pr_hnd(l), 3)] for l in (ln - 3, ln, ln + 3)],
+                              'sinif': 'uyumlu' if abs(d) < 4 else 'handikap yönünde ayrışıyor'}
+        ayr = [v['sinif'] for v in pk.values() if v['sinif'] != 'uyumlu']
+        pk['karar'] = 'Model ve piyasa uyumlu' if not ayr else ('Bahisten uzak dur: ' + ', '.join(ayr).lower() + ' (geçmiş testte ayrışmalarda model daha sık yanıldı)')
+        try:
+            TS = tum_secenekler(f['bookmakerOdds']['iddaa']['markets'], M, h, a, em, et, sd, q)
+            C = [x for x in TS if SECIM['omin'] <= x['o'] <= SECIM['omax']]
+            secim = max(C, key=lambda x: x['pm']) if C else None
+        except Exception as e: secim = None; print('seçim hatası', e)
+        if secim and lg == 'NBA':
+            yan = None
+            if secim['ty'] in ('hnd', 'iyh', 'ms'): yan = sk_ev if secim['n'] == '1' else sk_dep
+            yeni = [p_ for p_ in (yan if yan is not None else sk_ev + sk_dep) if p_['yeni'] and p_['d'] == 'oynamaz']
+            if yeni: secim['uyari'] = 'Yeni eksik: ' + ', '.join(p_['ad'] for p_ in yeni) + ' — iddaa çizgisi bunu büyük ihtimalle zaten yansıtıyor, yine de kontrol et'
+        if any(x.get('al') for x in mk): pk['karar'] = 'Alınacak (deneme kuralı) — ayrıntı ve sakatlık uyarısı yukarıda'
+        if src != 'model': pk['karar'] = 'Veri yetersiz: takım modeli kurulamadı, olasılıklar iddaa çizgisinden'
+        # Takım toplamları: beklenen sayı iddaa'nın toplam ve handikap çizgisinden (testte modelden isabetli: NBA takım sayısı ort. hata 9.2 vs 9.6),
+        # belirsizlik ölçülen takım hata sapması (NBA ±11.4, EuroLeague ±11.4; ikisi de 2026-27 testinde ölçüldü). Bültendeki çizgiye karşılık gelen olasılık merdiveni.
+        takim = None
+        if mm is not None and mt is not None:
+            s_t = TAKIM_SD[lg]
+            def merd(b): base = math.floor(b) + 0.5; return [[l, round(1 - norm_cdf((l - b) / s_t), 3)] for l in (base - 6, base - 3, base, base + 3, base + 6)]
+            eh_, ea_ = (mt + mm) / 2, (mt - mm) / 2
+            takim = {'ev': {'b': round(eh_, 1), 'model': round((et + em) / 2, 1), 'm': merd(eh_)}, 'dep': {'b': round(ea_, 1), 'model': round((et - em) / 2, 1), 'm': merd(ea_)}, 'sd': s_t}
+        out.append({'id': f['fixtureId'], 'lig': lg, 't': st, 'ev': h, 'dep': a, 'src': src, 'pk': pk, 'secim': secim, 'takim': takim, 'belirsizlik': {'fark': round(sd['m'], 1), 'toplam': round(sd['t'], 1)},
+                    'skor': [round(eh, 1), round(ea, 1)], 'fark': round(em, 1), 'top': round(et, 1),
+                    'q': [[round(eh * x / (sum(q)), 1), round(ea * x / (sum(q)), 1)] for x in q],
+                    'piyasa': {'fark': None if mm is None else round(mm, 1), 'top': None if mt is None else round(mt, 1)},
+                    'mk': mk, 'best': best, 'raw': raw, 'b2b': list(bb2), 'al': [x for x in mk if x.get('al')], 'sakat': {'ev': sk_ev, 'dep': sk_dep, 't': SK_t} if lg == 'NBA' else None})
+    out.sort(key=lambda g: g['t'])
+    return {'t': od['t'], 'games': out, 'n_el_mac': len(rows),
+            'not': 'Olasılıklar takım modellerinden gelir (NBA: hücum/savunma gücü, ev avantajı, art arda gün yorgunluğu; EuroLeague: takım reytingleri) ve biten maçlardan öğrenerek düzeltilir. Geriye dönük testte (272 NBA + 70 EuroLeague) iddaa favorisini oynamak −%21 getirdi; modelin favori seçimleri de eksi. Alınacak yalnız deneme kuralına uyan seçimlerdir. Toplam sayı, ilk yarı ve çeyrek pazarları bilgi amaçlıdır. Ayrıntı: Başarı ve Öğrenme sekmeleri.'}
+
+def _erfinv(y):
+    y = max(-0.999999, min(0.999999, y)); a = 0.147; ln = math.log(1 - y * y); t = 2 / (math.pi * a) + ln / 2
+    return math.copysign(math.sqrt(math.sqrt(t * t - ln / a) - t), y)
+
+
+# ---------------- Kayıt, notlama, öğrenme (futboldaki takip/karne sisteminin basketbol karşılığı) ----------------
+# Her güncellemede başlamamış maçların tahmini bask_rec.json'a yazılır (başlama anına kadar en son hali tutulur).
+# Skorlar GitHub'daki af/ klasöründen okunur: GitHub Actions (ESPN NBA + EuroLeague resmi, bilgisayar gerekmez) ve varsa bilgisayardaki betik (API-Basketball).
+# Öğrenme: lig bazında modelin fark/toplam sistematik hatası, gerçek belirsizlik (SD) ve çeyrek payları biten maçlardan güncellenir.
+GH = 'https://raw.githubusercontent.com/Baransaltan/analizlab/main/af/'
+MODEL_SURUM = 'bask-2.0 (NBA: tempo × 100 hücum verimi; EuroLeague: takım ridge)'
+NB = {'m': 15, 't': 15}   # öğrenmede önsel ağırlık (maç sayısı)
+
+def _nm(x):
+    x = re.sub(r'[^a-z0-9 ]', ' ', x.lower())
+    return re.sub(r'\b(kk|bc|sk|fc|bk|basket|basketball|club|the)\b', ' ', x).split()
+
+def _sim(a, b):
+    A, B = ' '.join(_nm(a)), ' '.join(_nm(b))
+    if not A or not B: return 0
+    r = difflib.SequenceMatcher(None, A, B).ratio()
+    if set(A.split()) & set(B.split()): r += .3
+    return r
+
+def load_results(days=4):
+    """Bitmiş maçlar: [{t, ev, dep, q:[[h,a]x4], ot:[h,a], fin:[h,a], lig}]"""
+    R = []; today = dt.datetime.now(dt.timezone.utc).date()
+    for i in range(days + 1):
+        d = (today - dt.timedelta(days=i)).isoformat()
+        G = []
+        for src in ('bk__games_', 'bk__espn_'):   # bilgisayar (API-Basketball) ve GitHub Actions (ESPN, NBA) kaynakları
+            try: G += _get(GH + f'{src}{d}.json?t={int(time.time())}').get('response', [])
+            except Exception: pass
+        for x in G:
+            lid = x.get('league', {}).get('id')
+            if lid not in (12, 120) or x.get('status', {}).get('short') not in ('FT', 'AOT'): continue
+            sh, sa = x['scores']['home'], x['scores']['away']
+            try:
+                q = [[int(sh[f'quarter_{k}']), int(sa[f'quarter_{k}'])] for k in range(1, 5)]
+                R.append({'t': x['date'], 'ev': x['teams']['home']['name'], 'dep': x['teams']['away']['name'], 'q': q,
+                          'ot': [int(sh.get('over_time') or 0), int(sa.get('over_time') or 0)], 'fin': [int(sh['total']), int(sa['total'])],
+                          'lig': 'NBA' if lid == 12 else 'EuroLeague'})
+            except Exception: pass
+    try:  # EuroLeague resmi veri (çeyrekler dahil)
+        g = _get(GH + f'el_season.json?t={int(time.time())}')
+        for x in g.get('data', []):
+            if not x.get('played'): continue
+            L, Rr = x['local'], x['road']; pl, pr = L.get('partials', {}), Rr.get('partials', {})
+            q = [[pl.get(f'partials{k}') or 0, pr.get(f'partials{k}') or 0] for k in range(1, 5)]
+            R.append({'t': x['utcDate'], 'ev': L['club']['name'], 'dep': Rr['club']['name'], 'q': q,
+                      'ot': [L['score'] - sum(a for a, b in q), Rr['score'] - sum(b for a, b in q)], 'fin': [L['score'], Rr['score']], 'lig': 'EuroLeague'})
+    except Exception: pass
+    return R
+
+def find_res(g, R):
+    t = dt.datetime.fromisoformat(g['t'].replace('Z', '+00:00')); best = None
+    for r in R:
+        if r['lig'] != g['lig']: continue
+        try: tr = dt.datetime.fromisoformat(r['t'].replace('Z', '+00:00'))
+        except Exception: continue
+        if abs((tr - t).total_seconds()) > 36 * 3600: continue
+        s = _sim(g['ev'], r['ev']) + _sim(g['dep'], r['dep'])
+        if s >= 1.3 and (best is None or s > best[0]): best = (s, r)
+    return best[1] if best else None
+
+def settle(x, r):
+    """1 kazandı, 0 kaybetti, None iade (çizgi tam tuttu)."""
+    fin = r['fin']; ty, y, ln = x.get('ty'), x.get('y'), x.get('ln', 0)
+    if ty == 'ms': v = fin[0] - fin[1]; return int((v > 0) == (y == '1'))
+    if ty == 'hnd':
+        v = fin[0] - fin[1] + ln
+        if v == 0: return None
+        return int((v > 0) == (y == '1'))
+    tot = {'tot': sum(fin), 'iy': sum(r['q'][0]) + sum(r['q'][1]), 'q1': sum(r['q'][0])}.get(ty)
+    if tot is None: return None
+    if tot == ln: return None
+    return int((tot > ln) == (y == 'o'))
+
+def neden(x, r):
+    fin = r['fin']; ty, ln = x.get('ty'), x.get('ln', 0); ot = sum(r['ot']) > 0
+    if ty == 'ms':
+        return ('maç uzatmaya gitti, ' if ot else '') + f'{abs(fin[0] - fin[1])} sayı farkla kaybetti'
+    if ty == 'hnd':
+        v = abs(fin[0] - fin[1] + ln); return f'handikabı {v:g} sayıyla kaçırdı' + (' (kıl payı)' if v <= 3 else '')
+    tot = {'tot': sum(fin), 'iy': sum(r['q'][0]) + sum(r['q'][1]), 'q1': sum(r['q'][0])}.get(ty, 0)
+    d = tot - ln
+    return f'{tot} sayı ({d:+g}): ' + ('çizgiye çok yakın' if abs(d) <= 4 else 'beklentiden belirgin uzak') + (', uzatma oynandı' if ot and ty == 'tot' else '')
+
+def learn_params(rec, meta):
+    """Notlanmış maçlardan lig bazında düzeltmeler (yalnız canlı kayıtlar + geriye dönük test; önsele doğru büzülür)."""
+    out = {}
+    for lg in ('NBA', 'EuroLeague'):
+        G = [g for g in rec.values() if g['lig'] == lg and g.get('res') and g.get('raw') and g.get('src') == 'model']
+        n = len(G)
+        if not n: continue
+        em = [g['res']['fin'][0] - g['res']['fin'][1] - g['raw'][0] for g in G]      # gerçek - tahmin
+        eT = [sum(g['res']['fin']) - g['raw'][1] for g in G]
+        bm = sum(em) / (n + NB['m']); bt = sum(eT) / (n + NB['t'])
+        bm = max(-4, min(4, bm)); bt = max(-6, min(6, bt))
+        s0 = SD[lg]
+        sm = math.sqrt((s0['m'] ** 2 * 30 + sum((e - bm) ** 2 for e in em)) / (30 + n))
+        st = math.sqrt((s0['t'] ** 2 * 30 + sum((e - bt) ** 2 for e in eT)) / (30 + n))
+        q0 = meta['nba_q'] if lg == 'NBA' else meta['el_q']
+        Q = [0, 0, 0, 0]; tot = 0
+        for g in G:
+            if not g['res'].get('q'): continue
+            for k in range(4): Q[k] += sum(g['res']['q'][k])
+            tot += sum(sum(g['res']['q'][k]) for k in range(4))
+        q = [(q0[k] * 4000 + Q[k]) / (4000 + tot) for k in range(4)] if tot else q0
+        out[lg] = {'n': n, 'bm': round(bm, 1), 'bt': round(bt, 1), 'sm': round(sm, 1), 'st': round(st, 1), 'q': [round(v, 4) for v in q],
+                   'mae_m': round(sum(abs(e) for e in em) / n, 1), 'mae_t': round(sum(abs(e) for e in eT) / n, 1),
+                   'ham_bm': round(sum(em) / n, 1), 'ham_bt': round(sum(eT) / n, 1)}
+    return out
+
+def hata_ogren(rec):
+    """Tekrarlayan hataları öğren: Alınacak kuralına uyan (engel uygulanmadan) tüm notlanmış seçimleri özelliklerine göre grupla.
+    Bir kalıpta yeterli örnek varsa ve isabet modelin beklediğinin istatistiksel olarak belirgin altındaysa (z <= -1.5) ve getiri eksiyse
+    o kalıp Alınacak'tan çıkarılır. Kalıp düzelirse engel kendiliğinden kalkar."""
+    K = {}
+    for g in rec.values():
+        if not g.get('res') or g.get('src') != 'model': continue
+        for x in g['mk']:
+            if x.get('ok') is None or not alinir(x, 'model'): continue
+            for t in x.get('tag') or etiketler(x, g['lig'], g.get('b2b') or (0, 0)):
+                K.setdefault(t, []).append(x)
+    out = []
+    for t, S in K.items():
+        n = len(S); w = sum(x['ok'] for x in S); ex = sum(x['p'] for x in S); v = sum(x['p'] * (1 - x['p']) for x in S) or 1
+        z = (w - ex) / math.sqrt(v); roi = sum((x['o'] - 1) if x['ok'] else -1 for x in S) / n
+        durum = 'engellendi' if (n >= 15 and z <= -1.5 and roi < -0.05) else 'dikkat' if (n >= 8 and z <= -1.0 and roi < 0) else 'iyi' if (n >= 8 and roi > 0) else 'izleniyor'
+        out.append({'k': t, 'n': n, 'w': w, 'pct': round(100 * w / n), 'bek': round(100 * ex / n), 'roi': round(100 * roi, 1), 'z': round(z, 2), 'durum': durum})
+    out.sort(key=lambda r: (r['durum'] != 'engellendi', r['durum'] != 'dikkat', r['z']))
+    return out
+
+def grade(rec, R):
+    n = 0
+    for g in rec.values():
+        if g.get('res'): continue
+        if dt.datetime.fromisoformat(g['t'].replace('Z', '+00:00')) > dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2.5): continue
+        r = find_res(g, R)
+        if not r: continue
+        g['res'] = {'fin': r['fin'], 'q': r['q'], 'ot': r['ot']}
+        if g.get('secim'): g['secim']['ok'] = secim_sonuc(g['secim'], g['res'])
+        if g.get('top') is not None:
+            et_ = sum(r['fin']) - g['top']; em_ = r['fin'][0] - r['fin'][1] - g['fark']
+            g['hata'] = {'toplam': round(et_, 1), 'fark': round(em_, 1),
+                         'yon': ('toplamı düşük tahmin etti' if et_ > 0 else 'toplamı yüksek tahmin etti') if abs(et_) >= 1 else 'toplam isabetli',
+                         'neden': 'uzatma oynandı' if sum(r['ot']) > 0 else ('neden belirlenemedi (hata normal belirsizlik içinde)' if abs(et_) < 20 and abs(em_) < 15 else 'neden belirlenemedi (beklenmedik büyük sapma; kadro/sakatlık verisi kontrol edilmeli)')}
+        for x in g['mk']:
+            x['ok'] = settle(x, r)
+            if x['ok'] == 0: x['neden'] = neden(x, r)
+        if g.get('best'):
+            b = next((x for x in g['mk'] if x['s'] == g['best']['s'] and x['k'] == g['best']['k']), None)
+            if b: g['best'] = b
+        n += 1
+    return n
+
+def snapshot(rec, B):
+    now = dt.datetime.now(dt.timezone.utc).isoformat()[:19]
+    for g in (B or {}).get('games', []):
+        if g['t'][:19] <= now: continue
+        old = rec.get(g['id'])
+        if old and old.get('res'): continue
+        rec[g['id']] = {k: g.get(k) for k in ('id', 'lig', 't', 'ev', 'dep', 'src', 'fark', 'top', 'piyasa', 'mk', 'best', 'raw', 'b2b', 'pk', 'belirsizlik', 'secim')}; rec[g['id']]['surum'] = MODEL_SURUM; rec[g['id']]['kayit_t'] = now
+
+def _ozet(G):
+    """İsabet ve iddaa oranlarıyla 1 birim düz bahis getirisi."""
+    S = [x for x in G if x.get('ok') is not None]
+    if not S: return None
+    w = sum(x['ok'] for x in S); roi = sum((x['o'] - 1) if x['ok'] else -1 for x in S if x.get('o')) / max(1, len([x for x in S if x.get('o')]))
+    return {'n': len(S), 'w': w, 'pct': round(100 * w / len(S)), 'roi': round(100 * roi, 1), 'pbek': round(100 * sum(x['p'] for x in S) / len(S))}
+
+def karne(rec, learn):
+    G = sorted([g for g in rec.values() if g.get('res')], key=lambda g: g['t'], reverse=True)
+    out = {'n': len(G), 'ogren': learn, 'lig': {}, 'pazar': [], 'son': [], 'kal': []}
+    for part, lab in ((lambda g: not g.get('bt'), 'canli'), (lambda g: bool(g.get('bt')), 'geri')):
+        GG = [g for g in G if part(g)]
+        out[lab] = {'n': len(GG), 'best': _ozet([g['best'] for g in GG if g.get('best')]),
+                    'deger': _ozet([x for g in GG for x in g['mk'] if x.get('deger')])}
+    for part, lab in ((lambda g: not g.get('bt'), 'canli'), (lambda g: bool(g.get('bt')), 'geri')):
+        out[lab]['al'] = _ozet([x for g in G if part(g) for x in g['mk'] if g.get('src') == 'model' and alinir(x, 'model', ())])
+    SS = [g['secim'] for g in G if g.get('secim') and g['secim'].get('ok') is not None and not g.get('bt')]
+    out['secim'] = None if not SS else {'n': len(SS), 'w': sum(x['ok'] for x in SS), 'pct': round(100 * sum(x['ok'] for x in SS) / len(SS)), 'roi': round(100 * sum((x['o'] - 1) if x['ok'] else -1 for x in SS) / len(SS), 1)}
+    out['secim_son'] = [{'t': g['t'], 'ev': g['ev'], 'dep': g['dep'], 'fin': g['res']['fin'], 's': g['secim']['s'], 'o': g['secim']['o'], 'ok': g['secim'].get('ok')} for g in G if g.get('secim') and not g.get('bt')][:20]
+    out['hata_son'] = [{'t': g['t'], 'lig': g['lig'], 'ev': g['ev'], 'dep': g['dep'], 'fin': g['res']['fin'], **g['hata']} for g in G if g.get('hata') and not g.get('bt')][:20]
+    out['al_son'] = [{'t': g['t'], 'lig': g['lig'], 'ev': g['ev'], 'dep': g['dep'], 'fin': g['res']['fin'], 'bt': bool(g.get('bt')),
+                      's': x['s'], 'p': x['p'], 'pm': x['pm'], 'o': x['o'], 'ok': x.get('ok'), 'neden': x.get('neden')}
+                     for g in G if g.get('src') == 'model' for x in g['mk'] if alinir(x, 'model', ())][:30]
+    for lg in ('NBA', 'EuroLeague'):
+        GG = [g for g in G if g['lig'] == lg]
+        if not GG: continue
+        ms = [(x['p'], x['pm'], x['ok']) for g in GG for x in g['mk'] if x.get('ty') == 'ms' and x.get('y') == '1' and x.get('ok') is not None]
+        br = (round(sum((p - o) ** 2 for p, pm, o in ms) / len(ms), 3), round(sum((pm - o) ** 2 for p, pm, o in ms) / len(ms), 3)) if ms else None
+        pm_m = [abs(g['res']['fin'][0] - g['res']['fin'][1] - g['piyasa']['fark']) for g in GG if g['piyasa'].get('fark') is not None]
+        pm_t = [abs(sum(g['res']['fin']) - g['piyasa']['top']) for g in GG if g['piyasa'].get('top') is not None]
+        out['lig'][lg] = {'n': len(GG), 'best': _ozet([g['best'] for g in GG if g.get('best')]), 'brier': br,
+                          'mae_m': round(sum(abs(g['res']['fin'][0] - g['res']['fin'][1] - g['fark']) for g in GG) / len(GG), 1),
+                          'mae_t': round(sum(abs(sum(g['res']['fin']) - g['top']) for g in GG) / len(GG), 1),
+                          'pmae_m': round(sum(pm_m) / len(pm_m), 1) if pm_m else None, 'pmae_t': round(sum(pm_t) / len(pm_t), 1) if pm_t else None}
+    for ty, ad in (('ms', 'Maç sonucu'), ('hnd', 'Handikap'), ('tot', 'Toplam sayı'), ('iy', 'İlk yarı toplam'), ('q1', '1. çeyrek toplam')):
+        X = [max((x for x in g['mk'] if x.get('ty') == ty), key=lambda x: x['p'], default=None) for g in G]
+        X = [x for x in X if x]
+        z = _ozet(X)
+        if z: z['ad'] = ad; out['pazar'].append(z)
+    B = [(x['p'], x['ok']) for g in G for x in g['mk'] if x.get('ok') is not None and x['p'] >= .5]
+    for lo, hi in ((.5, .6), (.6, .7), (.7, .8), (.8, 1.01)):
+        Z = [o for p, o in B if lo <= p < hi]
+        if Z: out['kal'].append({'ar': f'%{int(lo*100)}-{min(100, int(hi*100))}', 'n': len(Z), 'pct': round(100 * sum(Z) / len(Z))})
+    for g in G[:40]:
+        b = g.get('best')
+        out['son'].append({'t': g['t'], 'lig': g['lig'], 'ev': g['ev'], 'dep': g['dep'], 'fin': g['res']['fin'], 'ot': sum(g['res']['ot']) > 0,
+                           'bt': bool(g.get('bt')), 'fark': g['fark'], 'top': g['top'],
+                           'best': None if not b else {'s': b['s'], 'k': b['k'], 'p': b['p'], 'o': b.get('o'), 'ok': b.get('ok'), 'neden': b.get('neden')}})
+    # Öğrenilenler (sade cümleler)
+    msg = []
+    for lg, L in learn.items():
+        if L['n'] < 8: continue
+        if abs(L['ham_bt']) >= 2: msg.append(f"{lg}: toplam sayıyı ortalama {abs(L['ham_bt']):g} sayı {'düşük' if L['ham_bt'] > 0 else 'yüksek'} tahmin ediyordu; artık {L['bt']:+g} düzeltme uygulanıyor.")
+        if abs(L['ham_bm']) >= 1.5: msg.append(f"{lg}: ev sahibi farkını ortalama {abs(L['ham_bm']):g} sayı {'küçük' if L['ham_bm'] > 0 else 'büyük'} görüyordu; {L['bm']:+g} düzeltme uygulanıyor.")
+        msg.append(f"{lg}: gerçek belirsizlik fark ±{L['sm']:g}, toplam ±{L['st']:g} sayı (olasılıklar buna göre ayarlandı).")
+    out['msg'] = msg
+    return out
+
+def veri_tazele():
+    """GitHub'daki zamanlanmış işler çalışmadıysa diye: skor, sakatlık ve kutu istatistiği işlerini elle tetikle, kısa bekle."""
+    import subprocess
+    ok = 0
+    for w in ('basket.yml', 'nba_sakatlik.yml'):
+        try:
+            r = subprocess.run(['gh', 'api', '-X', 'POST', f'repos/Baransaltan/analizlab/actions/workflows/{w}/dispatches', '-f', 'ref=main'], capture_output=True, timeout=30)
+            ok += r.returncode == 0
+        except Exception: pass
+    if ok: time.sleep(75)
+    print('veri tazeleme:', 'tetiklendi' if ok else 'tetiklenemedi (gh yok); GitHub zamanlamasına güveniliyor')
+
+def run(mode):
+    if mode != 'bt': veri_tazele()
+    meta = json.load(open(P_('bask_data.json')))['meta']
+    try: rec = json.load(open(P_('bask_rec.json')))
+    except Exception: rec = {}
+    try: ng = grade(rec, load_results())
+    except Exception as e: print('basketbol notlama hatası:', e); ng = 0
+    learn = learn_params(rec, meta)
+    kalip = hata_ogren(rec)
+    learn['_engel'] = [r['k'] for r in kalip if r['durum'] == 'engellendi']
+    B = build(mode, learn)
+    snapshot(rec, B)
+    # 60 günden eski canlı kayıtları ve 200'den fazla geriye dönük kaydı tut-sınırla (dosya küçük kalsın)
+    lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=60)).isoformat()
+    rec = {k: g for k, g in rec.items() if g['t'] >= lim or g.get('bt')}
+    json.dump(rec, open(P_('bask_rec.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    K = karne(rec, {k: v for k, v in learn.items() if not k.startswith('_')})
+    K['kalip'] = kalip; K['engel'] = learn['_engel']
+    if B: B['karne'] = K
+    c = K.get('canli', {}).get('best') or {}
+    al = [f"{g['ev']}-{g['dep']}: {x['s']} (oran {x['o']}, en az {x['min']})" for g in (B or {}).get('games', []) for x in g.get('al', [])]
+    print(f"basketbol: {0 if not B else len(B['games'])} maç, alınacak {len(al)}, yeni notlanan {ng}, toplam kayıt {K['n']}" + (f", öne çıkan seçim {c['w']}/{c['n']} (%{c['pct']})" if c else '') + ('' if not learn['_engel'] else ', öğrenmeyle engellenen kalıp: ' + '; '.join(learn['_engel'])))
+    if al: print('basketbol alınacak: ' + ' | '.join(al))
+    return B
+
+if __name__ == '__main__':
+    try:
+        B = run(sys.argv[1] if len(sys.argv) > 1 else 'evening')
+    except Exception as e:
+        print('basketbol hata:', e); B = None
+    json.dump(B, open(P_('bask_out.json'), 'w'), ensure_ascii=False)
+    if not os.path.exists(P_('bask_odds.json')): json.dump({'t': '2000-01-01T00:00:00+00:00', 'fx': []}, open(P_('bask_odds.json'), 'w'))
+    if not os.path.exists(P_('bask_rec.json')): json.dump({}, open(P_('bask_rec.json'), 'w'))

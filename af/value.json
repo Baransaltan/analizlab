@@ -1,5 +1,5 @@
 {
-"t": "2026-12-19T12:38Z",
+"t": "2026-12-19T12:39Z",
 "korner": [
 {
 "t": "2026-12-19T14:30Z",
@@ -254,6 +254,20 @@
 "deger_alt": 0.729
 },
 {
+"t": "2026-12-20T13:00Z",
+"ev": "Samsunspor",
+"dep": "Gaziantep",
+"lig": "Türkiye Süper Lig",
+"barem": "8.5",
+"p": 0.713,
+"e": 10.3,
+"o_ust": 1.43,
+"o_alt": 1.99,
+"p_iddaa": 0.582,
+"deger_ust": 1.02,
+"deger_alt": 0.571
+},
+{
 "t": "2026-12-19T14:30Z",
 "ev": "Elversberg",
 "dep": "Hamburg",
@@ -464,6 +478,20 @@
 "deger_alt": 0.86
 },
 {
+"t": "2026-12-20T16:00Z",
+"ev": "Besiktas",
+"dep": "Rizespor",
+"lig": "Türkiye Süper Lig",
+"barem": "8.5",
+"p": 0.687,
+"e": 10.5,
+"o_ust": 1.32,
+"o_alt": 2.22,
+"p_iddaa": 0.627,
+"deger_ust": 0.907,
+"deger_alt": 0.695
+},
+{
 "t": "2026-12-19T19:45Z",
 "ev": "Lommel SK",
 "dep": "RAAL La Louviere",
@@ -504,34 +532,6 @@
 "p_iddaa": 0.606,
 "deger_ust": 0.935,
 "deger_alt": 0.67
-},
-{
-"t": "2026-12-19T16:00Z",
-"ev": "Galatasaray",
-"dep": "Alanyaspor",
-"lig": "Türkiye Süper Lig",
-"barem": "8.5",
-"p": 0.681,
-"e": 10.3,
-"o_ust": 1.36,
-"o_alt": 2.15,
-"p_iddaa": 0.613,
-"deger_ust": 0.926,
-"deger_alt": 0.686
-},
-{
-"t": "2026-12-20T16:00Z",
-"ev": "Besiktas",
-"dep": "Rizespor",
-"lig": "Türkiye Süper Lig",
-"barem": "8.5",
-"p": 0.678,
-"e": 10.3,
-"o_ust": 1.32,
-"o_alt": 2.22,
-"p_iddaa": 0.627,
-"deger_ust": 0.895,
-"deger_alt": 0.715
 },
 {
 "t": "2026-12-20T13:30Z",
@@ -898,20 +898,6 @@
 "deger_alt": 0.747
 },
 {
-"t": "2026-12-20T13:00Z",
-"ev": "Samsunspor",
-"dep": "Gaziantep",
-"lig": "Türkiye Süper Lig",
-"barem": "8.5",
-"p": 0.638,
-"e": 9.7,
-"o_ust": 1.43,
-"o_alt": 1.99,
-"p_iddaa": 0.582,
-"deger_ust": 0.913,
-"deger_alt": 0.72
-},
-{
 "t": "2026-12-20T17:30Z",
 "ev": "St. Gilloise",
 "dep": "Club Brugge",
@@ -924,20 +910,6 @@
 "p_iddaa": 0.552,
 "deger_ust": 0.953,
 "deger_alt": 0.674
-},
-{
-"t": "2026-12-19T13:00Z",
-"ev": "Buyuksehyr",
-"dep": "Erzurumspor",
-"lig": "Türkiye Süper Lig",
-"barem": "8.5",
-"p": 0.635,
-"e": 9.8,
-"o_ust": 1.39,
-"o_alt": 2.07,
-"p_iddaa": 0.598,
-"deger_ust": 0.882,
-"deger_alt": 0.756
 },
 {
 "t": "2026-12-19T20:00Z",
@@ -1218,6 +1190,20 @@
 "p_iddaa": 0.647,
 "deger_ust": 0.781,
 "deger_alt": 0.916
+},
+{
+"t": "2026-12-19T16:00Z",
+"ev": "Galatasaray",
+"dep": "Alanyaspor",
+"lig": "Türkiye Süper Lig",
+"barem": "8.5",
+"p": 0.61,
+"e": 9.7,
+"o_ust": 1.36,
+"o_alt": 2.15,
+"p_iddaa": 0.613,
+"deger_ust": 0.83,
+"deger_alt": 0.838
 },
 {
 "t": "2026-12-20T14:00Z",
@@ -1598,18 +1584,18 @@
 "deger_alt": 0.838
 },
 {
-"t": "2026-12-19T16:00Z",
-"ev": "Galatasaray",
-"dep": "Alanyaspor",
+"t": "2026-12-20T16:00Z",
+"ev": "Besiktas",
+"dep": "Rizespor",
 "lig": "Türkiye Süper Lig",
 "barem": "9.5",
-"p": 0.573,
-"e": 10.3,
-"o_ust": 1.65,
-"o_alt": 1.67,
-"p_iddaa": 0.503,
-"deger_ust": 0.945,
-"deger_alt": 0.714
+"p": 0.574,
+"e": 10.5,
+"o_ust": 1.61,
+"o_alt": 1.72,
+"p_iddaa": 0.517,
+"deger_ust": 0.924,
+"deger_alt": 0.733
 },
 {
 "t": "2026-12-19T19:45Z",
@@ -1624,20 +1610,6 @@
 "p_iddaa": 0.545,
 "deger_ust": 0.87,
 "deger_alt": 0.778
-},
-{
-"t": "2026-12-20T16:00Z",
-"ev": "Besiktas",
-"dep": "Rizespor",
-"lig": "Türkiye Süper Lig",
-"barem": "9.5",
-"p": 0.571,
-"e": 10.3,
-"o_ust": 1.61,
-"o_alt": 1.72,
-"p_iddaa": 0.517,
-"deger_ust": 0.919,
-"deger_alt": 0.739
 },
 {
 "t": "2026-12-19T15:00Z",
@@ -1752,18 +1724,18 @@
 "deger_alt": 0.773
 },
 {
-"t": "2026-12-20T10:30Z",
-"ev": "Genclerbirligi",
-"dep": "Corum",
+"t": "2026-12-20T13:00Z",
+"ev": "Samsunspor",
+"dep": "Gaziantep",
 "lig": "Türkiye Süper Lig",
-"barem": "8.5",
+"barem": "9.5",
 "p": 0.563,
-"e": 9.3,
-"o_ust": 1.43,
-"o_alt": 2.0,
-"p_iddaa": 0.583,
-"deger_ust": 0.805,
-"deger_alt": 0.874
+"e": 10.3,
+"o_ust": 1.76,
+"o_alt": 1.58,
+"p_iddaa": 0.473,
+"deger_ust": 0.991,
+"deger_alt": 0.69
 },
 {
 "t": "2026-12-19T14:00Z",
@@ -1990,20 +1962,6 @@
 "deger_alt": 0.8
 },
 {
-"t": "2026-12-19T13:00Z",
-"ev": "Buyuksehyr",
-"dep": "Erzurumspor",
-"lig": "Türkiye Süper Lig",
-"barem": "9.5",
-"p": 0.526,
-"e": 9.8,
-"o_ust": 1.7,
-"o_alt": 1.63,
-"p_iddaa": 0.489,
-"deger_ust": 0.895,
-"deger_alt": 0.772
-},
-{
 "t": "2026-12-20T17:30Z",
 "ev": "St. Gilloise",
 "dep": "Club Brugge",
@@ -2058,6 +2016,20 @@
 "p_iddaa": 0.441,
 "deger_ust": 0.983,
 "deger_alt": 0.715
+},
+{
+"t": "2026-12-19T16:00Z",
+"ev": "Galatasaray",
+"dep": "Alanyaspor",
+"lig": "Türkiye Süper Lig",
+"barem": "9.5",
+"p": 0.52,
+"e": 9.7,
+"o_ust": 1.65,
+"o_alt": 1.67,
+"p_iddaa": 0.503,
+"deger_ust": 0.858,
+"deger_alt": 0.801
 },
 {
 "t": "2026-12-19T15:00Z",
@@ -2226,20 +2198,6 @@
 "p_iddaa": 0.497,
 "deger_ust": 0.856,
 "deger_alt": 0.804
-},
-{
-"t": "2026-12-20T13:00Z",
-"ev": "Samsunspor",
-"dep": "Gaziantep",
-"lig": "Türkiye Süper Lig",
-"barem": "9.5",
-"p": 0.51,
-"e": 9.7,
-"o_ust": 1.76,
-"o_alt": 1.58,
-"p_iddaa": 0.473,
-"deger_ust": 0.897,
-"deger_alt": 0.774
 },
 {
 "t": "2026-12-19T14:00Z",
@@ -2592,20 +2550,6 @@
 "deger_alt": 0.767
 },
 {
-"t": "2026-12-20T10:30Z",
-"ev": "Genclerbirligi",
-"dep": "Corum",
-"lig": "Türkiye Süper Lig",
-"barem": "9.5",
-"p": 0.474,
-"e": 9.3,
-"o_ust": 1.76,
-"o_alt": 1.58,
-"p_iddaa": 0.473,
-"deger_ust": 0.834,
-"deger_alt": 0.831
-},
-{
 "t": "2026-12-19T19:45Z",
 "ev": "Charleroi",
 "dep": "Genk",
@@ -2634,20 +2578,6 @@
 "deger_alt": 0.868
 },
 {
-"t": "2026-12-20T16:00Z",
-"ev": "Besiktas",
-"dep": "Rizespor",
-"lig": "Türkiye Süper Lig",
-"barem": "10.5",
-"p": 0.47,
-"e": 10.3,
-"o_ust": 2.02,
-"o_alt": 1.41,
-"p_iddaa": 0.411,
-"deger_ust": 0.95,
-"deger_alt": 0.747
-},
-{
 "t": "2026-12-20T17:30Z",
 "ev": "Getafe",
 "dep": "Levante",
@@ -2660,6 +2590,20 @@
 "p_iddaa": 0.451,
 "deger_ust": 0.862,
 "deger_alt": 0.802
+},
+{
+"t": "2026-12-20T16:00Z",
+"ev": "Besiktas",
+"dep": "Rizespor",
+"lig": "Türkiye Süper Lig",
+"barem": "10.5",
+"p": 0.468,
+"e": 10.5,
+"o_ust": 2.02,
+"o_alt": 1.41,
+"p_iddaa": 0.411,
+"deger_ust": 0.944,
+"deger_alt": 0.751
 },
 {
 "t": "2026-12-19T19:45Z",
@@ -2900,20 +2844,6 @@
 "deger_alt": 0.796
 },
 {
-"t": "2026-12-19T16:00Z",
-"ev": "Galatasaray",
-"dep": "Alanyaspor",
-"lig": "Türkiye Süper Lig",
-"barem": "10.5",
-"p": 0.45,
-"e": 10.3,
-"o_ust": 2.09,
-"o_alt": 1.39,
-"p_iddaa": 0.399,
-"deger_ust": 0.94,
-"deger_alt": 0.765
-},
-{
 "t": "2026-12-19T17:15Z",
 "ev": "Cercle Brugge",
 "dep": "Waregem",
@@ -2954,6 +2884,20 @@
 "p_iddaa": 0.492,
 "deger_ust": 0.753,
 "deger_alt": 0.909
+},
+{
+"t": "2026-12-20T13:00Z",
+"ev": "Samsunspor",
+"dep": "Gaziantep",
+"lig": "Türkiye Süper Lig",
+"barem": "10.5",
+"p": 0.445,
+"e": 10.3,
+"o_ust": 2.26,
+"o_alt": 1.31,
+"p_iddaa": 0.367,
+"deger_ust": 1.007,
+"deger_alt": 0.726
 },
 {
 "t": "2026-12-19T20:00Z",
@@ -3250,20 +3194,6 @@
 "deger_alt": 0.794
 },
 {
-"t": "2026-12-20T13:00Z",
-"ev": "Samsunspor",
-"dep": "Gaziantep",
-"lig": "Türkiye Süper Lig",
-"barem": "10.5",
-"p": 0.396,
-"e": 9.7,
-"o_ust": 2.26,
-"o_alt": 1.31,
-"p_iddaa": 0.367,
-"deger_ust": 0.896,
-"deger_alt": 0.791
-},
-{
 "t": "2026-12-19T20:30Z",
 "ev": "Arouca",
 "dep": "Casa Pia",
@@ -3334,20 +3264,6 @@
 "deger_alt": 0.874
 },
 {
-"t": "2026-12-19T13:00Z",
-"ev": "Buyuksehyr",
-"dep": "Erzurumspor",
-"lig": "Türkiye Süper Lig",
-"barem": "10.5",
-"p": 0.384,
-"e": 9.8,
-"o_ust": 2.16,
-"o_alt": 1.34,
-"p_iddaa": 0.383,
-"deger_ust": 0.83,
-"deger_alt": 0.825
-},
-{
 "t": "2026-12-19T14:00Z",
 "ev": "Juve Stabia",
 "dep": "Mantova",
@@ -3404,18 +3320,18 @@
 "deger_alt": 0.851
 },
 {
-"t": "2026-12-20T10:30Z",
-"ev": "Genclerbirligi",
-"dep": "Corum",
+"t": "2026-12-19T16:00Z",
+"ev": "Galatasaray",
+"dep": "Alanyaspor",
 "lig": "Türkiye Süper Lig",
 "barem": "10.5",
-"p": 0.373,
-"e": 9.3,
-"o_ust": 2.26,
-"o_alt": 1.31,
-"p_iddaa": 0.367,
-"deger_ust": 0.843,
-"deger_alt": 0.821
+"p": 0.372,
+"e": 9.7,
+"o_ust": 2.09,
+"o_alt": 1.39,
+"p_iddaa": 0.399,
+"deger_ust": 0.778,
+"deger_alt": 0.872
 },
 {
 "t": "2026-12-20T16:15Z",

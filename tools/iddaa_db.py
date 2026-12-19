@@ -16,6 +16,12 @@ for k, h in HG.items():
     r = V.setdefault(k, dict(ev=h['ev'], dep=h['dep'], t=h['t'], lig=h.get('lig')))
     r.update(t=h['t'], lig=h.get('lig') or r.get('lig'))
     if 'ac' not in r: r['ac'] = [s[0][0]] + s[0][1:]
+    # pazar bazında açılış: korner gibi bültene sonradan eklenen pazarlarda ilk görüldüğü kayıt (eksik alanlar doldurulur, var olan değişmez)
+    ac = list(r['ac'])
+    for j in range(1, max(len(x) for x in s)):
+        if j >= len(ac): ac.append(None)
+        if ac[j] is None: ac[j] = next((x[j] for x in s if len(x) > j and x[j]), None)
+    r['ac'] = ac
     r['ka'] = [s[-1][0]] + s[-1][1:]
 # 2) simülasyon ihtimali (maç öncesi son simülasyon) ve sonuç: sim_arsiv'deki kaydın Nesine/iddaa kimliği üzerinden
 try: SA = json.load(open('af/sim_arsiv.json'))
@@ -74,7 +80,7 @@ for r in V.values():
 # model × oran hareketi: modelin açılıştaki görüşü (piyasadan olası mı buldu?) ile oranın gittiği yön ve sonuç
 GRUP = [(0, 1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12)]
 def adil(od, i):
-    g = next(G for G in GRUP if i in G); v = [od[j + 1] for j in G]
+    g = next(G for G in GRUP if i in G); v = [o(od, j + 1) for j in g]
     if any(not x for x in v): return None
     return (1 / od[i + 1]) / sum(1 / x for x in v)
 YON = [('oran düştü (≤ −3%)', -9, -.03), ('sabit (±3%)', -.03, .03), ('oran yükseldi (≥ +3%)', .03, 9)]

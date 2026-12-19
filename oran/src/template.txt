@@ -2228,6 +2228,7 @@ function ozetDecor(el) {
   var main = el.querySelector('main.wrap');
   if (!main || main.dataset.ms) return;
   main.dataset.ms = '1';
+  main.querySelectorAll('.ms-only:not(.ms-col)').forEach(function (x) { if (!x.closest('.ms-col') || x.tagName !== 'H2') x.remove(); });
   var G = gunler();
   // hero: sparkline
   var hero = main.querySelector('.hero');
@@ -2295,6 +2296,7 @@ function rollDecor(el) {
   var main = el.querySelector('main.wrap');
   if (!main || main.dataset.ms) return;
   main.dataset.ms = '1';
+  main.querySelectorAll('.ms-only:not(.ms-col)').forEach(function (x) { if (!x.closest('.ms-col') || x.tagName !== 'H2') x.remove(); });
   main.querySelectorAll('.slip').forEach(function (slip) {
     var legs = Array.prototype.slice.call(slip.children).filter(function (c) { return c.classList.contains('leg'); });
     var infos = [], first = null, last = null;

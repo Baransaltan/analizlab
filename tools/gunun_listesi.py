@@ -66,16 +66,16 @@ def adaylar(bas, bit):
         c['v'] = c['q'] * c['o']   # 1'in altında: iddaa payı; en az kaybettiren en üstte
     return C
 
-def kur():
-    bas = now; bit = (nt + dt.timedelta(days=1)).replace(hour=10, minute=30, second=0, microsecond=0)
+def kur(bas=None, bit=None):
+    bas = bas or now; bit = bit or (nt + dt.timedelta(days=1)).replace(hour=10, minute=30, second=0, microsecond=0)
     C = adaylar(iso(bas), iso(bit))
     C.sort(key=lambda c: -c['v'])  # karne-düzeltilmiş ihtimal x oran: en az kaybettiren en üstte
-    L, mac = [], set()
-    for c in C:
-        a = (c['ev'], c['dep'])
-        if a in mac: continue
+    L, mac = [], set(); nf = nb = 0
+    for c in C:   # futbol en fazla 10, basketbol ayrıca en fazla 4
+        a = (c['ev'], c['dep']); bk = c['k'] == 'bk'
+        if a in mac or (bk and nb >= 4) or (not bk and nf >= MAKS): continue
         mac.add(a); L.append({k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()})
-        if len(L) >= MAKS: break
+        nb += bk; nf += not bk
     for c in L: c.update(o0=c['o'], p0=c['p'])
     L.sort(key=lambda c: c['t'])
     return dict(gun=nt.strftime('%Y-%m-%d'), dondu=iso(now), bit=iso(bit), liste=L)
@@ -124,6 +124,11 @@ for gun, L in (G.get('arsiv') or {}).items():
         if c.get('w') is None:
             w, sk = sonuc(c)
             if w is not None: c['w'] = w; c['skor'] = sk
+# yarının ön listesi: bugünkü listenin bittiği andan 24 saat; her güncellemede yeniden kurulur, yarın 10:30'da dondurulur
+try:
+    yb = dt.datetime.fromisoformat(G['bit'].replace('Z', '+00:00'))
+    G['yarin'] = kur(yb, yb + dt.timedelta(days=1))['liste']
+except Exception as e: print('yarın ön listesi kurulamadı', e)
 G['guncel'] = iso(now)
 json.dump(G, open(P, 'w'), ensure_ascii=False, indent=0)
 print('günün listesi:', G['gun'], len(G.get('liste') or []), 'seçim')

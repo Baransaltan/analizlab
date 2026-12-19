@@ -988,12 +988,18 @@ function renderOzet(){const el=$('#vOzet');if(!el)return;const now=new Date().to
 let RL=(()=>{try{return JSON.parse(localStorage.getItem('oa_rl'))||null}catch(e){return null}})()||{adim:3,ara:120,zaman:'bugun',tutar:100};
 function rlSave(){try{localStorage.setItem('oa_rl',JSON.stringify(RL))}catch(e){}}
 const RL_ALT=/League One|League Two|National|2\. Bundesliga|Serie B|La Liga 2|Ligue 2|İskoçya/;
-function rlAday(){const k=KY;KY={...KY,pz:['Taraf','Üst/Alt','KG','Korner','Handikap'],zaman:RL.zaman,deger:false};let C=[];try{C=kyAday()}catch(e){C=[]}finally{KY=k}
+function rlAday(){const k=KY;KY={...KY,pz:['Taraf','Üst/Alt','KG','Korner','Handikap','Basket'],zaman:RL.zaman==='yarin'?'yarin':'48',deger:false};let C=[];try{C=kyAday()}catch(e){C=[]}finally{KY=k}
  const S=D.sim&&D.sim.maclar||[];
  return C.filter(c=>{const m=S[c.mi]||{};if(c.zay||RL_ALT.test(c.lig||''))return false;if(c.q<.70||c.o<1.18||c.o>1.75)return false;
   if(c.pz==='Korner'&&c.s!=='Korner 8.5 Üst')return false;if(c.pz==='Üst/Alt'&&!/^2\.5/.test(c.s))return false;
   if(c.pz==='Taraf'&&m.ms&&m.ms[1]>=.20)return false;return true})}
-function rlZincirler(){const C=rlAday(),Z=[],kul=new Set();
+function rlHedef(C){const N=RL.adim,T=+RL.hedef,lo=T*.9,hi=T*1.2,Z=[],kul=new Set(),S=[...C].sort((a,b)=>a.t<b.t?-1:1);
+ for(let z=0;z<3;z++){let best=null;const A=S.filter(c=>!kul.has(c.mi));
+  const dfs=(i,L,po,lq)=>{if(L.length===N){if(po>=lo&&po<=hi&&(!best||lq>best.lq))best={L:[...L],lq};return}if(po>hi)return;
+   for(let j=i;j<A.length;j++){const c=A[j],son=L[L.length-1];if(son&&((new Date(c.t)-new Date(son.t))/6e4<RL.ara||L.some(x=>x.mi===c.mi)))continue;L.push(c);dfs(j+1,L,po*c.o,lq+Math.log(c.q));L.pop()}};
+  dfs(0,[],1,0);if(!best)break;Z.push(best.L);best.L.forEach(x=>kul.add(x.mi))}
+ return Z}
+function rlZincirler(){const C=rlAday(),Z=[],kul=new Set();if(+RL.hedef)return rlHedef(C);
  for(let z=0;z<3;z++){const L=[];let son=null;
   const zam=[...new Set(C.filter(c=>!kul.has(c.mi)).map(c=>c.t))].sort();
   for(const t of zam){if(L.length>=RL.adim)break;if(son&&(new Date(t)-new Date(son))/6e4<RL.ara)continue;
@@ -1005,17 +1011,18 @@ function renderRoll(){const el=$('#vRoll');if(!el)return;const NV=kyNesVar();let
  let h=`<header class="ozh"><div class="wrap"><h1>Rolling</h1><span>tekli zincir · kazanç sonraki maça</span></div></header><main class="wrap" style="padding-bottom:110px">
  <p class="lead">Aynı gün, birbirinden en az ${RL.ara/60} saat sonra başlayan maçlardan sıralı tekliler. İlk maçı oynarsın; tutarsa kazancın tamamını sıradaki maça yatırırsın. Bir adım kaybederse zincir biter. Seçimler: güven %70+, oran 1.18–1.75, zayıf ve alt ligler hariç, korner yalnız 8.5 Üst, beraberlik riski %20 ve üstü favoriler hariç.</p>
  <div class="ky-row">Adım${sg('a',[[2,'2'],[3,'3'],[4,'4']],RL.adim)}</div>
+ <div class="ky-row">Toplam oran${sg('h',[[0,'Serbest'],[2,'2'],[2.5,'2.5'],[3,'3'],[4,'4'],[5,'5']],+RL.hedef||0)}</div>${+RL.hedef?`<p class="sm-note" style="margin:-4px 2px 8px">${RL.adim} adımda toplam ~${RL.hedef} için adım başına ortalama ${Math.pow(RL.hedef,1/RL.adim).toFixed(2)} oran gerekir (kabul aralığı ${(RL.hedef*.9).toFixed(2)}–${(RL.hedef*1.2).toFixed(2)}).</p>`:''}
  <div class="ky-row">Ara${sg('r',[[120,'2 sa'],[150,'2,5 sa'],[180,'3 sa']],RL.ara)}</div>
  <div class="ky-row">Gün${sg('z',[['bugun','Bugün'],['yarin','Yarın']],RL.zaman)}</div>
  <div class="ky-row">Başlangıç<input id="rlT" inputmode="decimal" value="${RL.tutar}" style="width:90px;background:var(--stand);color:var(--light);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:600 15px var(--cond)"> TL</div>`;
- if(!Z.length)h+=`<div class="empty"><b>Bu ayarlarla zincir kurulamadı</b>Uygun saatlerde yeterli güçlü seçim yok. Adım sayısını ya da arayı düşür, ya da Yarın'a bak.</div>`;
+ if(!Z.length)h+=`<div class="empty"><b>Bu ayarlarla zincir kurulamadı</b>${+RL.hedef?`Günün listesindeki seçimlerle ${RL.adim} adımda ~${RL.hedef} toplam orana ulaşılamıyor (listedeki oranlar 1.20–1.40 civarı). Hedefi düşür ya da adım sayısını artır.`:'Uygun saatlerde yeterli güçlü seçim yok. Adım sayısını ya da arayı düşür, ya da Yarın\'a bak.'}</div>`;
  Z.forEach((L,zi)=>{const top=L.reduce((m,x)=>m*x.o,1),ih=L.reduce((m,x)=>m*x.q,1);let para=+RL.tutar||0;
   const ad=L.map((x,i)=>{const once=para;para=para*x.o;return `<div class="leg" style="grid-template-columns:1fr;padding:2px 14px 8px;border-top:none"><small>${i+1}. adım · ${hm(x.t)} · ${once?Math.round(once)+' TL → '+Math.round(para)+' TL':''}</small></div>`});
   h+=`<div class="slip"><h3>Zincir ${zi+1}<small>${L.length} adım · ${hm(L[0].t)} → ${hm(L[L.length-1].t)}</small></h3>${L.map((x,i)=>slipLeg(x)+ad[i]).join('')}
   <div class="tot"><div><small>Toplam oran</small><b>${f2(top)}</b></div><div style="text-align:right"><small>Zincirin tutma ihtimali</small><b>%${Math.round(ih*100)}</b></div></div></div>`});
  h+=`<p class="lead" style="font-size:12.5px;color:var(--dim)">${NV?'Oranlar iddaa.com bülteninden.':'iddaa.com oranları yüklenmedi; oranlar tahmini.'} Test (bu sezon, 26 gün): zincirlerin %42'si tuttu, maç isabeti %72, ama getiri −%27. Rolling'in kazandırdığı kanıtlanmadı; tutarı buna göre seç.</p></main>`;
  el.innerHTML=h;const r=()=>{rlSave();renderRoll()};
- el.querySelectorAll('[data-rla]').forEach(b=>b.onclick=()=>{RL.adim=+b.dataset.rla;r()});el.querySelectorAll('[data-rlr]').forEach(b=>b.onclick=()=>{RL.ara=+b.dataset.rlr;r()});
+ el.querySelectorAll('[data-rla]').forEach(b=>b.onclick=()=>{RL.adim=+b.dataset.rla;r()});el.querySelectorAll('[data-rlr]').forEach(b=>b.onclick=()=>{RL.ara=+b.dataset.rlr;r()});el.querySelectorAll('[data-rlh]').forEach(b=>b.onclick=()=>{RL.hedef=+b.dataset.rlh;r()});
  el.querySelectorAll('[data-rlz]').forEach(b=>b.onclick=()=>{RL.zaman=b.dataset.rlz;r()});const ti=el.querySelector('#rlT');if(ti)ti.onchange=()=>{const v=parseFloat(String(ti.value).replace(',','.'));if(v>0){RL.tutar=v;r()}}}
 
 // ---- Kupon yapıcı: hedef orana (iddaa.com) en yüksek tutma ihtimaliyle, en fazla N maç ----

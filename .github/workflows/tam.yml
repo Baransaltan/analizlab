@@ -42,6 +42,9 @@ jobs:
           cp /home/claude/data/fd-arsiv/*.csv /home/claude/data/fd/ 2>/dev/null || true
           cd hat/src && for p in pipeline:pipeline.py build_db:build_db.py engine:engine.py fetch:fetch.py analyze:analyze.py track:track.py teamfx:teamfx.py calib:calib.json cs:cs.json upcoming:upcoming.json recent:recent.json teams:teams.json uefa:uefa.csv uefa_full:uefa_full.csv recs:recs.json backtest_lig:backtest.json teaminfo:teaminfo.py postmortem:postmortem.py apif:apif.py afnet:afnet.py report:report.py bask:bask.py bask_data:bask_data.json bask_odds:bask_odds.json bask_rec:bask_rec.json; do s=${p%%:*}; d=${p#*:}; [ -f $s.txt ] && cp $s.txt /home/claude/app/$d; done
           cp $GITHUB_WORKSPACE/oran/src/template.txt /home/claude/app/template.html; cp $GITHUB_WORKSPACE/oran/src/build.txt /home/claude/app/build.py
+          # API-Football: buluttan istek YOK. Bos anahtar dosyasi yalnizca apif.py'nin, kullanicinin bilgisayarindan GitHub'a
+          # yuklenen af/af__*.json onbellek dosyalarini okumasini saglar (afnet.get ag istegi yapmaz).
+          : > /home/claude/.apifootball_key
           if [ -n "$ODDSPAPI_KEY" ]; then printf '%s' "$ODDSPAPI_KEY" > /home/claude/.oddspapi_key; else echo "UYARI: ODDSPAPI_KEY yok"; fi
           pip install -q numpy
       - name: Hat

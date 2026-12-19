@@ -81,6 +81,7 @@ try:
         x=best[1];ms=x.get('ms') or [None]*3;ua=(x.get('ua') or {}).get('2.5') or [None,None];kg=x.get('kg') or [None,None]
         idd={k:v for k,v in (('1',ms[0]),('X',ms[1]),('2',ms[2]),('O25',ua[1]),('U25',ua[0]),('KGV',kg[0]),('KGY',kg[1])) if v}
         if idd: m['idd']=idd;m['idd_src']='iddaa.com';n+=1
+        m['ikor']=x.get('kor') or None
     d['idd_t']=NZ.get('t');print('iddaa.com oranı bağlanan maç',n)
 except Exception as e: print('iddaa.com oranları bağlanamadı',e)
 # Bildirim/rapor için simülasyon onaylı "alınacak" satırı (rapor run.log'daki EN SON "alınacak:" satırını kullanır)

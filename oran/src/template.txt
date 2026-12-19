@@ -475,6 +475,11 @@ h2{letter-spacing:.01em}
 .gl-o{text-align:right}.gl-o b{font:700 20px var(--cond);color:var(--amber,#ffb020);display:block}.gl-o small{font-size:11px;color:var(--dim)}
 .gl-d{display:block;font:700 12px var(--cond);margin-top:2px;color:var(--dim)}.gl-d.ok{color:#22c55e}.gl-d.no{color:#ef4444}.gl-ok{background:rgba(34,197,94,.06)}.gl-no{background:rgba(239,68,68,.05)}
 .gl-y summary{cursor:pointer;padding:10px 14px;border-top:1px solid var(--line);font-weight:600}.gl-y summary small{display:block;font-weight:400;color:var(--dim);font-size:11.5px}
+.vl-r{display:grid;grid-template-columns:auto auto 1fr repeat(4,auto);gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line)}
+.vl-n{text-align:right;min-width:44px}.vl-n small{display:block;font-size:10.5px;color:var(--dim)}.vl-n b{font:700 15px var(--cond)}
+.vl-c{display:inline-block;font:700 13px var(--cond);padding:2px 7px;border-radius:7px;background:rgba(239,68,68,.15);color:#f87171}.vl-c.mid{background:rgba(255,176,32,.15);color:#ffb020}.vl-c.ok{background:rgba(34,197,94,.16);color:#22c55e}
+.vl-o{padding-left:20px;line-height:1.55;font-size:14px}.vl-o li{margin:6px 0}.vl-t{overflow-x:auto}.vl-t .tr{gap:10px}
+@media (max-width:600px){.vl-r{grid-template-columns:auto 1fr repeat(3,auto)}.vl-r .lg2{display:none}.vl-r .vl-n:nth-of-type(3){display:none}.vl-r .gl-m small{white-space:normal}}
 .gl-k{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}.gl-k b{font:700 17px var(--cond);color:var(--light)}
 </style>
 </head>
@@ -494,7 +499,7 @@ h2{letter-spacing:.01em}
 <main class="wrap gd" id="vGuide" hidden></main>
 <div id="vBask" hidden></div>
 <div id="vSim" hidden></div>
-<div id="vRoll" hidden></div>
+<div id="vRoll" hidden></div> <div id="vVal" hidden></div>
 
 <button class="tray" id="tray" hidden></button>
 <nav class="tabs" role="tablist"><div class="wrap">
@@ -505,6 +510,7 @@ h2{letter-spacing:.01em}
  <button class="tab" role="tab" aria-selected="false" data-v="vBask"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>Basket</button>
  <button class="tab" role="tab" aria-selected="false" data-v="vSim"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg>Sim</button>
  <button class="tab" role="tab" aria-selected="false" data-v="vRoll"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></svg>Rolling</button>
+ <button class="tab" role="tab" aria-selected="false" data-v="vVal"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Value</button>
  <button class="tab" role="tab" aria-selected="false" data-v="vGuide"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Canlı</button>
 </div></nav>
 
@@ -1011,6 +1017,37 @@ function rlZincirler(){const C=rlAday(),Z=[],kul=new Set();if(+RL.hedef)return r
    const slot=C.filter(c=>c.t===t&&!kul.has(c.mi)&&rlUyar(son,c));if(!slot.length)continue;const b=slot.reduce((a,x)=>x.q>a.q?x:a,slot[0]);L.push(b);kul.add(b.mi);son=b}
   if(L.length<2)break;Z.push(L)}
  return Z}
+let VL={b:'9.5',sek:'kor'};
+function renderVal(){const el=$('#vVal');if(!el)return;const V=D.val||{},C=V.calisma||{},pc=x=>x==null?'–':Math.round(x*100),hm2=s=>new Date(s).toLocaleString('tr-TR',{timeZone:TZ,weekday:'short',hour:'2-digit',minute:'2-digit'}),now=new Date().toISOString();
+ const seg=(k,arr,cur)=>`<div class="seg" style="margin:0 0 10px">${arr.map(([v,l])=>`<button data-vl${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+ const tb=(bas,rows)=>`<div class="tt vl-t"><div class="tr h" style="grid-template-columns:minmax(110px,2fr) repeat(${bas.length-1},minmax(52px,1fr))">${bas.map(b=>`<span>${b}</span>`).join('')}</div>${rows.map(r=>`<div class="tr" style="grid-template-columns:minmax(110px,2fr) repeat(${bas.length-1},minmax(52px,1fr))">${r.map((c,i)=>`<span${i?' class="n"':''}>${c}</span>`).join('')}</div>`).join('')}</div>`;
+ const chip=v=>`<span class="vl-c ${v>=1?'ok':v>=.93?'mid':'no'}">${v.toFixed(2)}</span>`;
+ let h=`<header class="ozh"><div class="wrap"><h1>Value</h1><span>korner · 2.5 Üst · KG Var</span></div></header><main class="wrap" style="padding-bottom:110px">
+ <div class="btbox" style="margin-bottom:12px"><b>İzleme sayfası, öneri listesi değil.</b> Geçmiş 3 sezonda ve gerçek iddaa oranlarında bu pazarlarda iddaa'yı yenen bir kural bulunmadı (aşağıda çalışma). "Model × oran" 1.00'ın üstündeyse model o fiyatı iddaa'dan daha değerli buluyor demektir; bu fark henüz kanıtlanmış bir avantaj değil. Günün listesine girmez.</div>
+ ${seg('s',[['kor','Korner'],['ust','2.5 Üst 1.60+'],['kg','KG Var 1.60+'],['cal','Çalışma']],VL.sek)}`;
+ if(VL.sek==='kor'){const L=(V.korner||[]).filter(x=>x.barem===VL.b&&x.t>now);const U=[...L].sort((a,b)=>b.p-a.p).slice(0,15),A=[...L].sort((a,b)=>a.p-b.p).slice(0,8);
+  h+=seg('b',[['8.5','8.5'],['9.5','9.5'],['10.5','10.5']],VL.b);
+  const sat=(x,alt)=>`<div class="vl-r"><span class="gl-t">${hm2(x.t).split(' ')[0]}<b>${hm2(x.t).split(' ').pop()}</b></span><span class="lg2">${crest(x.ev)}${crest(x.dep)}</span><div class="gl-m"><b>${esc(x.ev)} – ${esc(x.dep)}</b><small>${esc(x.lig)} · beklenen korner ${x.e}</small></div><div class="vl-n"><small>model</small><b>%${pc(alt?1-x.p:x.p)}</b></div><div class="vl-n"><small>iddaa</small><b>%${pc(alt?1-x.p_iddaa:x.p_iddaa)}</b></div><div class="vl-n"><small>oran</small><b>${f2(alt?x.o_alt:x.o_ust)}</b></div><div class="vl-n"><small>model×oran</small>${chip(alt?x.deger_alt:x.deger_ust)}</div></div>`;
+  h+=`<div class="slip"><h3>Korner ${VL.b} Üst<small>modelin en olası bulduğu ${U.length} maç</small></h3>${U.map(x=>sat(x,0)).join('')||'<p class="sm-note" style="margin:0 14px 12px">iddaa bu baremi gelecek 40 saatte açmamış.</p>'}</div>
+  <div class="slip"><h3>Korner ${VL.b} Alt<small>en düşük korner beklentisi</small></h3>${A.map(x=>sat(x,1)).join('')}</div>
+  <p class="sm-note">Model: iki takımın son 10 maç / son 2 sezon korner, şut ve isabetli şut ortalamaları (iç saha / deplasman ayrı), lig ortalaması, favori gücü ve 2.5 Üst oranından beklenen gol. 2024-26 ile kuruldu, 2026-27'de sınandı: model %65+ dediğinde 9.5 Üst %71 tuttu (103 maç). iddaa yüzdesi: oranlardan payı çıkarılmış ihtimal. Yalnız iddaa'nın korner bahsi açtığı maçlar.</p>`}
+ if(VL.sek==='ust'){const L=(V.ust25||[]).filter(x=>x.t>now);
+  h+=`<div class="slip"><h3>2.5 Üst · iddaa oranı 1.60+<small>${L.length} maç · model farkına göre</small></h3>${L.slice(0,25).map(x=>`<div class="vl-r"><span class="gl-t">${hm2(x.t).split(' ')[0]}<b>${hm2(x.t).split(' ').pop()}</b></span><span class="lg2">${crest(x.ev)}${crest(x.dep)}</span><div class="gl-m"><b>${esc(x.ev)} – ${esc(x.dep)}</b><small>${esc(x.lig)}${x.etiket&&x.etiket!=='HAYIR'?' · <b style="color:#ffb020">'+esc(x.etiket)+'</b>':''}</small></div><div class="vl-n"><small>model</small><b>%${pc(x.p_model)}</b></div><div class="vl-n"><small>piyasa</small><b>%${pc(x.p_piyasa)}</b></div><div class="vl-n"><small>oran</small><b>${f2(x.o)}</b></div><div class="vl-n"><small>model×oran</small>${x.p_model?chip(x.p_model*x.o):'–'}</div></div>`).join('')}</div>
+  <p class="sm-note">Model: iddaa'nın kendi ihtimali + iki takımın son 10 maç gol, 2.5 Üst ve KG eğilimi + lig ortalaması. Testte piyasayı geçemedi (log-loss 0.6680'e karşı 0.6677); en büyük farklar bile iddaa fiyatında artıya geçmedi.</p>`}
+ if(VL.sek==='kg'){const L=(V.kg||[]).filter(x=>x.t>now);
+  h+=`<div class="slip"><h3>KG Var · iddaa oranı 1.60+<small>${L.length} maç</small></h3>${L.slice(0,30).map(x=>`<div class="vl-r"><span class="gl-t">${hm2(x.t).split(' ')[0]}<b>${hm2(x.t).split(' ').pop()}</b></span><span class="lg2">${crest(x.ev)}${crest(x.dep)}</span><div class="gl-m"><b>${esc(x.ev)} – ${esc(x.dep)}</b><small>${esc(x.lig)}</small></div><div class="vl-n"><small>iddaa</small><b>%${pc(x.p_piyasa)}</b></div><div class="vl-n"><small>oran</small><b>${f2(x.o)}</b></div></div>`).join('')}</div>
+  <p class="sm-note">KG için ayrı model yok: geçmiş veride KG oranı bulunmuyor. Gerçek iddaa oranıyla 1.60+ KG Var 583 seçimde −%15 getirdi; en az kaybettiren bölge 1.75–2.20.</p>`}
+ if(VL.sek==='cal'){h+=`<h2>Ne bulduk</h2><ol class="vl-o">${(C.ozet||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <h2>Korner dağılımı</h2><p class="lead">≤8 korner %${C.korner_bant?C.korner_bant.le8:'–'} · 9–11 %${C.korner_bant?C.korner_bant.b9_11:'–'} · 12+ %${C.korner_bant?C.korner_bant.b12:'–'}. En sık toplamlar: ${C.korner_bant?C.korner_bant.sik:''}.</p>
+  <h2>Modelin güvenli dilimleri (2026-27 testi)</h2>`+tb(['Seçim','Dilim','Maç','Tuttu','Adil oran'],(C.dilim||[]).map(r=>[r[0],r[1],r[2],'%'+r[3],f2(r[4])]))+
+  `<h2>Gerçek iddaa korner oranları (kapanış)</h2>`+tb(['Barem','Maç','iddaa ihtimali','Gerçek Üst','Ort. Üst oranı','Hep Üst','Hep Alt'],(C.iddaa_korner||[]).map(r=>[r[0],r[1],'%'+r[2],'%'+r[3],f2(r[4]),r[5]+'%',r[6]+'%']))+
+  `<h2>2.5 Üst 1.60+, oran grubu (2026-27 testi)</h2>`+tb(['Bet365 açılış','Maç','Tuttu','İma','Getiri Bet365','iddaa ≈'],(C.ust_grup||[]).map(r=>[r[0],r[1],'%'+r[2],'%'+r[3],(r[4]>0?'+':'')+r[4]+'%',r[5]+'%']))+
+  `<h2>Favori gücü · korner · gol</h2>`+tb(['Favori oranı','Maç','Fav kazandı','Ort. korner','≤8','9–11','12+','9.5Ü','2.5Ü','KG Var'],(C.fav||[]).map(r=>[r[0],r[1],'%'+r[2],r[3],'%'+r[4],'%'+r[5],'%'+r[6],'%'+r[7],'%'+r[8],'%'+r[9]]))+
+  `<h2>En sık 10 sonuç profili</h2>`+tb(['Profil','Maç','Pay'],(C.profil||[]).map(r=>[esc(r[0]),r[1],'%'+r[2]]))+
+  `<h2>Ligler</h2>`+tb(['Lig','Maç','Korner ort.','9.5Ü','2.5Ü','KG Var'],(C.lig||[]).map(r=>[esc(r[0]),r[1],r[2],'%'+r[3],'%'+r[4],'%'+r[5]]))+
+  `<p class="sm-note">${esc(C.kaynak||'')}</p>`}
+ el.innerHTML=h+'</main>';
+ el.querySelectorAll('[data-vls]').forEach(b=>b.onclick=()=>{VL.sek=b.dataset.vls;renderVal()});el.querySelectorAll('[data-vlb]').forEach(b=>b.onclick=()=>{VL.b=b.dataset.vlb;renderVal()})}
 function renderRoll(){const el=$('#vRoll');if(!el)return;const NV=kyNesVar();let Z=[];try{Z=rlZincirler()}catch(e){Z=[]}
  const sg=(k,arr,cur)=>`<div class="seg" style="margin:0">${arr.map(([v,l])=>`<button data-rl${k}="${v}" aria-pressed="${cur==v}">${l}</button>`).join('')}</div>`;
  let h=`<header class="ozh"><div class="wrap"><h1>Rolling</h1><span>tekli zincir · kazanç sonraki maça</span></div></header><main class="wrap" style="padding-bottom:110px">
@@ -1523,7 +1560,7 @@ $('#vGuide').innerHTML=`<section><h3>Canlı maç motoru</h3><p>Maç oynanırken 
 <section><h3>Oranlar</h3><p>Önerinin yanındaki oran adil orandır; iddaa'nın canlı oranı payı yüzünden bunun altında olur.</p></section>`;
 {const b=document.getElementById('cpTopic');if(b)b.onclick=async()=>{const o=document.getElementById('cpOk');try{await navigator.clipboard.writeText('oran-canli-e4c4ee0367');o.textContent='Kopyalandı'}catch(e){o.textContent='Kopyalanamadı; elle yaz: oran-canli-e4c4ee0367'}}}
 
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));['vOzet','vMatches','vRecs','vBets','vBask','vSim','vRoll','vGuide'].forEach(v=>$('#'+v).hidden=v!==t.dataset.v);if(t.dataset.v==='vRoll')renderRoll();if(t.dataset.v==='vOzet')renderOzet();if(t.dataset.v==='vSim')simRender();if(t.dataset.v==='vRecs')renderRecs();$('#tray').style.display=t.dataset.v==='vMatches'?'':'none';window.scrollTo(0,0);if(t.dataset.v==='vBets')renderKarne()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));['vOzet','vMatches','vRecs','vBets','vBask','vSim','vRoll','vVal','vGuide'].forEach(v=>$('#'+v).hidden=v!==t.dataset.v);if(t.dataset.v==='vRoll')renderRoll();if(t.dataset.v==='vVal')renderVal();if(t.dataset.v==='vOzet')renderOzet();if(t.dataset.v==='vSim')simRender();if(t.dataset.v==='vRecs')renderRecs();$('#tray').style.display=t.dataset.v==='vMatches'?'':'none';window.scrollTo(0,0);if(t.dataset.v==='vBets')renderKarne()});
 
 // ---------- Basketbol ----------
 const f1=v=>(+v).toFixed(1);

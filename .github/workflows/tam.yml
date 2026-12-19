@@ -46,7 +46,7 @@ jobs:
           # yuklenen af/af__*.json onbellek dosyalarini okumasini saglar (afnet.get ag istegi yapmaz).
           : > /home/claude/.apifootball_key
           if [ -n "$ODDSPAPI_KEY" ]; then printf '%s' "$ODDSPAPI_KEY" > /home/claude/.oddspapi_key; else echo "UYARI: ODDSPAPI_KEY yok"; fi
-          pip install -q numpy
+          pip install -q numpy pandas scipy
       - name: Hat
         if: steps.d.outputs.yap == '1'
         run: |
@@ -77,5 +77,5 @@ jobs:
           echo "${{ steps.d.outputs.etiket }}" > hat/son.txt
           git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
           python3 tools/oran_sayfa.py | tail -2 || true
-          git add hat/src oran/base.json oran/index.html af/gunun_listesi.json af/rapor.json hat/son.txt; git commit -qm "Tam guncelleme: ${{ steps.d.outputs.etiket }}" || exit 0
+          git add hat/src oran/base.json oran/index.html af/gunun_listesi.json af/value.json af/rapor.json hat/son.txt; git commit -qm "Tam guncelleme: ${{ steps.d.outputs.etiket }}" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

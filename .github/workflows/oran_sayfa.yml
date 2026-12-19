@@ -24,9 +24,9 @@ jobs:
           if [ "$e" = "push" ] || [ $fark -gt 12600 ] || { [ "$e" = "workflow_dispatch" ] && [ $fark -gt 600 ]; }; then echo yap=1 >> $GITHUB_OUTPUT; fi
           echo "son yenilemeden beri $fark sn"
       - if: steps.k.outputs.yap == '1'
-        run: pip install -q numpy && python3 tools/oran_sayfa.py
+        run: pip install -q numpy pandas scipy && python3 tools/oran_sayfa.py
       - if: steps.k.outputs.yap == '1'
         run: |
           git config user.name oran-bot; git config user.email oran-bot@users.noreply.github.com
-          git add oran/index.html af/gunun_listesi.json; git commit -qm "Oran Analiz sayfa kopyasi" || exit 0
+          git add oran/index.html af/gunun_listesi.json af/value.json; git commit -qm "Oran Analiz sayfa kopyasi" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

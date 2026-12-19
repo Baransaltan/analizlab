@@ -12,6 +12,10 @@ except Exception as e: print('günün listesi kurulamadı', e)
 D = json.load(open(os.path.join(O, 'base.json')))
 try: D['gl'] = json.load(open(os.path.join(K, 'af/gunun_listesi.json')))
 except Exception: pass
+try: print(subprocess.run([sys.executable, os.path.join(K, 'tools/value/calistir.py')], capture_output=True, text=True, timeout=300).stdout[-300:])
+except Exception as e: print('value kurulamadı', e)
+try: D['val'] = json.load(open(os.path.join(K, 'af/value.json'))); D['val']['calisma'] = json.load(open(os.path.join(K, 'af/value_calisma.json')))
+except Exception: pass
 json.dump(D, open(tmp + 'data.json', 'w'), ensure_ascii=False)
 t = open(os.path.join(O, 'src/template.txt')).read()
 open(tmp + 'template.html', 'w').write(t)

@@ -2442,5 +2442,116 @@ run('#vBask',bask);
 })();
 
 }catch(e){console.error("PARCA HATASI 40_karne_basket.js",e)}})();
-</script></body>
+</script><style id="as-css">
+#asBtn{position:fixed;right:16px;bottom:88px;z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#3d8bfd,#6a5cff);color:#fff;font:600 14px/1 var(--sans,system-ui);box-shadow:0 10px 30px -8px rgba(61,139,253,.7);cursor:pointer}
+#asBtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+#asP{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:var(--night,#0b0f16);color:var(--light,#eef2f8)}
+#asP.on{display:flex}
+#asP header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line,#1e2633)}
+#asP header b{font:700 17px var(--cond,system-ui)}#asP header small{color:var(--dim,#8a96a8);font-size:12px;display:block}
+#asP header button{margin-left:auto;background:none;border:0;color:var(--dim,#8a96a8);font-size:26px;cursor:pointer;width:44px;height:44px}
+#asL{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.asm{max-width:92%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.asm.u{align-self:flex-end;background:#2a5cc9;color:#fff;border-bottom-right-radius:4px}
+.asm.a{align-self:flex-start;background:var(--card,#141b26);border:1px solid var(--line,#1e2633);border-bottom-left-radius:4px}
+.asm.s{align-self:center;color:var(--dim,#8a96a8);font-size:12.5px;background:none;text-align:center}
+.asc{display:inline-flex;align-items:center;gap:6px;margin:3px 4px 3px 0;padding:5px 10px;border-radius:999px;border:1px solid #3d8bfd;background:rgba(61,139,253,.12);color:#cfe0ff;font:600 13px var(--sans,system-ui);cursor:pointer;white-space:nowrap}
+.asc:hover{background:rgba(61,139,253,.25)}
+#asF{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#1e2633)}
+#asF textarea{flex:1;resize:none;height:46px;max-height:140px;padding:12px;border-radius:12px;border:1px solid var(--line,#2a3444);background:var(--card,#141b26);color:inherit;font:16px/1.35 var(--sans,system-ui)}
+#asF button{width:52px;border-radius:12px;border:0;background:#3d8bfd;color:#fff;font-size:18px;cursor:pointer}
+#asF button:disabled{opacity:.5}
+.asq{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}.asq button{padding:7px 11px;border-radius:999px;border:1px solid var(--line,#2a3444);background:none;color:var(--dim,#a9b4c4);font-size:12.5px;cursor:pointer}
+.ask{margin:6px 0;padding:12px;border-radius:12px;border:1px dashed var(--line,#2a3444);font-size:13px;line-height:1.5;color:var(--dim,#a9b4c4)}
+.ask input{width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line,#2a3444);background:var(--card,#141b26);color:inherit;font-size:16px}
+.ask button{padding:9px 14px;border-radius:10px;border:0;background:#3d8bfd;color:#fff;font-weight:600;cursor:pointer}
+body.as-acik #sheet{z-index:80}
+@media (min-width:1100px){#asBtn{bottom:24px;right:24px}#asP{inset:0 0 0 auto;width:420px;border-left:1px solid var(--line,#1e2633);box-shadow:-20px 0 60px -20px rgba(0,0,0,.6)}body.as-acik .wrap{margin-right:440px}}
+</style>
+<button id="asBtn" aria-label="Asistan"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Asistan</button>
+<aside id="asP" aria-label="Asistan"><header><div><b>Asistan</b><small id="asD">Claude Sonnet · programın verisiyle konuşur</small></div><button id="asX" aria-label="Kapat">×</button></header>
+<div id="asL"></div>
+<div class="asq" id="asQ"></div>
+<form id="asF"><textarea id="asI" placeholder="Örn: 45 dk içinde başlayan maçlarda en yüksek korner beklenen 3 maç" rows="1"></textarea><button id="asS" aria-label="Gönder">➤</button></form></aside>
+<script>
+{
+const $a=s=>document.querySelector(s),TZa='Europe/Istanbul',MODEL='claude-sonnet-5-5';
+const eA=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=x=>x==null?null:Math.round(x*100)/100,yz=x=>x==null?null:Math.round(x*1000)/10;
+const saatTR=t=>new Date(t).toLocaleString('tr-TR',{timeZone:TZa,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const MM=()=>(typeof D!=='undefined'&&D.matches)||[];
+const valKor=(m,b)=>{const V=(D.val&&D.val.korner)||[],ad=(m.sm&&m.sm.ad)||[m.ev,m.dep];return V.find(x=>x.barem===b&&x.ev===ad[0]&&x.dep===ad[1])};
+const korE=m=>{const v=valKor(m,'9.5');if(v)return v.e;const k=m.kor;return k&&k.tipv?k.tipv[0]:(k&&k.lig?k.lig[0]:null)};
+const glVar=m=>{const ad=(m.sm&&m.sm.ad)||[m.ev,m.dep];return ((D.gl&&D.gl.liste)||[]).concat((D.gl&&D.gl.yarin)||[]).filter(c=>c.ev===ad[0]&&c.dep===ad[1]).map(c=>c.s)};
+function ozetM(m){const now=Date.now(),dk=Math.round((new Date(m.start)-now)/6e4),o=m.idd||{},s=m.sm||{},v95=valKor(m,'9.5');
+ return {id:m.id,saat:saatTR(m.start),baslamaya_dk:dk,lig:m.lig,ev:m.ev,dep:m.dep,
+  korner_beklenen:korE(m)!=null?r2(korE(m)):null,korner_9_5_ust_model:v95?yz(v95.p):(s.kor?yz(s.kor['9.5']):null),korner_9_5_ust_iddaa_oran:v95?v95.o_ust:(m.ikor&&m.ikor['9.5']?m.ikor['9.5'][1]:null),
+  model:{ms1:yz(s.ms&&s.ms[0]),msx:yz(s.ms&&s.ms[1]),ms2:yz(s.ms&&s.ms[2]),ust25:yz(s.ust&&s.ust['2.5']),kg_var:yz(s.kg)},
+  iddaa:{ms1:o['1']||o.MS1||null,msx:o.X||o.MSX||null,ms2:o['2']||o.MS2||null,ust25:o.O25||o['2.5Ü']||null,kg_var:o.KGV||null},
+  gunun_listesinde:glVar(m)}}
+const TOOLS=[
+ {name:'maclari_bul',description:"Programdaki futbol maçlarını filtreler ve sıralar. Başlamamış maçlar için baslamaya_dk pozitiftir. Her maçta id (link için), saat (TR), lig, takımlar, beklenen toplam korner, korner 9.5 Üst model yüzdesi ve iddaa oranı, model olasılıkları (yüzde) ve iddaa oranları, Günün listesindeki seçimleri döner.",
+  inputSchema:{type:'object',properties:{min_dk:{type:'number',description:'en erken başlama, şu andan dakika (varsayılan 0)'},max_dk:{type:'number',description:'en geç başlama, şu andan dakika (varsayılan 2880)'},lig:{type:'string',description:'lig adında geçen metin'},takim:{type:'string',description:'takım adında geçen metin'},sirala:{type:'string',enum:['saat','korner','ust25','kg','ms1','ms2'],description:'sıralama ölçütü (büyükten küçüğe; saat yakından uzağa)'},adet:{type:'number',description:'en fazla kaç maç (varsayılan 10, en fazla 40)'}}},
+  execute:(a={})=>{const now=Date.now(),mn=a.min_dk??0,mx=a.max_dk??2880,L=(a.lig||'').toLocaleLowerCase('tr'),T=(a.takim||'').toLocaleLowerCase('tr');
+   let R=MM().map(ozetM).filter(x=>x.baslamaya_dk>=mn&&x.baslamaya_dk<=mx&&(!L||x.lig.toLocaleLowerCase('tr').includes(L))&&(!T||(x.ev+' '+x.dep).toLocaleLowerCase('tr').includes(T)));
+   const k={korner:x=>x.korner_beklenen??-1,ust25:x=>x.model.ust25??-1,kg:x=>x.model.kg_var??-1,ms1:x=>x.model.ms1??-1,ms2:x=>x.model.ms2??-1}[a.sirala];
+   R.sort(k?(p,q)=>k(q)-k(p):(p,q)=>p.baslamaya_dk-q.baslamaya_dk);return {simdi:saatTR(now),toplam:R.length,maclar:R.slice(0,Math.min(40,a.adet||10))}}},
+ {name:'mac_detay',description:'Tek maçın ayrıntısı: oranlar, model olasılıkları (gol, KG, korner ve kart baremleri), korner geçmişi (son 5 maç kornerleri), öneriler, sakat/eksik sayısı.',inputSchema:{type:'object',properties:{id:{type:['string','number']}},required:['id']},
+  execute:({id})=>{const m=MM().find(x=>String(x.id)===String(id));if(!m)return {hata:'maç yok'};const k=m.kor||{};
+   return {...ozetM(m),model_korner_baremleri:m.sm&&m.sm.kor,model_kart:m.sm&&m.sm.kart,model_gol:m.sm&&m.sm.ust,korner_gecmis:{ev:k.ev,dep:k.dep,lig_ort:k.lig,yorum:k.fav||k.tip},iddaa_korner:m.ikor,iddaa_tum:m.idd,
+    oneriler:(typeof recs==='function'?recs(m):m.recs||[]).slice(0,8).map(r=>({secim:r.s,olasilik:yz(r.p),oran:r.o})),eksik_oyuncu:(m.inj||[]).length}}},
+ {name:'gunun_listesi',description:"Programın tek karar listesi (sabah 10:30'da dondurulur): seçimler, oranlar, sonuçlar, uyarılar, yarının ön listesi ve liste karnesi.",inputSchema:{type:'object',properties:{}},
+  execute:()=>{const G=D.gl||{};const f=c=>({saat:saatTR(c.t),ev:c.ev,dep:c.dep,lig:c.lig,secim:c.s,oran:c.o0,model:yz(c.p0),sonuc:c.w==null?null:(c.w?'tuttu':'yattı'),skor:c.skor,uyari:c.uyari});
+   const A=Object.values(G.arsiv||{}).flat().concat(G.liste||[]).filter(c=>c.w!=null);return {donduruldu:G.dondu&&saatTR(G.dondu),liste:(G.liste||[]).map(f),yarin_on_liste:(G.yarin||[]).map(f),karne:{secim:A.length,tutan:A.filter(c=>c.w).length}}}},
+ {name:'value',description:'Value sekmesi verisi: korner (8.5/9.5/10.5) model ve iddaa oranları, 2.5 Üst 1.60+ ve KG Var 1.60+ izleme listeleri. model_x_oran 1.00 üstü = model fiyatı iddaadan değerli buluyor (kanıtlanmış avantaj değil).',inputSchema:{type:'object',properties:{pazar:{type:'string',enum:['korner','ust25','kg']},barem:{type:'string',enum:['8.5','9.5','10.5']},adet:{type:'number'}},required:['pazar']},
+  execute:({pazar,barem='9.5',adet=10})=>{const V=D.val||{},now=new Date().toISOString();
+   if(pazar==='korner')return (V.korner||[]).filter(x=>x.barem===barem&&x.t>now).sort((a,b)=>b.p-a.p).slice(0,adet).map(x=>({saat:saatTR(x.t),ev:x.ev,dep:x.dep,lig:x.lig,beklenen:x.e,model_ust:yz(x.p),iddaa_ust:yz(x.p_iddaa),oran_ust:x.o_ust,oran_alt:x.o_alt,model_x_oran_ust:x.deger_ust,model_x_oran_alt:x.deger_alt}));
+   if(pazar==='ust25')return (V.ust25||[]).filter(x=>x.t>now).slice(0,adet).map(x=>({saat:saatTR(x.t),ev:x.ev,dep:x.dep,lig:x.lig,oran:x.o,model:yz(x.p_model),piyasa:yz(x.p_piyasa),etiket:x.etiket}));
+   return (V.kg||[]).filter(x=>x.t>now).slice(0,adet).map(x=>({saat:saatTR(x.t),ev:x.ev,dep:x.dep,lig:x.lig,oran:x.o,piyasa:yz(x.p_piyasa)}))}},
+ {name:'karne',description:'Programın kural karnesi (son 7 gün MS favori, 2.5 Üst, Korner 8.5 Üst tutma oranları) ve Value çalışmasının ana bulguları.',inputSchema:{type:'object',properties:{}},
+  execute:()=>{let kk=null;try{kk=typeof kuralKarne==='function'?kuralKarne():null}catch(e){};return {kural_karnesi:kk,calisma_bulgulari:(D.val&&D.val.calisma&&D.val.calisma.ozet)||[]}}},
+ {name:'basketbol',description:'Basketbol (NBA/EuroLeague) maçları ve günün basketbol seçimleri (iddaa en olası çizgi).',inputSchema:{type:'object',properties:{}},
+  execute:()=>((D.bask&&D.bask.games)||[]).filter(g=>g.t&&new Date(g.t)>Date.now()-3*36e5).slice(0,20).map(g=>({saat:saatTR(g.t),lig:g.lig,ev:g.ev,dep:g.dep,secim:g.secim&&{secim:g.secim.s,oran:g.secim.o}}))}];
+const SYS=()=>`Sen "Oran Analiz" programının içindeki asistansın; kullanıcı Türk, iddaa oynuyor. Türkçe, kısa ve net yaz. Şu an: ${saatTR(Date.now())} (TR saati).
+Program: Özet (Günün listesi = tek karar listesi, sabah 10:30'da dondurulur; kupon yapıcı ve Rolling yalnız bu listeden kurar), Maçlar, Öneriler (inceleme), Karne, Basket, Sim, Rolling (sıralı tekliler, sıradaki maç öncekinin bitişinden sonra başlar), Value (korner/2.5 Üst/KG izleme), Canlı.
+Bilgiyi yalnız araçlardan al; sayı uydurma. Bir maçtan söz ettiğinde id'si varsa mutlaka [[m:ID]] yaz (kullanıcı tıklayıp maça gider), ör. "[[m:123]] · beklenen korner 11.2". Liste istenirse numaralı ver.
+Dürüst ol: iddaa ~%17 pay alır; araştırmada iddaa'yı sürekli yenen bir kural bulunmadı. "Banko", "kesin" deme. Model olasılığı ile iddaa oranını yan yana ver; başa baş = 1/oran.
+Kısa sorulara 2-6 satırla cevap ver. Markdown başlık kullanma; **kalın** kullanabilirsin.`;
+window.ASISTAN={TOOLS,ozetM};let H=[],mesgul=false,abort=null;
+const L=$a('#asL');
+function mdl(t){let s=eA(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ s=s.replace(/\[\[m:([^\]]+)\]\]/g,(_,id)=>{const m=MM().find(x=>String(x.id)===String(id));return m?`<button class="asc" data-mid="${eA(id)}">⚽ ${eA(m.ev)} – ${eA(m.dep)} · ${eA(saatTR(m.start).split(' ').pop())}</button>`:''});return s}
+function ekle(rol,txt){const d=document.createElement('div');d.className='asm '+rol;if(rol==='a')d.innerHTML=mdl(txt);else d.textContent=txt;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+L.addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;const m=MM().find(x=>String(x.id)===b.dataset.mid);if(m&&typeof openMatch==='function'){if(innerWidth<1100)kapat();openMatch(m)}});
+let SAMPLE=null;
+const anahtar=()=>{try{return localStorage.getItem('oa_api')||''}catch(e){return ''}};
+function ayarGoster(){const ex=$a('#asK');if(ex)ex.remove();if(SAMPLE||anahtar())return;const d=document.createElement('div');d.id='asK';d.className='ask';
+ d.innerHTML=`Asistan iki yoldan çalışır:<br>• <b>Claude içindeki sürümde</b> (claude.ai bağlantısı) hiçbir ayar gerekmez, Claude aboneliğinle çalışır.<br>• <b>Bu sayfada</b> kendi Anthropic API anahtarınla çalışır (console.anthropic.com → API Keys; kullanım başına ücret, soru başı yaklaşık 1-3 kuruş). Anahtar yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez; sadece Anthropic'e istek yaparken kullanılır.<input id="asKi" type="password" placeholder="sk-ant-..." autocomplete="off"><button id="asKb">Kaydet</button>`;
+ L.prepend(d);$a('#asKb').onclick=()=>{const v=$a('#asKi').value.trim();if(!/^sk-ant-/.test(v)){$a('#asKi').placeholder='sk-ant- ile başlamalı';return}try{localStorage.setItem('oa_api',v)}catch(e){}d.remove();ekle('s','Anahtar kaydedildi. Soru sorabilirsin.')}}
+async function apiTur(msgs,canli){const tools=TOOLS.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema}));let M=msgs.map(x=>({role:x.role,content:x.content}));
+ for(let i=0;i<6;i++){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:abort.signal,headers:{'content-type':'application/json','x-api-key':anahtar(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:MODEL,max_tokens:1500,system:SYS(),tools,messages:M})});
+  const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const txt=j.content.filter(c=>c.type==='text').map(c=>c.text).join('');if(txt)canli(txt);
+  const tu=j.content.filter(c=>c.type==='tool_use');if(!tu.length||j.stop_reason!=='tool_use')return txt;
+  M.push({role:'assistant',content:j.content});M.push({role:'user',content:tu.map(t=>{let o;try{const f=TOOLS.find(x=>x.name===t.name);o=f?f.execute(t.input||{}):{hata:'araç yok'}}catch(e){o={hata:String(e.message||e)}}return {type:'tool_result',tool_use_id:t.id,content:JSON.stringify(o).slice(0,30000)}})})}
+ return 'Araç çağrısı sınırına ulaşıldı.'}
+async function sor(q){if(mesgul||!q.trim())return;if(!SAMPLE&&!anahtar()){ayarGoster();return}
+ mesgul=true;$a('#asS').disabled=true;ekle('u',q);H.push({role:'user',content:q});const d=ekle('a','…');abort=new AbortController();
+ const canli=t=>{d.innerHTML=mdl(t);L.scrollTop=L.scrollHeight};
+ try{let txt;
+  if(SAMPLE){const msgs=H.map((x,i)=>i===0?{role:'user',content:SYS()+'\n\n---\n'+x.content}:x);const r=await SAMPLE(msgs,{tools:TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.inputSchema,execute:async a=>t.execute(a||{})})),model:MODEL,modelTier:'default',cache:false,signal:abort.signal,onText:({text})=>canli(text)});txt=r.text}
+  else txt=await apiTur(H,canli);
+  canli(txt||'(boş cevap)');H.push({role:'assistant',content:txt||''});if(H.length>16)H=H.slice(-16)}
+ catch(e){d.className='asm s';d.textContent='Cevap alınamadı: '+(e.message||e.code||e)+(String(e.message||'').match(/auth|key|401/i)?' (API anahtarını kontrol et)':'');H.pop()}
+ mesgul=false;$a('#asS').disabled=false}
+const ac=()=>{$a('#asP').classList.add('on');document.body.classList.add('as-acik');if(!L.children.length||(L.children.length===1&&$a('#asK')))ekle('s','Programın verisini kullanarak cevaplarım. Maç adlarına tıklayınca maçın içine gidersin.');setTimeout(()=>$a('#asI').focus(),50)};
+const kapat=()=>{$a('#asP').classList.remove('on');document.body.classList.remove('as-acik')};
+$a('#asBtn').onclick=()=>$a('#asP').classList.contains('on')?kapat():ac();$a('#asX').onclick=kapat;
+$a('#asF').addEventListener('submit',e=>{e.preventDefault();const v=$a('#asI').value;$a('#asI').value='';sor(v)});
+$a('#asI').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$a('#asF').requestSubmit()}});
+(async()=>{try{SAMPLE=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SAMPLE=null}ayarGoster()})();
+['45 dk içinde başlayan maçlarda en yüksek korner beklenen 3 maç','Günün listesinde neler var, kaçı tuttu?','Bu gece en olası 2.5 Üst maçlar hangileri?','Value sekmesinde model×oran en iyi korner maçları'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>sor(q);$a('#asQ').appendChild(b)});
+}
+</script>
+</body>
 </html>

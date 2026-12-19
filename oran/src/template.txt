@@ -469,6 +469,12 @@ h2{letter-spacing:.01em}
  .grab{display:none}
  .m:hover,.ol:hover,.sm-c:hover,article.bk:hover{border-color:#3d8bfd66!important}
 }
+.gl .gl-r{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.gl-t{font-size:11px;color:var(--dim);display:flex;flex-direction:column;align-items:center;min-width:40px}.gl-t b{font:700 15px var(--cond);color:var(--light)}
+.gl-m{min-width:0}.gl-m b{display:block;font-size:15px}.gl-m small{display:block;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gl-m .gl-u{color:#ffb36b;white-space:normal}
+.gl-o{text-align:right}.gl-o b{font:700 20px var(--cond);color:var(--amber,#ffb020);display:block}.gl-o small{font-size:11px;color:var(--dim)}
+.gl-d{display:block;font:700 12px var(--cond);margin-top:2px;color:var(--dim)}.gl-d.ok{color:#22c55e}.gl-d.no{color:#ef4444}.gl-ok{background:rgba(34,197,94,.06)}.gl-no{background:rgba(239,68,68,.05)}
+.gl-k{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}.gl-k b{font:700 17px var(--cond);color:var(--light)}
 </style>
 </head>
 <body>
@@ -538,7 +544,7 @@ const spOf=x=>{const S=x&&x.m&&x.m.sm;if(!S||!x.r)return null;const s=x.r.s;let 
 // Tek karar listesi: "ne oynamalı" = Özet'teki kural seçimleri (fbGunSecim). Öneriler analiz içindir; listede olanlar işaretlenir.
 let OZS=null,OZS_T=0;
 function ozSet(){if(OZS&&Date.now()-OZS_T<6e4)return OZS;const L=simLg;let G=[];try{simLg='Tümü';G=fbGunSecim()}catch(e){G=[]}finally{simLg=L}
- OZS={k:new Set(G.map(g=>g.ev+'|'+g.dep+'|'+g.s)),n:G.filter(g=>dayKey(g.t)===today).length};OZS_T=Date.now();return OZS}
+ if(GL().length)G=GL();OZS={k:new Set(G.map(g=>g.ev+'|'+g.dep+'|'+g.s)),n:G.filter(g=>dayKey(g.t)===today).length};OZS_T=Date.now();return OZS}
 const ozTag=x=>{try{const S=x&&x.m&&x.m.sm,ad=S&&S.ad?S.ad:[x.m.ev,x.m.dep];return ozSet().k.has(ad[0]+'|'+ad[1]+'|'+x.r.s)?'<span class="tag" style="background:#22c55e;color:#06210f">ÖZET LİSTESİNDE ✓</span>':''}catch(e){return ''}};
 function ozBanner(){const o=ozSet();return `<div class="btbox" style="margin-bottom:10px"><b>Ne oynamalı: tek liste Özet'te</b><p style="font-size:12.5px">Oynanacak seçimlerin tek listesi Özet'teki kural seçimleri (bugün ${o.n}). Buradaki öneriler analiz ve açıklama içindir. Özet listesinde de olanlar <b style="color:#22c55e">✓</b> ile, simülasyonun onaylamadıkları "SİM ONAYLAMIYOR" ile işaretli.</p><button data-gooz="1" style="margin-top:8px;background:var(--acc);color:#fff;border:none;border-radius:10px;padding:7px 12px;font:600 13px var(--body);cursor:pointer">Özet'e git ›</button></div>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-gooz]')){const t=document.querySelector('.tab[data-v="vOzet"]');if(t)t.click()}});
@@ -955,15 +961,23 @@ function gauge(v,renk){const r=36,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(1,v))
 function heroHtml(G,KK,BM){const tum=KK?[...KK.G.ms,...KK.G.u25,...KK.G.kor]:[],tr=tum.length?tum.reduce((a,b)=>a+b,0)/tum.length:null;
  const s=L=>L&&L.length?`${L.reduce((a,b)=>a+b,0)}/${L.length}`:'–';
  return `<div class="hero"><h2>Son 7 gün · kural seçimleri</h2><div class="big">${tr!=null?gauge(tr,tr>=.7?'#22c55e':tr>=.6?'#3d8bfd':'#ff5b52'):''}<div><b>${tum.length?tum.reduce((a,b)=>a+b,0)+'/'+tum.length:'–'}</b><small>tutan seçim · başa baş için iddaa oranında ~%60–65 gerekir</small></div></div>
- <div class="pills"><span>MS favori<b>${s(KK&&KK.G.ms)}</b></span><span>2.5 Üst<b>${s(KK&&KK.G.u25)}</b></span><span>Korner 8.5<b>${s(KK&&KK.G.kor)}</b></span><span>30 saatte<b>${BM.length} maç</b></span><span>Kurala uyan<b>${G.length}</b></span></div></div>`}
+ <div class="pills"><span>MS favori<b>${s(KK&&KK.G.ms)}</b></span><span>2.5 Üst<b>${s(KK&&KK.G.u25)}</b></span><span>Korner 8.5<b>${s(KK&&KK.G.kor)}</b></span><span>30 saatte<b>${BM.length} maç</b></span><span>Günün listesi<b>${G.length}</b></span></div></div>`}
+const GL=()=>(D.gl&&D.gl.liste)||[],glKey=(ev,dep,s)=>ev+'|'+dep+'|'+s;
+function glSet(){return new Set(GL().map(c=>glKey(c.ev,c.dep,c.s)))}
+function glKarne(){const A=Object.values((D.gl&&D.gl.arsiv)||{}).flat().concat(GL()).filter(c=>c.w!=null);if(!A.length)return '';const n=A.length,w=A.reduce((a,c)=>a+c.w,0),r=A.reduce((a,c)=>a+(c.w?c.o0-1:-1),0),oo=A.reduce((a,c)=>a+c.o0,0)/n;
+ return `<div class="gl-k"><span>Liste karnesi</span><b>${w}/${n} · %${Math.round(100*w/n)}</b><span>ort. oran ${oo.toFixed(2)} · tekli getiri ${r>=0?'+':''}${Math.round(100*r/n)}%</span></div>`}
+function glHtml(){const G=D.gl;if(!G||!G.liste)return '';const L=G.liste,saat=x=>new Date(x).toLocaleTimeString('tr-TR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}),gn=x=>new Date(x).toLocaleDateString('tr-TR',{timeZone:TZ,weekday:'short'}),now=new Date().toISOString();
+ const sat=c=>{const bit=c.w!=null,bas=c.t<=now;const du=bit?`<span class="gl-d ${c.w?'ok':'no'}">${c.w?'✓':'✗'}${c.skor?' '+esc(c.skor):''}</span>`:bas?'<span class="gl-d">oynanıyor</span>':'';
+  return `<div class="gl-r${bit?(c.w?' gl-ok':' gl-no'):''}"><span class="gl-t">${gn(c.t)}<b>${saat(c.t)}</b></span><span class="lg2">${crest(c.ev)}${crest(c.dep)}</span><div class="gl-m"><b>${esc(c.s)}</b><small>${esc(c.ev)} – ${esc(c.dep)} · ${esc(c.lig||'')}</small>${c.uyari&&!bas?`<small class="gl-u">⚠ ${esc(c.uyari)}</small>`:''}</div><div class="gl-o"><b>${f2(c.o0)}</b><small>${c.spor==='bk'?'iddaa en olası':'model %'+Math.round(c.p0*100)}</small>${du}</div></div>`};
+ return `<div class="slip gl"><h3>Günün listesi<small>${L.length} seçim · ${saat(G.dondu)}'da donduruldu</small></h3>${L.length?L.map(sat).join(''):'<p class="sm-note" style="margin:0 14px 12px">Bugün kurala uyan seçim çıkmadı. Zorla seçim üretmiyoruz.</p>'}
+ ${glKarne()}<p class="sm-note" style="margin:0 14px 12px">Programın tek karar listesi. Her sabah 10:30'dan sonra bir kez kurulur ve gün boyu değişmez; sonraki güncellemeler yalnız uyarı ekler. Kurallar: MS favori, 2.5 Üst, Korner 8.5 Üst (iddaa korner bahsini açtıysa) için simülasyon %67+; basketbolda iddaa'nın en olası çizgisi. Oran en az 1.20, en fazla 10 seçim; sıralama karneyle düzeltilmiş ihtimal × oran (iddaa payından en az kaybettiren üstte). Kupon yapıcı ve Rolling yalnız bu listeden kurar.</p></div>`}
 function renderOzet(){const el=$('#vOzet');if(!el)return;const now=new Date().toISOString(),bit=new Date(Date.now()+30*36e5).toISOString();
  let G=[];try{G=fbGunSecim().filter(x=>x.t<bit)}catch(e){}const KK=kuralKarne(),BM=bugunMaclar();
  const tum=KK?[...KK.G.ms,...KK.G.u25,...KK.G.kor]:[],tr=tum.length?tum.reduce((a,b)=>a+b,0)/tum.length:null;
  let h=`<header class="ozh"><div class="wrap"><h1>Oran Analiz</h1><span>${new Date().toLocaleDateString('tr-TR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'})}</span></div></header><main class="wrap" style="padding-bottom:110px">
- ${heroHtml(G,KK,BM)}`;
- h+=kyHtml()+kkHtml()+hrHtml();
+ ${heroHtml(GL().length?GL():G,KK,BM)}`;
+ h+=glHtml()+kyHtml()+kkHtml()+hrHtml();
  const top=[...G].filter(x=>x.o>=1.2).sort((a,b)=>b.r-a.r||b.p-a.p).slice(0,8);
- h+=top.length?`<div class="slip"><h3>En güçlü seçimler<small>önümüzdeki 30 saat</small></h3>${top.map(slipLeg).join('')}</div>`:'<div class="empty"><b>Önümüzdeki 30 saatte kurala uyan seçim yok</b></div>';
  if(KK){const s=L=>L.length?`${L.reduce((a,b)=>a+b,0)}/${L.length} · %${Math.round(100*L.reduce((a,b)=>a+b,0)/L.length)}`:'–';
   h+=`<h2>Kural karnesi · son 7 gün</h2><div class="tt"><div class="tr" style="grid-template-columns:1fr auto"><span>MS favori %65+</span><span class="n">${s(KK.G.ms)}</span></div><div class="tr" style="grid-template-columns:1fr auto"><span>2.5 Üst %65+</span><span class="n">${s(KK.G.u25)}</span></div><div class="tr" style="grid-template-columns:1fr auto"><span>Korner 8.5 Üst %65+</span><span class="n">${s(KK.G.kor)}</span></div></div>`+gunChart(KK.gun)}
  if(BM.length)h+=`<h2>Maçlar · önümüzdeki 30 saat</h2><div class="slip">${BM.slice(0,40).map(m=>`<div class="mr" data-oz="${esc(m.lig)}"><span class="t">${esc(m.tr_saat||'')}</span><div class="n"><div>${crest(m.ev)}${esc(m.ev)}</div><div>${crest(m.dep)}${esc(m.dep)}</div></div><div><div class="mb"><i style="width:${m.ms[0]*100}%"></i><i style="width:${m.ms[1]*100}%"></i><i style="width:${m.ms[2]*100}%"></i></div><small>${Math.round(m.ms[0]*100)} · ${Math.round(m.ms[1]*100)} · ${Math.round(m.ms[2]*100)}</small></div></div>`).join('')}</div>`;
@@ -1032,6 +1046,7 @@ function kyAday(){const now=new Date().toISOString();const S=D.sim&&D.sim.maclar
    add('MS+Alt/Üst',fs+' + 1.5 Üst',p15,Math.min(.95,p15*k),M['1.5']&&M['1.5'][fi?5:3]);add('MS+Alt/Üst',fs+' + 4.5 Alt',p45,Math.min(.95,p45*k*.96),M['4.5']&&M['4.5'][fi?2:0])}});
  if(KY.pz.includes('Basket'))((D.bask&&D.bask.games)||[]).forEach((g,gi)=>{const x=g.secim,t=g.t;if(!x||!x.o||!t||t<=bas||t>bit||t<=now)return;if(x.o<1.15||x.o>3.5)return;const q=.70; /* 272 NBA maçlık testte bu kuralın tutma oranı %71 */
   C.push({ix:C.length,mi:'bk'+gi,ev:g.ev,dep:g.dep,lig:g.lig,t,s:x.s,pz:'Basket',p:x.pm,q,o:x.o,real:true,zay:null,r:q,ev_:q*x.o,hr:null})});
+ if(GL().length){const K=glSet();return C.filter(c=>K.has(glKey(c.ev,c.dep,c.s))).map((c,i)=>({...c,ix:i}))}
  return C}
 function kyKur(){const C=kyAday(),T=KY.hedef,lo=Math.log(T*.92),hi=Math.log(T*1.12),B=0.02,NB=Math.ceil(hi/B)+1;
  // durum: k maç, log-oran kovası -> en iyi 4 kombinasyon (farklı maçlar)
@@ -1604,7 +1619,7 @@ function bsimRender(el){const S=D.bsim,K=(S&&S.karne&&S.karne.pazar)||{},pc=p=>M
   let t='';if(eu)t+=row(`${ev} ${eu} Üst`,m.evs[eu],L+' Takım %70 üst');if(ea)t+=row(`${ev} ${ea} Alt`,1-m.evs[ea],L+' Takım %70 alt');if(du)t+=row(`${dp} ${du} Üst`,m.deps[du],L+' Takım %70 üst');if(da)t+=row(`${dp} ${da} Alt`,1-m.deps[da],L+' Takım %70 alt');
   let i='';if(iu)i+=row(`İY ${iu} Üst`,m.iy[iu],L+' İY toplam %70 üst');if(ia)i+=row(`İY ${ia} Alt`,1-m.iy[ia],L+' İY toplam %70 alt');var bT=t,bI=i}
   const lad=(d,f)=>Object.keys(d).sort((a,b)=>a-b).map(k=>`<div class="sm-r"><span>${f(k)}</span><b>%${pc(d[k])}</b><i>%${pc(1-d[k])}</i></div>`).join('');
-  const eb=cur.best;h+=`<article class="sm-c">${eb?`<div class="sm-best">En güvenli: <b>${eb[0]}</b> · güven ${pc(eb[1])}</div>`:''}<div class="sm-h"><span>${L} · ${new Date(m.t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>
+  const eb=cur.best;h+=`<article class="sm-c"><div class="sm-h"><span>${L} · ${new Date(m.t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>
   <div class="sm-tt"><div>${crest(m.ev)}${esc(m.ev)}</div><div>${crest(m.dep)}${esc(m.dep)}</div></div>
   <div class="sm-sc">${Math.round(m.e[0])} – ${Math.round(m.e[1])}<small>beklenen skor · toplam ${(m.e[0]+m.e[1]).toFixed(1)} · fark ${(m.e[0]-m.e[1]>0?'+':'')}${(m.e[0]-m.e[1]).toFixed(1)} · ${ev} kazanır %${pc(m.ms)}</small><small>ilk yarı ${Math.round(m.e1[0])} – ${Math.round(m.e1[1])}</small></div>
   <div class="sm-g"><h4>${IR?'iddaa baremleri — maç, handikap, toplam':'%70 sınırları — toplam, handikap'}</h4>${g}</div>${bT?`<div class="sm-g"><h4>Takım sayıları${IR?' (iddaa baremi)':''}</h4>${bT}</div>`:''}${bI?`<div class="sm-g"><h4>İlk yarı${IR?' (iddaa baremi)':''}</h4>${bI}</div>`:''}${IR?`<div class="sm-note" style="margin:4px 0 0">Baremler iddaa.com bülteninden (${m.idd.ts?new Date(m.idd.ts).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}):'–'}). Yüzde: modelin o baremde olasılığı; her baremde modelin daha olası bulduğu taraf gösterilir.</div>`:'<div class="sm-note" style="margin:4px 0 0">Bu maç için iddaa bülteni henüz yok; baremler modelin kendi %70 sınırları.</div>'}
@@ -1708,7 +1723,7 @@ function simRender(){const el=$('#vSim');if(!el)return;if(simSpor==='bk'){bsimRe
  const M=(S&&S.maclar||[]).filter(m=>simLg==='Tümü'||m.lig===simLg).sort((a,b)=>a.t&&b.t?a.t.localeCompare(b.t):((new Date(a.tarih)-new Date(b.tarih))||String(a.saat||'').localeCompare(String(b.saat||''))));
  const ligs=['Tümü',...new Set((S&&S.maclar||[]).map(m=>m.lig))];
  let h=`<header class="bk-top"><div class="wrap"><div class="brand"><h1>Simülasyon</h1><span>${S&&S.t?'güncellendi '+new Date(S.t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'veri yok'}</span></div>
- <div class="ligs" style="margin-top:12px">${ligs.map(l=>`<button class="lig" data-sml="${l}" aria-pressed="${simLg===l}">${l}</button>`).join('')}</div></div></header><main class="wrap" style="padding-bottom:110px">${sporSeg()}<p class="sm-note" style="margin:8px 2px">Maçlar oynanırken canlı istatistik ve öneriler için <a href="https://baransaltan.github.io/analizlab/canli.html">Canlı sayfa</a> (bildirim kurulumu Canlı sekmesinde).</p>${fbGunHtml()}
+ <div class="ligs" style="margin-top:12px">${ligs.map(l=>`<button class="lig" data-sml="${l}" aria-pressed="${simLg===l}">${l}</button>`).join('')}</div></div></header><main class="wrap" style="padding-bottom:110px">${sporSeg()}<p class="sm-note" style="margin:8px 2px">Maçlar oynanırken canlı istatistik ve öneriler için <a href="https://baransaltan.github.io/analizlab/canli.html">Canlı sayfa</a> (bildirim kurulumu Canlı sekmesinde).</p><div class="slip" style="padding:12px 14px">Seçimler artık tek yerde: <b>Özet › Günün listesi</b>. Sim ekranı maçı incelemek için; buradaki yüzdeler öneri değil.</div>
  <p class="sm-note">Her maç 20.000 kez simüle edilir. Gol beklentisi iki kaynağın birleşimidir: piyasa oranlarından çıkarılan beklenti (%90) ve takımların gol/xG istatistikleri (%10); 2 sezonluk testte bu birleşim ikisinden de isabetli çıktı. Korner ve kart yalnızca istatistikten gelir. Yüzde = simülasyonda gerçekleşme sıklığı, yanındaki sayı = adil oran (iddaa bundan yüksek veriyorsa model açısından değerli). Yeşil = güven 70+. <b>Güven</b>: simülasyon ihtimalinin, geçmiş iki sezonda bu pazar, lig ve maç tipinde gerçekte ne kadar tuttuğuna göre düzeltilmiş hali (güven 80 ≈ 10 seçimden 8'i tuttu).</p>
  <div class="seg"><button aria-pressed="${!simOnly70}" data-sm70="0">Tüm baremler</button><button aria-pressed="${simOnly70}" data-sm70="1">Sadece %70+</button></div>`;
  if(!M.length)h+=`<p class="sm-note">Önümüzdeki günler için simüle edilecek maç yok. Fikstür her gün 09:20 ve 16:20'de yenilenir.</p>`;
@@ -1721,7 +1736,7 @@ function simRender(){const el=$('#vSim');if(!el)return;if(simSpor==='bk'){bsimRe
   const iyms=Object.entries(m.iyms).sort((a,b)=>b[1]-a[1]).slice(0,3);
   let kc='';if(m.korner&&m.nes&&m.nes.kor){const ke=m.korner.e[0]+m.korner.e[1];for(const b of ['8.5','9.5','10.5','11.5'])if(m.nes.kor[b])kc+=two('Korner',b,m.korner.ust[b],'Korner '+b,ke,2);}
   let kt='';
-  const eb=cur.best,hk=window.__SV.push([m.l,m.ev,m.dep])-1,hs=[0,1,2,3,4,5].map(x=>`<option value="${x}">${x}</option>`).join('');h+=`<article class="sm-c">${eb?`<div class="sm-best">En güvenli: <b>${eb[0]}</b> · güven ${pc(eb[1])}</div>`:''}<div class="sm-h"><span>${m.lig} · ${new Date((m.tr_tarih||m.tarih)+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',weekday:'short'})} ${m.tr_saat||m.saat||''}</span></div>
+  const eb=cur.best,hk=window.__SV.push([m.l,m.ev,m.dep])-1,hs=[0,1,2,3,4,5].map(x=>`<option value="${x}">${x}</option>`).join('');h+=`<article class="sm-c"><div class="sm-h"><span>${m.lig} · ${new Date((m.tr_tarih||m.tarih)+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',weekday:'short'})} ${m.tr_saat||m.saat||''}</span></div>
   <div class="sb"><div class="t">${crest(m.ev)}<span class="nm">${esc(m.ev)}</span></div><div class="mid"><b>${m.l[0].toFixed(1)} : ${m.l[1].toFixed(1)}</b><small>beklenen gol</small></div><div class="t">${crest(m.dep)}<span class="nm">${esc(m.dep)}</span></div></div>
   <div class="sm-sc" style="font-size:0;margin-bottom:4px">${m.l[0].toFixed(1)} – ${m.l[1].toFixed(1)}<small>beklenen gol · en olası skor ${m.skor.slice(0,3).map(x=>`${x[0]} <i>%${pc(x[1])}</i>`).join(', ')}</small>${m.l_piy&&m.l_ist?`<small>istatistik ${m.l_ist[0].toFixed(1)}–${m.l_ist[1].toFixed(1)} · piyasa ${m.l_piy[0].toFixed(1)}–${m.l_piy[1].toFixed(1)}</small>`:''}
   ${m.korner?`<small>korner ${m.korner.e[0]} – ${m.korner.e[1]} (toplam ${(m.korner.e[0]+m.korner.e[1]).toFixed(1)})${m.kart?` · kart ${m.kart.e[0]} – ${m.kart.e[1]}`:''}</small>`:''}</div>
@@ -2247,7 +2262,7 @@ function ozetDecor(el) {
   var kids = Array.prototype.slice.call(main.children).filter(function (c) { return c !== hero && !c.classList.contains('btnl'); });
   var L = document.createElement('div'), R = document.createElement('div');
   L.className = 'ms-col ms-colL'; R.className = 'ms-col ms-colR';
-  var h = document.createElement('h2'); h.className = 'ms-only'; h.innerHTML = 'Kupon merkezi';
+  var h = document.createElement('h2'); h.className = 'ms-only'; h.innerHTML = 'Günün listesi ve kupon';
   L.appendChild(h);
   var sag = false;
   kids.forEach(function (c) {

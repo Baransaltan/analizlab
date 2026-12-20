@@ -1,5 +1,5 @@
 {
-"t": "2026-12-20T22:38Z",
+"t": "2026-12-20T23:51Z",
 "korner": [
 {
 "t": "2026-12-21T20:00Z",
@@ -9,11 +9,11 @@
 "barem": "8.5",
 "p": 0.685,
 "e": 10.2,
-"o_ust": 1.23,
-"o_alt": 2.56,
-"p_iddaa": 0.675,
-"deger_ust": 0.842,
-"deger_alt": 0.807
+"o_ust": 1.22,
+"o_alt": 2.59,
+"p_iddaa": 0.68,
+"deger_ust": 0.836,
+"deger_alt": 0.815
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -27,7 +27,7 @@
 "o_alt": 2.69,
 "p_iddaa": 0.692,
 "deger_ust": 0.819,
-"deger_alt": 0.853
+"deger_alt": 0.854
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -94,10 +94,10 @@
 "p": 0.563,
 "e": 10.2,
 "o_ust": 1.45,
-"o_alt": 1.94,
-"p_iddaa": 0.572,
-"deger_ust": 0.816,
-"deger_alt": 0.848
+"o_alt": 1.96,
+"p_iddaa": 0.575,
+"deger_ust": 0.817,
+"deger_alt": 0.856
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -121,11 +121,11 @@
 "barem": "9.5",
 "p": 0.491,
 "e": 9.7,
-"o_ust": 1.85,
-"o_alt": 1.5,
-"p_iddaa": 0.448,
-"deger_ust": 0.908,
-"deger_alt": 0.764
+"o_ust": 1.81,
+"o_alt": 1.53,
+"p_iddaa": 0.458,
+"deger_ust": 0.889,
+"deger_alt": 0.779
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -135,11 +135,11 @@
 "barem": "9.5",
 "p": 0.47,
 "e": 9.6,
-"o_ust": 1.76,
-"o_alt": 1.58,
-"p_iddaa": 0.473,
-"deger_ust": 0.828,
-"deger_alt": 0.837
+"o_ust": 1.69,
+"o_alt": 1.63,
+"p_iddaa": 0.491,
+"deger_ust": 0.794,
+"deger_alt": 0.864
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -161,13 +161,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.446,
+"p": 0.447,
 "e": 10.2,
 "o_ust": 1.77,
 "o_alt": 1.57,
 "p_iddaa": 0.47,
-"deger_ust": 0.789,
-"deger_alt": 0.87
+"deger_ust": 0.791,
+"deger_alt": 0.869
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -203,12 +203,12 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.359,
+"p": 0.358,
 "e": 9.6,
 "o_ust": 2.26,
 "o_alt": 1.31,
 "p_iddaa": 0.367,
-"deger_ust": 0.811,
+"deger_ust": 0.81,
 "deger_alt": 0.84
 }
 ],
@@ -245,16 +245,16 @@
 "ev": "Rio Ave",
 "dep": "Benfica",
 "lig": "Portekiz Liga",
-"o": 1.82,
-"p_piyasa": 0.469
+"o": 1.85,
+"p_piyasa": 0.462
 },
 {
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.9,
-"p_piyasa": 0.449
+"o": 1.93,
+"p_piyasa": 0.442
 }
 ],
 "atlanan": 0

@@ -1,34 +1,6 @@
 {
-"t": "2026-12-20T18:50Z",
+"t": "2026-12-20T20:21Z",
 "korner": [
-{
-"t": "2026-12-20T19:00Z",
-"ev": "PSV Eindhoven",
-"dep": "Zwolle",
-"lig": "Hollanda Eredivisie",
-"barem": "8.5",
-"p": 0.72,
-"e": 10.5,
-"o_ust": 1.12,
-"o_alt": 3.2,
-"p_iddaa": 0.741,
-"deger_ust": 0.806,
-"deger_alt": 0.897
-},
-{
-"t": "2026-12-20T19:45Z",
-"ev": "Atalanta",
-"dep": "Napoli",
-"lig": "İtalya Serie A",
-"barem": "8.5",
-"p": 0.701,
-"e": 10.7,
-"o_ust": 1.23,
-"o_alt": 2.55,
-"p_iddaa": 0.675,
-"deger_ust": 0.862,
-"deger_alt": 0.762
-},
 {
 "t": "2026-12-21T20:00Z",
 "ev": "Chelsea",
@@ -86,48 +58,6 @@
 "deger_alt": 0.694
 },
 {
-"t": "2026-12-20T20:00Z",
-"ev": "Castellon",
-"dep": "Granada",
-"lig": "İspanya La Liga 2",
-"barem": "8.5",
-"p": 0.615,
-"e": 9.4,
-"o_ust": 1.39,
-"o_alt": 2.06,
-"p_iddaa": 0.597,
-"deger_ust": 0.854,
-"deger_alt": 0.794
-},
-{
-"t": "2026-12-20T19:45Z",
-"ev": "Atalanta",
-"dep": "Napoli",
-"lig": "İtalya Serie A",
-"barem": "9.5",
-"p": 0.612,
-"e": 10.7,
-"o_ust": 1.46,
-"o_alt": 1.93,
-"p_iddaa": 0.569,
-"deger_ust": 0.893,
-"deger_alt": 0.75
-},
-{
-"t": "2026-12-20T19:00Z",
-"ev": "PSV Eindhoven",
-"dep": "Zwolle",
-"lig": "Hollanda Eredivisie",
-"barem": "9.5",
-"p": 0.61,
-"e": 10.5,
-"o_ust": 1.22,
-"o_alt": 2.58,
-"p_iddaa": 0.679,
-"deger_ust": 0.745,
-"deger_alt": 1.005
-},
-{
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
@@ -147,13 +77,13 @@
 "dep": "Guimaraes",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.599,
+"p": 0.596,
 "e": 9.6,
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.832,
-"deger_alt": 0.834
+"deger_ust": 0.828,
+"deger_alt": 0.841
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -198,20 +128,6 @@
 "deger_alt": 0.928
 },
 {
-"t": "2026-12-20T19:45Z",
-"ev": "Atalanta",
-"dep": "Napoli",
-"lig": "İtalya Serie A",
-"barem": "10.5",
-"p": 0.519,
-"e": 10.7,
-"o_ust": 1.77,
-"o_alt": 1.56,
-"p_iddaa": 0.468,
-"deger_ust": 0.919,
-"deger_alt": 0.75
-},
-{
 "t": "2026-12-21T17:00Z",
 "ev": "Trabzonspor",
 "dep": "Kocaelispor",
@@ -224,34 +140,6 @@
 "p_iddaa": 0.448,
 "deger_ust": 0.913,
 "deger_alt": 0.759
-},
-{
-"t": "2026-12-20T20:00Z",
-"ev": "Castellon",
-"dep": "Granada",
-"lig": "İspanya La Liga 2",
-"barem": "9.5",
-"p": 0.483,
-"e": 9.4,
-"o_ust": 1.72,
-"o_alt": 1.61,
-"p_iddaa": 0.483,
-"deger_ust": 0.831,
-"deger_alt": 0.832
-},
-{
-"t": "2026-12-20T19:00Z",
-"ev": "PSV Eindhoven",
-"dep": "Zwolle",
-"lig": "Hollanda Eredivisie",
-"barem": "10.5",
-"p": 0.479,
-"e": 10.5,
-"o_ust": 1.44,
-"o_alt": 1.98,
-"p_iddaa": 0.579,
-"deger_ust": 0.69,
-"deger_alt": 1.031
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -273,13 +161,13 @@
 "dep": "Guimaraes",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.469,
+"p": 0.466,
 "e": 9.6,
 "o_ust": 1.69,
 "o_alt": 1.64,
 "p_iddaa": 0.492,
-"deger_ust": 0.793,
-"deger_alt": 0.87
+"deger_ust": 0.788,
+"deger_alt": 0.875
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -329,13 +217,13 @@
 "dep": "Guimaraes",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.377,
+"p": 0.375,
 "e": 9.6,
 "o_ust": 2.14,
 "o_alt": 1.35,
 "p_iddaa": 0.387,
-"deger_ust": 0.806,
-"deger_alt": 0.841
+"deger_ust": 0.802,
+"deger_alt": 0.844
 },
 {
 "t": "2026-12-21T17:00Z",
@@ -364,20 +252,6 @@
 "p_iddaa": 0.367,
 "deger_ust": 0.811,
 "deger_alt": 0.84
-},
-{
-"t": "2026-12-20T20:00Z",
-"ev": "Castellon",
-"dep": "Granada",
-"lig": "İspanya La Liga 2",
-"barem": "10.5",
-"p": 0.333,
-"e": 9.4,
-"o_ust": 2.19,
-"o_alt": 1.33,
-"p_iddaa": 0.378,
-"deger_ust": 0.73,
-"deger_alt": 0.886
 }
 ],
 "ust25": [
@@ -386,16 +260,16 @@
 "ev": "Santa Clara",
 "dep": "Guimaraes",
 "lig": "Portekiz Liga",
-"o": 1.98,
-"p_model": 0.4293,
-"p_piyasa": 0.431,
-"edge": -0.0017,
-"ev_": -0.15,
+"o": 2.02,
+"p_model": 0.4195,
+"p_piyasa": 0.4229,
+"edge": -0.0033,
+"ev_": -0.1526,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.431 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.429; piyasadan fark -0.002. Beklenen gol 2.20, son10 Üst oranı 0.45, KG Var oranı 0.45.",
-"iddaa oranıyla model beklenen getirisi -15.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.423 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.420; piyasadan fark -0.003. Beklenen gol 2.20, son10 Üst oranı 0.45, KG Var oranı 0.45.",
+"iddaa oranıyla model beklenen getirisi -15.3% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -418,28 +292,12 @@
 ],
 "kg": [
 {
-"t": "2026-12-20T19:00Z",
-"ev": "PSV Eindhoven",
-"dep": "Zwolle",
-"lig": "Hollanda Eredivisie",
-"o": 1.75,
-"p_piyasa": 0.488
-},
-{
-"t": "2026-12-20T20:00Z",
-"ev": "Castellon",
-"dep": "Granada",
-"lig": "İspanya La Liga 2",
-"o": 1.8,
-"p_piyasa": 0.474
-},
-{
 "t": "2026-12-20T20:30Z",
 "ev": "Santa Clara",
 "dep": "Guimaraes",
 "lig": "Portekiz Liga",
-"o": 1.72,
-"p_piyasa": 0.497
+"o": 1.74,
+"p_piyasa": 0.49
 },
 {
 "t": "2026-12-21T17:00Z",

@@ -1,5 +1,5 @@
 {
-"t": "2026-12-20T18:34Z",
+"t": "2026-12-20T18:50Z",
 "korner": [
 {
 "t": "2026-12-20T19:00Z",
@@ -24,10 +24,10 @@
 "p": 0.701,
 "e": 10.7,
 "o_ust": 1.23,
-"o_alt": 2.54,
-"p_iddaa": 0.674,
+"o_alt": 2.55,
+"p_iddaa": 0.675,
 "deger_ust": 0.862,
-"deger_alt": 0.76
+"deger_alt": 0.762
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -50,12 +50,12 @@
 "lig": "İspanya La Liga",
 "barem": "8.5",
 "p": 0.682,
-"e": 10.2,
+"e": 10.3,
 "o_ust": 1.2,
 "o_alt": 2.69,
 "p_iddaa": 0.692,
 "deger_ust": 0.818,
-"deger_alt": 0.856
+"deger_alt": 0.855
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -94,10 +94,10 @@
 "p": 0.615,
 "e": 9.4,
 "o_ust": 1.39,
-"o_alt": 2.05,
-"p_iddaa": 0.596,
+"o_alt": 2.06,
+"p_iddaa": 0.597,
 "deger_ust": 0.854,
-"deger_alt": 0.79
+"deger_alt": 0.794
 },
 {
 "t": "2026-12-20T19:45Z",
@@ -105,7 +105,7 @@
 "dep": "Napoli",
 "lig": "İtalya Serie A",
 "barem": "9.5",
-"p": 0.611,
+"p": 0.612,
 "e": 10.7,
 "o_ust": 1.46,
 "o_alt": 1.93,
@@ -162,12 +162,12 @@
 "lig": "İspanya La Liga",
 "barem": "9.5",
 "p": 0.577,
-"e": 10.2,
+"e": 10.3,
 "o_ust": 1.41,
 "o_alt": 2.02,
 "p_iddaa": 0.589,
-"deger_ust": 0.813,
-"deger_alt": 0.855
+"deger_ust": 0.814,
+"deger_alt": 0.854
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -205,10 +205,10 @@
 "barem": "10.5",
 "p": 0.519,
 "e": 10.7,
-"o_ust": 1.78,
+"o_ust": 1.77,
 "o_alt": 1.56,
-"p_iddaa": 0.467,
-"deger_ust": 0.924,
+"p_iddaa": 0.468,
+"deger_ust": 0.919,
 "deger_alt": 0.75
 },
 {
@@ -288,12 +288,12 @@
 "lig": "İspanya La Liga",
 "barem": "10.5",
 "p": 0.453,
-"e": 10.2,
+"e": 10.3,
 "o_ust": 1.72,
 "o_alt": 1.61,
 "p_iddaa": 0.483,
-"deger_ust": 0.779,
-"deger_alt": 0.881
+"deger_ust": 0.78,
+"deger_alt": 0.88
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -373,10 +373,10 @@
 "barem": "10.5",
 "p": 0.333,
 "e": 9.4,
-"o_ust": 2.2,
+"o_ust": 2.19,
 "o_alt": 1.33,
-"p_iddaa": 0.377,
-"deger_ust": 0.734,
+"p_iddaa": 0.378,
+"deger_ust": 0.73,
 "deger_alt": 0.886
 }
 ],
@@ -422,8 +422,8 @@
 "ev": "PSV Eindhoven",
 "dep": "Zwolle",
 "lig": "Hollanda Eredivisie",
-"o": 1.77,
-"p_piyasa": 0.482
+"o": 1.75,
+"p_piyasa": 0.488
 },
 {
 "t": "2026-12-20T20:00Z",

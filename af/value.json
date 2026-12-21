@@ -1,5 +1,5 @@
 {
-"t": "2026-12-21T17:35Z",
+"t": "2026-12-21T19:24Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -21,13 +21,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "8.5",
-"p": 0.689,
-"e": 10.3,
+"p": 0.694,
+"e": 10.4,
 "o_ust": 1.18,
-"o_alt": 2.82,
-"p_iddaa": 0.705,
-"deger_ust": 0.813,
-"deger_alt": 0.877
+"o_alt": 2.81,
+"p_iddaa": 0.704,
+"deger_ust": 0.819,
+"deger_alt": 0.86
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -35,27 +35,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.682,
+"p": 0.681,
 "e": 10.2,
 "o_ust": 1.2,
-"o_alt": 2.66,
-"p_iddaa": 0.689,
-"deger_ust": 0.819,
-"deger_alt": 0.845
-},
-{
-"t": "2026-12-21T18:45Z",
-"ev": "Rio Ave",
-"dep": "Benfica",
-"lig": "Portekiz Liga",
-"barem": "8.5",
-"p": 0.671,
-"e": 10.0,
-"o_ust": 1.2,
-"o_alt": 2.71,
-"p_iddaa": 0.693,
-"deger_ust": 0.806,
-"deger_alt": 0.89
+"o_alt": 2.7,
+"p_iddaa": 0.692,
+"deger_ust": 0.818,
+"deger_alt": 0.861
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -65,11 +51,11 @@
 "barem": "8.5",
 "p": 0.656,
 "e": 10.1,
-"o_ust": 1.36,
-"o_alt": 2.12,
-"p_iddaa": 0.609,
-"deger_ust": 0.892,
-"deger_alt": 0.729
+"o_ust": 1.33,
+"o_alt": 2.2,
+"p_iddaa": 0.623,
+"deger_ust": 0.873,
+"deger_alt": 0.757
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -77,13 +63,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.617,
+"p": 0.619,
 "e": 9.7,
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.858,
-"deger_alt": 0.797
+"deger_ust": 0.86,
+"deger_alt": 0.793
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -105,13 +91,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "9.5",
-"p": 0.588,
-"e": 10.3,
+"p": 0.592,
+"e": 10.4,
 "o_ust": 1.37,
-"o_alt": 2.1,
-"p_iddaa": 0.605,
-"deger_ust": 0.805,
-"deger_alt": 0.866
+"o_alt": 2.09,
+"p_iddaa": 0.604,
+"deger_ust": 0.811,
+"deger_alt": 0.853
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -119,27 +105,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.559,
+"p": 0.558,
 "e": 10.2,
-"o_ust": 1.42,
-"o_alt": 2.0,
-"p_iddaa": 0.585,
-"deger_ust": 0.794,
-"deger_alt": 0.882
-},
-{
-"t": "2026-12-21T18:45Z",
-"ev": "Rio Ave",
-"dep": "Benfica",
-"lig": "Portekiz Liga",
-"barem": "9.5",
-"p": 0.54,
-"e": 10.0,
 "o_ust": 1.41,
-"o_alt": 2.02,
-"p_iddaa": 0.589,
-"deger_ust": 0.762,
-"deger_alt": 0.928
+"o_alt": 2.03,
+"p_iddaa": 0.59,
+"deger_ust": 0.786,
+"deger_alt": 0.898
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -161,13 +133,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.484,
+"p": 0.486,
 "e": 9.7,
 "o_ust": 1.69,
 "o_alt": 1.63,
 "p_iddaa": 0.491,
-"deger_ust": 0.817,
-"deger_alt": 0.842
+"deger_ust": 0.821,
+"deger_alt": 0.838
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -189,13 +161,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "10.5",
-"p": 0.463,
-"e": 10.3,
-"o_ust": 1.63,
-"o_alt": 1.7,
-"p_iddaa": 0.511,
-"deger_ust": 0.755,
-"deger_alt": 0.913
+"p": 0.466,
+"e": 10.4,
+"o_ust": 1.66,
+"o_alt": 1.66,
+"p_iddaa": 0.5,
+"deger_ust": 0.774,
+"deger_alt": 0.886
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -203,27 +175,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.443,
+"p": 0.442,
 "e": 10.2,
-"o_ust": 1.71,
-"o_alt": 1.62,
-"p_iddaa": 0.486,
-"deger_ust": 0.758,
-"deger_alt": 0.902
-},
-{
-"t": "2026-12-21T18:45Z",
-"ev": "Rio Ave",
-"dep": "Benfica",
-"lig": "Portekiz Liga",
-"barem": "10.5",
-"p": 0.431,
-"e": 10.0,
 "o_ust": 1.71,
 "o_alt": 1.61,
 "p_iddaa": 0.485,
-"deger_ust": 0.738,
-"deger_alt": 0.916
+"deger_ust": 0.755,
+"deger_alt": 0.899
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -233,11 +191,11 @@
 "barem": "10.5",
 "p": 0.414,
 "e": 10.1,
-"o_ust": 2.11,
-"o_alt": 1.36,
-"p_iddaa": 0.392,
-"deger_ust": 0.873,
-"deger_alt": 0.797
+"o_ust": 2.05,
+"o_alt": 1.4,
+"p_iddaa": 0.406,
+"deger_ust": 0.848,
+"deger_alt": 0.821
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -245,32 +203,24 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.37,
+"p": 0.371,
 "e": 9.7,
 "o_ust": 2.14,
 "o_alt": 1.35,
 "p_iddaa": 0.387,
-"deger_ust": 0.791,
-"deger_alt": 0.851
+"deger_ust": 0.795,
+"deger_alt": 0.849
 }
 ],
 "ust25": [],
 "kg": [
 {
-"t": "2026-12-21T18:45Z",
-"ev": "Rio Ave",
-"dep": "Benfica",
-"lig": "Portekiz Liga",
-"o": 1.82,
-"p_piyasa": 0.469
-},
-{
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.84,
-"p_piyasa": 0.464
+"o": 1.81,
+"p_piyasa": 0.472
 },
 {
 "t": "2026-12-22T18:45Z",

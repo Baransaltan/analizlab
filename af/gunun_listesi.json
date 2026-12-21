@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-21",
-"dondu": "2026-12-21T07:53Z",
+"dondu": "2026-12-21T08:07Z",
 "bit": "2026-12-22T07:30Z",
 "liste": [
 {
@@ -20,6 +20,66 @@
 "p_simdi": 0.677,
 "o_simdi": 1.2,
 "uyari": null
+},
+{
+"t": "2026-12-22T00:00Z",
+"ev": "Charlotte Hornets",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Charlotte Hornets +5.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.608,
+"v": 0.839,
+"o0": 1.38,
+"p0": 0.592
+},
+{
+"t": "2026-12-22T00:00Z",
+"ev": "Orlando Magic",
+"dep": "Sacramento Kings",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: Orlando Magic -3.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.608,
+"v": 0.839,
+"o0": 1.38,
+"p0": 0.592
+},
+{
+"t": "2026-12-22T00:00Z",
+"ev": "Cleveland Cavaliers",
+"dep": "New York Knicks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New York Knicks +5.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.608,
+"v": 0.833,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-22T03:00Z",
+"ev": "Los Angeles Lakers",
+"dep": "Indiana Pacers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Indiana Pacers +13.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.608,
+"v": 0.833,
+"o0": 1.37,
+"p0": 0.596
 }
 ],
 "arsiv": {
@@ -448,7 +508,9 @@
 "q": 0.608,
 "v": 0.833,
 "o0": 1.37,
-"p0": 0.595
+"p0": 0.595,
+"w": 1,
+"skor": "96-105"
 },
 {
 "t": "2026-12-20T23:00Z",
@@ -463,7 +525,9 @@
 "q": 0.608,
 "v": 0.84,
 "o0": 1.38,
-"p0": 0.592
+"p0": 0.592,
+"w": 1,
+"skor": "119-107"
 },
 {
 "t": "2026-12-21T00:00Z",
@@ -478,10 +542,73 @@
 "q": 0.608,
 "v": 0.827,
 "o0": 1.36,
-"p0": 0.599
+"p0": 0.599,
+"w": 0,
+"skor": "110-120"
 }
 ]
 },
-"yarin": [],
-"guncel": "2026-12-21T07:53Z"
+"yarin": [
+{
+"t": "2026-12-22T17:00Z",
+"ev": "Besiktas JK",
+"dep": "Fenerbahce Istanbul",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Fenerbahce Istanbul +1.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.608,
+"v": 0.833,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-22T18:45Z",
+"ev": "Hapoel Tel-Aviv",
+"dep": "KK Partizan Belgrade",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: KK Partizan Belgrade +5.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.608,
+"v": 0.833,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-22T19:00Z",
+"ev": "Bayern Munich",
+"dep": "BC Olympiakos Piraeus",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Bayern Munich +5.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.608,
+"v": 0.833,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-22T19:30Z",
+"ev": "Virtus Bologna",
+"dep": "Real Madrid",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Real Madrid -1.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.608,
+"v": 0.827,
+"o0": 1.36,
+"p0": 0.6
+}
+],
+"guncel": "2026-12-21T08:07Z"
 }

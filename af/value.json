@@ -1,5 +1,5 @@
 {
-"t": "2026-12-21T11:50Z",
+"t": "2026-12-21T13:38Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -23,11 +23,11 @@
 "barem": "8.5",
 "p": 0.69,
 "e": 10.3,
-"o_ust": 1.2,
-"o_alt": 2.73,
-"p_iddaa": 0.695,
-"deger_ust": 0.828,
-"deger_alt": 0.847
+"o_ust": 1.18,
+"o_alt": 2.79,
+"p_iddaa": 0.703,
+"deger_ust": 0.814,
+"deger_alt": 0.865
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -35,13 +35,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.681,
+"p": 0.683,
 "e": 10.2,
 "o_ust": 1.2,
-"o_alt": 2.66,
-"p_iddaa": 0.689,
-"deger_ust": 0.817,
-"deger_alt": 0.849
+"o_alt": 2.69,
+"p_iddaa": 0.692,
+"deger_ust": 0.82,
+"deger_alt": 0.852
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -52,10 +52,10 @@
 "p": 0.671,
 "e": 10.0,
 "o_ust": 1.2,
-"o_alt": 2.71,
-"p_iddaa": 0.693,
+"o_alt": 2.7,
+"p_iddaa": 0.692,
 "deger_ust": 0.806,
-"deger_alt": 0.89
+"deger_alt": 0.887
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -66,10 +66,10 @@
 "p": 0.656,
 "e": 10.1,
 "o_ust": 1.36,
-"o_alt": 2.12,
-"p_iddaa": 0.609,
+"o_alt": 2.11,
+"p_iddaa": 0.608,
 "deger_ust": 0.892,
-"deger_alt": 0.729
+"deger_alt": 0.726
 },
 {
 "t": "2026-12-21T17:00Z",
@@ -96,8 +96,8 @@
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.844,
-"deger_alt": 0.817
+"deger_ust": 0.843,
+"deger_alt": 0.818
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -121,11 +121,11 @@
 "barem": "9.5",
 "p": 0.588,
 "e": 10.3,
-"o_ust": 1.4,
-"o_alt": 2.04,
-"p_iddaa": 0.593,
-"deger_ust": 0.823,
-"deger_alt": 0.841
+"o_ust": 1.39,
+"o_alt": 2.08,
+"p_iddaa": 0.599,
+"deger_ust": 0.817,
+"deger_alt": 0.857
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -133,13 +133,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.557,
+"p": 0.56,
 "e": 10.2,
-"o_ust": 1.42,
-"o_alt": 2.0,
-"p_iddaa": 0.585,
-"deger_ust": 0.791,
-"deger_alt": 0.886
+"o_ust": 1.41,
+"o_alt": 2.01,
+"p_iddaa": 0.588,
+"deger_ust": 0.789,
+"deger_alt": 0.885
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -189,13 +189,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.471,
+"p": 0.47,
 "e": 9.6,
 "o_ust": 1.69,
 "o_alt": 1.63,
 "p_iddaa": 0.491,
-"deger_ust": 0.796,
-"deger_alt": 0.862
+"deger_ust": 0.795,
+"deger_alt": 0.864
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -219,11 +219,11 @@
 "barem": "10.5",
 "p": 0.463,
 "e": 10.3,
-"o_ust": 1.7,
-"o_alt": 1.63,
-"p_iddaa": 0.489,
-"deger_ust": 0.787,
-"deger_alt": 0.875
+"o_ust": 1.67,
+"o_alt": 1.65,
+"p_iddaa": 0.497,
+"deger_ust": 0.773,
+"deger_alt": 0.886
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -231,13 +231,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.441,
+"p": 0.444,
 "e": 10.2,
-"o_ust": 1.73,
-"o_alt": 1.59,
-"p_iddaa": 0.479,
+"o_ust": 1.72,
+"o_alt": 1.6,
+"p_iddaa": 0.482,
 "deger_ust": 0.763,
-"deger_alt": 0.889
+"deger_alt": 0.89
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -247,10 +247,10 @@
 "barem": "10.5",
 "p": 0.431,
 "e": 10.0,
-"o_ust": 1.71,
+"o_ust": 1.72,
 "o_alt": 1.61,
-"p_iddaa": 0.485,
-"deger_ust": 0.738,
+"p_iddaa": 0.483,
+"deger_ust": 0.742,
 "deger_alt": 0.916
 },
 {
@@ -261,10 +261,10 @@
 "barem": "10.5",
 "p": 0.414,
 "e": 10.1,
-"o_ust": 2.11,
+"o_ust": 2.12,
 "o_alt": 1.36,
-"p_iddaa": 0.392,
-"deger_ust": 0.873,
+"p_iddaa": 0.391,
+"deger_ust": 0.877,
 "deger_alt": 0.797
 },
 {
@@ -292,8 +292,8 @@
 "o_ust": 2.14,
 "o_alt": 1.35,
 "p_iddaa": 0.387,
-"deger_ust": 0.769,
-"deger_alt": 0.865
+"deger_ust": 0.768,
+"deger_alt": 0.866
 }
 ],
 "ust25": [
@@ -302,16 +302,16 @@
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.62,
-"p_model": 0.5184,
-"p_piyasa": 0.5263,
-"edge": -0.0079,
-"ev_": -0.1602,
+"o": 1.63,
+"p_model": 0.5166,
+"p_piyasa": 0.5248,
+"edge": -0.0082,
+"ev_": -0.158,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.526 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.518; piyasadan fark -0.008. Beklenen gol 3.45, son10 Üst oranı 0.80, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -16.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.525 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.517; piyasadan fark -0.008. Beklenen gol 3.45, son10 Üst oranı 0.80, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -15.8% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 }
 ],
@@ -329,16 +329,16 @@
 "ev": "Rio Ave",
 "dep": "Benfica",
 "lig": "Portekiz Liga",
-"o": 1.91,
-"p_piyasa": 0.446
+"o": 1.86,
+"p_piyasa": 0.459
 },
 {
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.98,
-"p_piyasa": 0.431
+"o": 2.02,
+"p_piyasa": 0.425
 },
 {
 "t": "2026-12-22T18:45Z",

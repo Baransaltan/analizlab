@@ -1,5 +1,5 @@
 {
-"t": "2026-12-21T15:35Z",
+"t": "2026-12-21T16:13Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -24,10 +24,10 @@
 "p": 0.69,
 "e": 10.3,
 "o_ust": 1.18,
-"o_alt": 2.82,
-"p_iddaa": 0.705,
+"o_alt": 2.79,
+"p_iddaa": 0.703,
 "deger_ust": 0.814,
-"deger_alt": 0.875
+"deger_alt": 0.865
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -38,10 +38,10 @@
 "p": 0.68,
 "e": 10.2,
 "o_ust": 1.2,
-"o_alt": 2.66,
-"p_iddaa": 0.689,
+"o_alt": 2.69,
+"p_iddaa": 0.692,
 "deger_ust": 0.816,
-"deger_alt": 0.85
+"deger_alt": 0.86
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -91,13 +91,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.609,
+"p": 0.611,
 "e": 9.6,
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.846,
-"deger_alt": 0.814
+"deger_ust": 0.849,
+"deger_alt": 0.81
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -121,11 +121,11 @@
 "barem": "9.5",
 "p": 0.588,
 "e": 10.3,
-"o_ust": 1.37,
-"o_alt": 2.1,
-"p_iddaa": 0.605,
-"deger_ust": 0.805,
-"deger_alt": 0.865
+"o_ust": 1.39,
+"o_alt": 2.08,
+"p_iddaa": 0.599,
+"deger_ust": 0.817,
+"deger_alt": 0.857
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -135,11 +135,11 @@
 "barem": "9.5",
 "p": 0.556,
 "e": 10.2,
-"o_ust": 1.42,
-"o_alt": 2.0,
-"p_iddaa": 0.585,
-"deger_ust": 0.789,
-"deger_alt": 0.889
+"o_ust": 1.41,
+"o_alt": 2.01,
+"p_iddaa": 0.588,
+"deger_ust": 0.783,
+"deger_alt": 0.893
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -189,13 +189,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.473,
+"p": 0.475,
 "e": 9.6,
 "o_ust": 1.69,
 "o_alt": 1.63,
 "p_iddaa": 0.491,
-"deger_ust": 0.799,
-"deger_alt": 0.859
+"deger_ust": 0.803,
+"deger_alt": 0.855
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -247,10 +247,10 @@
 "barem": "10.5",
 "p": 0.431,
 "e": 10.0,
-"o_ust": 1.72,
+"o_ust": 1.71,
 "o_alt": 1.61,
-"p_iddaa": 0.483,
-"deger_ust": 0.742,
+"p_iddaa": 0.485,
+"deger_ust": 0.738,
 "deger_alt": 0.916
 },
 {
@@ -273,13 +273,13 @@
 "dep": "Porto",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.361,
+"p": 0.363,
 "e": 9.6,
 "o_ust": 2.14,
 "o_alt": 1.35,
 "p_iddaa": 0.387,
-"deger_ust": 0.773,
-"deger_alt": 0.863
+"deger_ust": 0.776,
+"deger_alt": 0.86
 },
 {
 "t": "2026-12-21T17:00Z",
@@ -296,25 +296,7 @@
 "deger_alt": 0.85
 }
 ],
-"ust25": [
-{
-"t": "2026-12-21T20:45Z",
-"ev": "Famalicao",
-"dep": "Porto",
-"lig": "Portekiz Liga",
-"o": 1.6,
-"p_model": 0.527,
-"p_piyasa": 0.5335,
-"edge": -0.0065,
-"ev_": -0.1567,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.534 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.527; piyasadan fark -0.006. Beklenen gol 3.45, son10 Üst oranı 0.80, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -15.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-}
-],
+"ust25": [],
 "kg": [
 {
 "t": "2026-12-21T17:00Z",
@@ -329,16 +311,16 @@
 "ev": "Rio Ave",
 "dep": "Benfica",
 "lig": "Portekiz Liga",
-"o": 1.9,
-"p_piyasa": 0.449
+"o": 1.96,
+"p_piyasa": 0.435
 },
 {
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.98,
-"p_piyasa": 0.431
+"o": 1.94,
+"p_piyasa": 0.439
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -353,8 +335,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.71,
-"p_piyasa": 0.5
+"o": 1.73,
+"p_piyasa": 0.494
 }
 ],
 "atlanan": 0

@@ -1,5 +1,5 @@
 {
-"t": "2026-12-21T09:50Z",
+"t": "2026-12-21T11:50Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -9,11 +9,11 @@
 "barem": "8.5",
 "p": 0.713,
 "e": 10.5,
-"o_ust": 1.3,
-"o_alt": 2.3,
-"p_iddaa": 0.639,
-"deger_ust": 0.927,
-"deger_alt": 0.66
+"o_ust": 1.29,
+"o_alt": 2.31,
+"p_iddaa": 0.642,
+"deger_ust": 0.92,
+"deger_alt": 0.663
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -21,13 +21,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "8.5",
-"p": 0.688,
+"p": 0.69,
 "e": 10.3,
-"o_ust": 1.19,
-"o_alt": 2.75,
-"p_iddaa": 0.698,
-"deger_ust": 0.818,
-"deger_alt": 0.859
+"o_ust": 1.2,
+"o_alt": 2.73,
+"p_iddaa": 0.695,
+"deger_ust": 0.828,
+"deger_alt": 0.847
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -38,10 +38,10 @@
 "p": 0.681,
 "e": 10.2,
 "o_ust": 1.2,
-"o_alt": 2.65,
-"p_iddaa": 0.688,
+"o_alt": 2.66,
+"p_iddaa": 0.689,
 "deger_ust": 0.817,
-"deger_alt": 0.846
+"deger_alt": 0.849
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -52,10 +52,10 @@
 "p": 0.671,
 "e": 10.0,
 "o_ust": 1.2,
-"o_alt": 2.69,
-"p_iddaa": 0.692,
+"o_alt": 2.71,
+"p_iddaa": 0.693,
 "deger_ust": 0.806,
-"deger_alt": 0.884
+"deger_alt": 0.89
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -77,13 +77,13 @@
 "dep": "Kocaelispor",
 "lig": "Türkiye Süper Lig",
 "barem": "8.5",
-"p": 0.626,
-"e": 9.7,
-"o_ust": 1.45,
-"o_alt": 1.94,
-"p_iddaa": 0.572,
-"deger_ust": 0.907,
-"deger_alt": 0.726
+"p": 0.621,
+"e": 9.6,
+"o_ust": 1.4,
+"o_alt": 2.05,
+"p_iddaa": 0.594,
+"deger_ust": 0.869,
+"deger_alt": 0.777
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -96,8 +96,8 @@
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.843,
-"deger_alt": 0.818
+"deger_ust": 0.844,
+"deger_alt": 0.817
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -119,13 +119,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "9.5",
-"p": 0.585,
+"p": 0.588,
 "e": 10.3,
-"o_ust": 1.39,
-"o_alt": 2.06,
-"p_iddaa": 0.597,
-"deger_ust": 0.813,
-"deger_alt": 0.856
+"o_ust": 1.4,
+"o_alt": 2.04,
+"p_iddaa": 0.593,
+"deger_ust": 0.823,
+"deger_alt": 0.841
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -133,13 +133,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.556,
+"p": 0.557,
 "e": 10.2,
 "o_ust": 1.42,
 "o_alt": 2.0,
 "p_iddaa": 0.585,
-"deger_ust": 0.79,
-"deger_alt": 0.887
+"deger_ust": 0.791,
+"deger_alt": 0.886
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -175,13 +175,13 @@
 "dep": "Kocaelispor",
 "lig": "Türkiye Süper Lig",
 "barem": "9.5",
-"p": 0.487,
-"e": 9.7,
-"o_ust": 1.81,
-"o_alt": 1.53,
-"p_iddaa": 0.458,
-"deger_ust": 0.881,
-"deger_alt": 0.786
+"p": 0.481,
+"e": 9.6,
+"o_ust": 1.72,
+"o_alt": 1.61,
+"p_iddaa": 0.483,
+"deger_ust": 0.827,
+"deger_alt": 0.836
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -217,13 +217,13 @@
 "dep": "Betis",
 "lig": "İspanya La Liga",
 "barem": "10.5",
-"p": 0.46,
+"p": 0.463,
 "e": 10.3,
-"o_ust": 1.69,
-"o_alt": 1.64,
-"p_iddaa": 0.492,
-"deger_ust": 0.777,
-"deger_alt": 0.886
+"o_ust": 1.7,
+"o_alt": 1.63,
+"p_iddaa": 0.489,
+"deger_ust": 0.787,
+"deger_alt": 0.875
 },
 {
 "t": "2026-12-21T20:00Z",
@@ -231,13 +231,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.44,
+"p": 0.441,
 "e": 10.2,
 "o_ust": 1.73,
 "o_alt": 1.59,
 "p_iddaa": 0.479,
-"deger_ust": 0.762,
-"deger_alt": 0.89
+"deger_ust": 0.763,
+"deger_alt": 0.889
 },
 {
 "t": "2026-12-21T18:45Z",
@@ -247,10 +247,10 @@
 "barem": "10.5",
 "p": 0.431,
 "e": 10.0,
-"o_ust": 1.72,
+"o_ust": 1.71,
 "o_alt": 1.61,
-"p_iddaa": 0.483,
-"deger_ust": 0.742,
+"p_iddaa": 0.485,
+"deger_ust": 0.738,
 "deger_alt": 0.916
 },
 {
@@ -273,13 +273,13 @@
 "dep": "Kocaelispor",
 "lig": "Türkiye Süper Lig",
 "barem": "10.5",
-"p": 0.368,
-"e": 9.7,
-"o_ust": 2.34,
-"o_alt": 1.28,
-"p_iddaa": 0.354,
-"deger_ust": 0.861,
-"deger_alt": 0.809
+"p": 0.363,
+"e": 9.6,
+"o_ust": 2.2,
+"o_alt": 1.33,
+"p_iddaa": 0.377,
+"deger_ust": 0.799,
+"deger_alt": 0.847
 },
 {
 "t": "2026-12-21T20:45Z",
@@ -302,16 +302,16 @@
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.63,
-"p_model": 0.5166,
-"p_piyasa": 0.5248,
-"edge": -0.0082,
-"ev_": -0.158,
+"o": 1.62,
+"p_model": 0.5184,
+"p_piyasa": 0.5263,
+"edge": -0.0079,
+"ev_": -0.1602,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.525 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.517; piyasadan fark -0.008. Beklenen gol 3.45, son10 Üst oranı 0.80, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -15.8% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.526 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.518; piyasadan fark -0.008. Beklenen gol 3.45, son10 Üst oranı 0.80, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -16.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 }
 ],
@@ -321,24 +321,24 @@
 "ev": "Trabzonspor",
 "dep": "Kocaelispor",
 "lig": "Türkiye Süper Lig",
-"o": 1.65,
-"p_piyasa": 0.519
+"o": 1.68,
+"p_piyasa": 0.507
 },
 {
 "t": "2026-12-21T18:45Z",
 "ev": "Rio Ave",
 "dep": "Benfica",
 "lig": "Portekiz Liga",
-"o": 1.89,
-"p_piyasa": 0.452
+"o": 1.91,
+"p_piyasa": 0.446
 },
 {
 "t": "2026-12-21T20:45Z",
 "ev": "Famalicao",
 "dep": "Porto",
 "lig": "Portekiz Liga",
-"o": 1.95,
-"p_piyasa": 0.438
+"o": 1.98,
+"p_piyasa": 0.431
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -353,8 +353,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.73,
-"p_piyasa": 0.494
+"o": 1.71,
+"p_piyasa": 0.5
 }
 ],
 "atlanan": 0

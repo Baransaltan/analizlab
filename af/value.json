@@ -1,5 +1,5 @@
 {
-"t": "2026-12-22T16:10Z",
+"t": "2026-12-22T16:37Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -7,13 +7,13 @@
 "dep": "Estoril",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.716,
+"p": 0.717,
 "e": 10.6,
 "o_ust": 1.26,
 "o_alt": 2.43,
 "p_iddaa": 0.659,
 "deger_ust": 0.903,
-"deger_alt": 0.689
+"deger_alt": 0.688
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -111,8 +111,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.64,
-"p_piyasa": 0.522
+"o": 1.66,
+"p_piyasa": 0.515
 }
 ],
 "atlanan": 0

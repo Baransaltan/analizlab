@@ -1,47 +1,19 @@
 {
-"t": "2026-12-22T18:26Z",
+"t": "2026-12-22T20:24Z",
 "korner": [
 {
-"t": "2026-12-22T18:45Z",
-"ev": "Sp Braga",
-"dep": "Academico Viseu",
-"lig": "Portekiz Liga",
-"barem": "8.5",
-"p": 0.669,
-"e": 10.2,
-"o_ust": 1.31,
-"o_alt": 2.26,
-"p_iddaa": 0.633,
-"deger_ust": 0.877,
-"deger_alt": 0.747
-},
-{
 "t": "2026-12-22T20:45Z",
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.648,
-"e": 9.9,
-"o_ust": 1.2,
-"o_alt": 2.7,
-"p_iddaa": 0.692,
-"deger_ust": 0.778,
-"deger_alt": 0.95
-},
-{
-"t": "2026-12-22T18:45Z",
-"ev": "Sp Braga",
-"dep": "Academico Viseu",
-"lig": "Portekiz Liga",
-"barem": "9.5",
-"p": 0.553,
-"e": 10.2,
-"o_ust": 1.59,
-"o_alt": 1.73,
-"p_iddaa": 0.521,
-"deger_ust": 0.879,
-"deger_alt": 0.773
+"p": 0.71,
+"e": 10.5,
+"o_ust": 1.26,
+"o_alt": 2.43,
+"p_iddaa": 0.659,
+"deger_ust": 0.894,
+"deger_alt": 0.705
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -49,27 +21,13 @@
 "dep": "Estoril",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.532,
-"e": 9.9,
-"o_ust": 1.41,
-"o_alt": 2.02,
-"p_iddaa": 0.589,
-"deger_ust": 0.749,
-"deger_alt": 0.946
-},
-{
-"t": "2026-12-22T18:45Z",
-"ev": "Sp Braga",
-"dep": "Academico Viseu",
-"lig": "Portekiz Liga",
-"barem": "10.5",
-"p": 0.43,
-"e": 10.2,
-"o_ust": 2.0,
-"o_alt": 1.43,
-"p_iddaa": 0.417,
-"deger_ust": 0.86,
-"deger_alt": 0.815
+"p": 0.593,
+"e": 10.5,
+"o_ust": 1.51,
+"o_alt": 1.85,
+"p_iddaa": 0.551,
+"deger_ust": 0.895,
+"deger_alt": 0.754
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -77,13 +35,13 @@
 "dep": "Estoril",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.416,
-"e": 9.9,
+"p": 0.463,
+"e": 10.5,
 "o_ust": 1.67,
 "o_alt": 1.65,
 "p_iddaa": 0.497,
-"deger_ust": 0.695,
-"deger_alt": 0.964
+"deger_ust": 0.773,
+"deger_alt": 0.886
 }
 ],
 "ust25": [
@@ -111,8 +69,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.73,
-"p_piyasa": 0.493
+"o": 1.83,
+"p_piyasa": 0.466
 }
 ],
 "atlanan": 0

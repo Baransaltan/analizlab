@@ -1,20 +1,6 @@
 {
-"t": "2026-12-22T16:37Z",
+"t": "2026-12-22T18:26Z",
 "korner": [
-{
-"t": "2026-12-22T20:45Z",
-"ev": "Sp Lisbon",
-"dep": "Estoril",
-"lig": "Portekiz Liga",
-"barem": "8.5",
-"p": 0.717,
-"e": 10.6,
-"o_ust": 1.26,
-"o_alt": 2.43,
-"p_iddaa": 0.659,
-"deger_ust": 0.903,
-"deger_alt": 0.688
-},
 {
 "t": "2026-12-22T18:45Z",
 "ev": "Sp Braga",
@@ -27,21 +13,21 @@
 "o_alt": 2.26,
 "p_iddaa": 0.633,
 "deger_ust": 0.877,
-"deger_alt": 0.748
+"deger_alt": 0.747
 },
 {
 "t": "2026-12-22T20:45Z",
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"barem": "9.5",
-"p": 0.604,
-"e": 10.6,
-"o_ust": 1.51,
-"o_alt": 1.85,
-"p_iddaa": 0.551,
-"deger_ust": 0.912,
-"deger_alt": 0.733
+"barem": "8.5",
+"p": 0.648,
+"e": 9.9,
+"o_ust": 1.2,
+"o_alt": 2.7,
+"p_iddaa": 0.692,
+"deger_ust": 0.778,
+"deger_alt": 0.95
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -62,14 +48,14 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"barem": "10.5",
-"p": 0.473,
-"e": 10.6,
-"o_ust": 1.72,
-"o_alt": 1.61,
-"p_iddaa": 0.483,
-"deger_ust": 0.814,
-"deger_alt": 0.848
+"barem": "9.5",
+"p": 0.532,
+"e": 9.9,
+"o_ust": 1.41,
+"o_alt": 2.02,
+"p_iddaa": 0.589,
+"deger_ust": 0.749,
+"deger_alt": 0.946
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -84,6 +70,20 @@
 "p_iddaa": 0.417,
 "deger_ust": 0.86,
 "deger_alt": 0.815
+},
+{
+"t": "2026-12-22T20:45Z",
+"ev": "Sp Lisbon",
+"dep": "Estoril",
+"lig": "Portekiz Liga",
+"barem": "10.5",
+"p": 0.416,
+"e": 9.9,
+"o_ust": 1.67,
+"o_alt": 1.65,
+"p_iddaa": 0.497,
+"deger_ust": 0.695,
+"deger_alt": 0.964
 }
 ],
 "ust25": [
@@ -111,8 +111,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.66,
-"p_piyasa": 0.515
+"o": 1.73,
+"p_piyasa": 0.493
 }
 ],
 "atlanan": 0

@@ -1,33 +1,47 @@
 {
-"t": "2026-12-22T14:55Z",
+"t": "2026-12-22T16:10Z",
 "korner": [
+{
+"t": "2026-12-22T20:45Z",
+"ev": "Sp Lisbon",
+"dep": "Estoril",
+"lig": "Portekiz Liga",
+"barem": "8.5",
+"p": 0.716,
+"e": 10.6,
+"o_ust": 1.26,
+"o_alt": 2.43,
+"p_iddaa": 0.659,
+"deger_ust": 0.903,
+"deger_alt": 0.689
+},
 {
 "t": "2026-12-22T18:45Z",
 "ev": "Sp Braga",
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.666,
+"p": 0.669,
 "e": 10.2,
 "o_ust": 1.31,
 "o_alt": 2.26,
 "p_iddaa": 0.633,
-"deger_ust": 0.873,
-"deger_alt": 0.754
+"deger_ust": 0.877,
+"deger_alt": 0.748
 },
 {
 "t": "2026-12-22T20:45Z",
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"barem": "8.5",
-"p": 0.648,
-"e": 9.9,
-"o_ust": 1.26,
-"o_alt": 2.43,
-"p_iddaa": 0.659,
-"deger_ust": 0.817,
-"deger_alt": 0.855
+"barem": "9.5",
+"p": 0.604,
+"e": 10.6,
+"o_ust": 1.51,
+"o_alt": 1.85,
+"p_iddaa": 0.551,
+"deger_ust": 0.912,
+"deger_alt": 0.733
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -35,27 +49,27 @@
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.549,
+"p": 0.553,
 "e": 10.2,
 "o_ust": 1.59,
 "o_alt": 1.73,
 "p_iddaa": 0.521,
-"deger_ust": 0.873,
-"deger_alt": 0.78
+"deger_ust": 0.879,
+"deger_alt": 0.773
 },
 {
 "t": "2026-12-22T20:45Z",
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"barem": "9.5",
-"p": 0.532,
-"e": 9.9,
-"o_ust": 1.5,
-"o_alt": 1.85,
-"p_iddaa": 0.552,
-"deger_ust": 0.797,
-"deger_alt": 0.867
+"barem": "10.5",
+"p": 0.473,
+"e": 10.6,
+"o_ust": 1.72,
+"o_alt": 1.61,
+"p_iddaa": 0.483,
+"deger_ust": 0.814,
+"deger_alt": 0.848
 },
 {
 "t": "2026-12-22T18:45Z",
@@ -63,27 +77,13 @@
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.427,
+"p": 0.43,
 "e": 10.2,
 "o_ust": 2.0,
 "o_alt": 1.43,
 "p_iddaa": 0.417,
-"deger_ust": 0.854,
-"deger_alt": 0.82
-},
-{
-"t": "2026-12-22T20:45Z",
-"ev": "Sp Lisbon",
-"dep": "Estoril",
-"lig": "Portekiz Liga",
-"barem": "10.5",
-"p": 0.416,
-"e": 9.9,
-"o_ust": 1.87,
-"o_alt": 1.5,
-"p_iddaa": 0.445,
-"deger_ust": 0.778,
-"deger_alt": 0.876
+"deger_ust": 0.86,
+"deger_alt": 0.815
 }
 ],
 "ust25": [
@@ -111,8 +111,8 @@
 "ev": "Sp Lisbon",
 "dep": "Estoril",
 "lig": "Portekiz Liga",
-"o": 1.8,
-"p_piyasa": 0.474
+"o": 1.64,
+"p_piyasa": 0.522
 }
 ],
 "atlanan": 0

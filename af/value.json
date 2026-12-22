@@ -1,5 +1,5 @@
 {
-"t": "2026-12-22T03:06Z",
+"t": "2026-12-22T05:06Z",
 "korner": [
 {
 "t": "2026-12-22T20:45Z",
@@ -21,13 +21,13 @@
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.658,
+"p": 0.66,
 "e": 10.1,
-"o_ust": 1.33,
-"o_alt": 2.2,
-"p_iddaa": 0.623,
-"deger_ust": 0.875,
-"deger_alt": 0.753
+"o_ust": 1.31,
+"o_alt": 2.26,
+"p_iddaa": 0.633,
+"deger_ust": 0.865,
+"deger_alt": 0.768
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -49,13 +49,13 @@
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.536,
+"p": 0.538,
 "e": 10.1,
-"o_ust": 1.63,
-"o_alt": 1.7,
-"p_iddaa": 0.511,
-"deger_ust": 0.873,
-"deger_alt": 0.789
+"o_ust": 1.59,
+"o_alt": 1.73,
+"p_iddaa": 0.521,
+"deger_ust": 0.856,
+"deger_alt": 0.798
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -77,13 +77,13 @@
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.415,
+"p": 0.418,
 "e": 10.1,
-"o_ust": 2.05,
-"o_alt": 1.4,
-"p_iddaa": 0.406,
-"deger_ust": 0.851,
-"deger_alt": 0.819
+"o_ust": 2.0,
+"o_alt": 1.43,
+"p_iddaa": 0.417,
+"deger_ust": 0.835,
+"deger_alt": 0.833
 }
 ],
 "ust25": [
@@ -111,8 +111,8 @@
 "ev": "Sp Braga",
 "dep": "Academico Viseu",
 "lig": "Portekiz Liga",
-"o": 1.76,
-"p_piyasa": 0.484
+"o": 1.75,
+"p_piyasa": 0.488
 },
 {
 "t": "2026-12-22T20:45Z",

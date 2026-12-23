@@ -1,5 +1,5 @@
 {
-"t": "2026-12-23T11:41Z",
+"t": "2026-12-23T13:39Z",
 "korner": [],
 "ust25": [
 {
@@ -7,16 +7,16 @@
 "ev": "Olympiakos",
 "dep": "AEK",
 "lig": "Yunanistan Süper Lig",
-"o": 1.7,
-"p_model": 0.4827,
-"p_piyasa": 0.4833,
-"edge": -0.0006,
-"ev_": -0.1794,
+"o": 1.61,
+"p_model": 0.5154,
+"p_piyasa": 0.5106,
+"edge": 0.0048,
+"ev_": -0.1702,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.483 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.483; piyasadan fark -0.001. Beklenen gol 3.10, son10 Üst oranı 0.60, KG Var oranı 0.35.",
-"iddaa oranıyla model beklenen getirisi -17.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.511 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.515; piyasadan fark +0.005. Beklenen gol 3.10, son10 Üst oranı 0.60, KG Var oranı 0.35.",
+"iddaa oranıyla model beklenen getirisi -17.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 }
 ],

@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-24",
-"dondu": "2026-12-24T08:55Z",
+"dondu": "2026-12-24T09:11Z",
 "bit": "2026-12-25T07:30Z",
 "liste": [],
 "arsiv": {
@@ -713,7 +713,9 @@
 "q": 0.62,
 "v": 0.862,
 "o0": 1.39,
-"p0": 0.588
+"p0": 0.588,
+"w": 0,
+"skor": "129-102"
 },
 {
 "t": "2026-12-24T01:00Z",
@@ -728,7 +730,9 @@
 "q": 0.62,
 "v": 0.868,
 "o0": 1.4,
-"p0": 0.583
+"p0": 0.583,
+"w": 1,
+"skor": "141-104"
 },
 {
 "t": "2026-12-24T01:00Z",
@@ -743,10 +747,73 @@
 "q": 0.62,
 "v": 0.855,
 "o0": 1.38,
-"p0": 0.593
+"p0": 0.593,
+"w": 1,
+"skor": "98-108"
 }
 ]
 },
-"yarin": [],
-"guncel": "2026-12-24T08:55Z"
+"yarin": [
+{
+"t": "2026-12-25T19:30Z",
+"ev": "Boston Celtics",
+"dep": "Miami Heat",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Miami Heat +9.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588
+},
+{
+"t": "2026-12-25T22:00Z",
+"ev": "Los Angeles Lakers",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Philadelphia 76ers +7.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6
+},
+{
+"t": "2026-12-26T01:00Z",
+"ev": "Minnesota Timberwolves",
+"dep": "Oklahoma City Thunder",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Minnesota Timberwolves -1.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6
+},
+{
+"t": "2026-12-26T03:30Z",
+"ev": "Golden State Warriors",
+"dep": "Denver Nuggets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Golden State Warriors +5.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588
+}
+],
+"guncel": "2026-12-24T09:11Z"
 }

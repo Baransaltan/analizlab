@@ -1,71 +1,8 @@
 {
-"gun": "2026-12-23",
-"dondu": "2026-12-23T08:12Z",
-"bit": "2026-12-24T07:30Z",
-"liste": [
-{
-"t": "2026-12-23T16:00Z",
-"ev": "Dubai Basketball",
-"dep": "Panathinaikos BC",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "İlk yarı handikap: Dubai Basketball +1.5",
-"k": "bk",
-"p": 0.593,
-"o": 1.38,
-"q": 0.62,
-"v": 0.855,
-"o0": 1.38,
-"p0": 0.593,
-"w": 1,
-"skor": "73-70"
-},
-{
-"t": "2026-12-24T00:00Z",
-"ev": "Atlanta Hawks",
-"dep": "Detroit Pistons",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Detroit Pistons +4.5",
-"k": "bk",
-"p": 0.588,
-"o": 1.39,
-"q": 0.62,
-"v": 0.862,
-"o0": 1.39,
-"p0": 0.588
-},
-{
-"t": "2026-12-24T01:00Z",
-"ev": "Memphis Grizzlies",
-"dep": "Toronto Raptors",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Memphis Grizzlies -4.5",
-"k": "bk",
-"p": 0.583,
-"o": 1.4,
-"q": 0.62,
-"v": 0.868,
-"o0": 1.4,
-"p0": 0.583
-},
-{
-"t": "2026-12-24T01:00Z",
-"ev": "New Orleans Pelicans",
-"dep": "Oklahoma City Thunder",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Oklahoma City Thunder +4.5",
-"k": "bk",
-"p": 0.593,
-"o": 1.38,
-"q": 0.62,
-"v": 0.855,
-"o0": 1.38,
-"p0": 0.593
-}
-],
+"gun": "2026-12-24",
+"dondu": "2026-12-24T08:55Z",
+"bit": "2026-12-25T07:30Z",
+"liste": [],
 "arsiv": {
 "2026-12-19": [
 {
@@ -744,8 +681,72 @@
 "w": 1,
 "skor": "118-128"
 }
+],
+"2026-12-23": [
+{
+"t": "2026-12-23T16:00Z",
+"ev": "Dubai Basketball",
+"dep": "Panathinaikos BC",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Dubai Basketball +1.5",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.62,
+"v": 0.855,
+"o0": 1.38,
+"p0": 0.593,
+"w": 1,
+"skor": "73-70"
+},
+{
+"t": "2026-12-24T00:00Z",
+"ev": "Atlanta Hawks",
+"dep": "Detroit Pistons",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Detroit Pistons +4.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.62,
+"v": 0.862,
+"o0": 1.39,
+"p0": 0.588
+},
+{
+"t": "2026-12-24T01:00Z",
+"ev": "Memphis Grizzlies",
+"dep": "Toronto Raptors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Memphis Grizzlies -4.5",
+"k": "bk",
+"p": 0.583,
+"o": 1.4,
+"q": 0.62,
+"v": 0.868,
+"o0": 1.4,
+"p0": 0.583
+},
+{
+"t": "2026-12-24T01:00Z",
+"ev": "New Orleans Pelicans",
+"dep": "Oklahoma City Thunder",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Oklahoma City Thunder +4.5",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.62,
+"v": 0.855,
+"o0": 1.38,
+"p0": 0.593
+}
 ]
 },
 "yarin": [],
-"guncel": "2026-12-24T06:55Z"
+"guncel": "2026-12-24T08:55Z"
 }

@@ -1,5 +1,5 @@
 {
-"t": "2026-12-25T15:30Z",
+"t": "2026-12-25T15:59Z",
 "korner": [
 {
 "t": "2026-12-26T12:30Z",
@@ -9,11 +9,11 @@
 "barem": "8.5",
 "p": 0.784,
 "e": 11.4,
-"o_ust": 1.16,
-"o_alt": 2.89,
-"p_iddaa": 0.714,
-"deger_ust": 0.909,
-"deger_alt": 0.625
+"o_ust": 1.18,
+"o_alt": 2.8,
+"p_iddaa": 0.704,
+"deger_ust": 0.925,
+"deger_alt": 0.605
 },
 {
 "t": "2026-12-26T17:15Z",
@@ -23,11 +23,11 @@
 "barem": "8.5",
 "p": 0.76,
 "e": 11.1,
-"o_ust": 1.16,
-"o_alt": 2.92,
-"p_iddaa": 0.716,
-"deger_ust": 0.882,
-"deger_alt": 0.7
+"o_ust": 1.17,
+"o_alt": 2.84,
+"p_iddaa": 0.708,
+"deger_ust": 0.89,
+"deger_alt": 0.68
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -51,11 +51,11 @@
 "barem": "8.5",
 "p": 0.741,
 "e": 10.9,
-"o_ust": 1.16,
-"o_alt": 2.89,
-"p_iddaa": 0.714,
-"deger_ust": 0.86,
-"deger_alt": 0.748
+"o_ust": 1.17,
+"o_alt": 2.85,
+"p_iddaa": 0.709,
+"deger_ust": 0.867,
+"deger_alt": 0.737
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -108,10 +108,10 @@
 "p": 0.714,
 "e": 10.4,
 "o_ust": 1.27,
-"o_alt": 2.38,
-"p_iddaa": 0.652,
+"o_alt": 2.37,
+"p_iddaa": 0.651,
 "deger_ust": 0.907,
-"deger_alt": 0.68
+"deger_alt": 0.677
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -122,10 +122,10 @@
 "p": 0.706,
 "e": 10.4,
 "o_ust": 1.2,
-"o_alt": 2.67,
-"p_iddaa": 0.69,
+"o_alt": 2.66,
+"p_iddaa": 0.689,
 "deger_ust": 0.848,
-"deger_alt": 0.784
+"deger_alt": 0.781
 },
 {
 "t": "2026-12-26T20:00Z",
@@ -135,11 +135,11 @@
 "barem": "8.5",
 "p": 0.693,
 "e": 10.3,
-"o_ust": 1.24,
-"o_alt": 2.5,
-"p_iddaa": 0.668,
-"deger_ust": 0.859,
-"deger_alt": 0.768
+"o_ust": 1.25,
+"o_alt": 2.49,
+"p_iddaa": 0.666,
+"deger_ust": 0.866,
+"deger_alt": 0.765
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -149,11 +149,11 @@
 "barem": "9.5",
 "p": 0.693,
 "e": 11.7,
-"o_ust": 1.24,
-"o_alt": 2.49,
-"p_iddaa": 0.668,
-"deger_ust": 0.859,
-"deger_alt": 0.765
+"o_ust": 1.2,
+"o_alt": 2.69,
+"p_iddaa": 0.692,
+"deger_ust": 0.831,
+"deger_alt": 0.827
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -178,10 +178,10 @@
 "p": 0.683,
 "e": 10.2,
 "o_ust": 1.21,
-"o_alt": 2.63,
-"p_iddaa": 0.685,
+"o_alt": 2.62,
+"p_iddaa": 0.684,
 "deger_ust": 0.826,
-"deger_alt": 0.834
+"deger_alt": 0.831
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -191,11 +191,11 @@
 "barem": "9.5",
 "p": 0.674,
 "e": 11.4,
-"o_ust": 1.35,
-"o_alt": 2.14,
-"p_iddaa": 0.613,
-"deger_ust": 0.91,
-"deger_alt": 0.698
+"o_ust": 1.37,
+"o_alt": 2.09,
+"p_iddaa": 0.604,
+"deger_ust": 0.923,
+"deger_alt": 0.682
 },
 {
 "t": "2026-12-26T19:45Z",
@@ -203,13 +203,13 @@
 "dep": "St. Gilloise",
 "lig": "Belçika Pro Lig",
 "barem": "8.5",
-"p": 0.669,
+"p": 0.667,
 "e": 10.2,
 "o_ust": 1.27,
 "o_alt": 2.38,
 "p_iddaa": 0.652,
-"deger_ust": 0.849,
-"deger_alt": 0.788
+"deger_ust": 0.847,
+"deger_alt": 0.792
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -226,6 +226,20 @@
 "deger_alt": 0.81
 },
 {
+"t": "2026-12-26T15:00Z",
+"ev": "Ipswich",
+"dep": "Brentford",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.656,
+"e": 10.0,
+"o_ust": 1.32,
+"o_alt": 2.22,
+"p_iddaa": 0.627,
+"deger_ust": 0.866,
+"deger_alt": 0.763
+},
+{
 "t": "2026-12-26T16:15Z",
 "ev": "Avellino",
 "dep": "Juve Stabia",
@@ -233,25 +247,11 @@
 "barem": "8.5",
 "p": 0.656,
 "e": 10.1,
-"o_ust": 1.36,
-"o_alt": 2.12,
-"p_iddaa": 0.609,
-"deger_ust": 0.892,
-"deger_alt": 0.729
-},
-{
-"t": "2026-12-26T15:00Z",
-"ev": "Ipswich",
-"dep": "Brentford",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.655,
-"e": 10.0,
-"o_ust": 1.32,
-"o_alt": 2.26,
-"p_iddaa": 0.631,
-"deger_ust": 0.865,
-"deger_alt": 0.779
+"o_ust": 1.43,
+"o_alt": 1.98,
+"p_iddaa": 0.581,
+"deger_ust": 0.938,
+"deger_alt": 0.681
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -261,11 +261,11 @@
 "barem": "8.5",
 "p": 0.654,
 "e": 9.7,
-"o_ust": 1.36,
-"o_alt": 2.13,
-"p_iddaa": 0.61,
-"deger_ust": 0.889,
-"deger_alt": 0.738
+"o_ust": 1.39,
+"o_alt": 2.08,
+"p_iddaa": 0.599,
+"deger_ust": 0.908,
+"deger_alt": 0.721
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -275,11 +275,11 @@
 "barem": "8.5",
 "p": 0.653,
 "e": 9.9,
-"o_ust": 1.27,
-"o_alt": 2.37,
-"p_iddaa": 0.651,
-"deger_ust": 0.829,
-"deger_alt": 0.823
+"o_ust": 1.3,
+"o_alt": 2.28,
+"p_iddaa": 0.637,
+"deger_ust": 0.848,
+"deger_alt": 0.792
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -287,13 +287,13 @@
 "dep": "Leeds",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.645,
+"p": 0.644,
 "e": 9.8,
-"o_ust": 1.36,
-"o_alt": 2.12,
-"p_iddaa": 0.609,
-"deger_ust": 0.877,
-"deger_alt": 0.753
+"o_ust": 1.39,
+"o_alt": 2.07,
+"p_iddaa": 0.598,
+"deger_ust": 0.896,
+"deger_alt": 0.736
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -317,11 +317,11 @@
 "barem": "8.5",
 "p": 0.641,
 "e": 9.9,
-"o_ust": 1.35,
-"o_alt": 2.14,
-"p_iddaa": 0.613,
-"deger_ust": 0.865,
-"deger_alt": 0.769
+"o_ust": 1.36,
+"o_alt": 2.11,
+"p_iddaa": 0.608,
+"deger_ust": 0.871,
+"deger_alt": 0.758
 },
 {
 "t": "2026-12-26T19:45Z",
@@ -345,11 +345,11 @@
 "barem": "9.5",
 "p": 0.637,
 "e": 11.1,
-"o_ust": 1.34,
-"o_alt": 2.18,
-"p_iddaa": 0.619,
-"deger_ust": 0.853,
-"deger_alt": 0.792
+"o_ust": 1.36,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
+"deger_ust": 0.866,
+"deger_alt": 0.77
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -359,11 +359,11 @@
 "barem": "8.5",
 "p": 0.629,
 "e": 9.8,
-"o_ust": 1.32,
-"o_alt": 2.21,
-"p_iddaa": 0.626,
-"deger_ust": 0.83,
-"deger_alt": 0.82
+"o_ust": 1.33,
+"o_alt": 2.19,
+"p_iddaa": 0.622,
+"deger_ust": 0.836,
+"deger_alt": 0.813
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -415,11 +415,11 @@
 "barem": "9.5",
 "p": 0.6,
 "e": 10.9,
-"o_ust": 1.35,
-"o_alt": 2.14,
-"p_iddaa": 0.613,
-"deger_ust": 0.81,
-"deger_alt": 0.857
+"o_ust": 1.36,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
+"deger_ust": 0.816,
+"deger_alt": 0.848
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -429,11 +429,11 @@
 "barem": "10.5",
 "p": 0.6,
 "e": 11.7,
-"o_ust": 1.46,
-"o_alt": 1.92,
-"p_iddaa": 0.568,
-"deger_ust": 0.876,
-"deger_alt": 0.768
+"o_ust": 1.39,
+"o_alt": 2.05,
+"p_iddaa": 0.596,
+"deger_ust": 0.834,
+"deger_alt": 0.82
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -499,11 +499,11 @@
 "barem": "9.5",
 "p": 0.564,
 "e": 10.3,
-"o_ust": 1.47,
-"o_alt": 1.9,
-"p_iddaa": 0.564,
-"deger_ust": 0.829,
-"deger_alt": 0.829
+"o_ust": 1.48,
+"o_alt": 1.89,
+"p_iddaa": 0.561,
+"deger_ust": 0.835,
+"deger_alt": 0.824
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -513,11 +513,11 @@
 "barem": "9.5",
 "p": 0.561,
 "e": 10.2,
-"o_ust": 1.43,
-"o_alt": 1.98,
-"p_iddaa": 0.581,
-"deger_ust": 0.802,
-"deger_alt": 0.869
+"o_ust": 1.44,
+"o_alt": 1.97,
+"p_iddaa": 0.578,
+"deger_ust": 0.808,
+"deger_alt": 0.865
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -539,13 +539,13 @@
 "dep": "St. Gilloise",
 "lig": "Belçika Pro Lig",
 "barem": "9.5",
-"p": 0.55,
+"p": 0.548,
 "e": 10.2,
 "o_ust": 1.52,
 "o_alt": 1.82,
 "p_iddaa": 0.545,
-"deger_ust": 0.836,
-"deger_alt": 0.818
+"deger_ust": 0.833,
+"deger_alt": 0.823
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -595,13 +595,13 @@
 "dep": "Brentford",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.538,
+"p": 0.539,
 "e": 10.0,
 "o_ust": 1.59,
 "o_alt": 1.73,
 "p_iddaa": 0.521,
-"deger_ust": 0.855,
-"deger_alt": 0.8
+"deger_ust": 0.857,
+"deger_alt": 0.798
 },
 {
 "t": "2026-12-26T17:15Z",
@@ -656,8 +656,8 @@
 "o_ust": 1.63,
 "o_alt": 1.69,
 "p_iddaa": 0.509,
-"deger_ust": 0.862,
-"deger_alt": 0.796
+"deger_ust": 0.863,
+"deger_alt": 0.795
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -698,7 +698,7 @@
 "o_ust": 1.66,
 "o_alt": 1.65,
 "p_iddaa": 0.498,
-"deger_ust": 0.854,
+"deger_ust": 0.853,
 "deger_alt": 0.802
 },
 {
@@ -794,10 +794,10 @@
 "p": 0.476,
 "e": 10.5,
 "o_ust": 1.98,
-"o_alt": 1.44,
-"p_iddaa": 0.421,
+"o_alt": 1.43,
+"p_iddaa": 0.419,
 "deger_ust": 0.943,
-"deger_alt": 0.754
+"deger_alt": 0.749
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -861,13 +861,13 @@
 "dep": "St. Gilloise",
 "lig": "Belçika Pro Lig",
 "barem": "10.5",
-"p": 0.435,
+"p": 0.433,
 "e": 10.2,
 "o_ust": 1.89,
 "o_alt": 1.48,
 "p_iddaa": 0.439,
-"deger_ust": 0.821,
-"deger_alt": 0.837
+"deger_ust": 0.818,
+"deger_alt": 0.84
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -891,11 +891,11 @@
 "barem": "10.5",
 "p": 0.427,
 "e": 10.1,
-"o_ust": 2.11,
-"o_alt": 1.37,
-"p_iddaa": 0.394,
-"deger_ust": 0.902,
-"deger_alt": 0.785
+"o_ust": 2.27,
+"o_alt": 1.31,
+"p_iddaa": 0.366,
+"deger_ust": 0.97,
+"deger_alt": 0.75
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -903,13 +903,13 @@
 "dep": "Brentford",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.414,
+"p": 0.415,
 "e": 10.0,
-"o_ust": 2.0,
-"o_alt": 1.43,
-"p_iddaa": 0.417,
-"deger_ust": 0.828,
-"deger_alt": 0.838
+"o_ust": 2.02,
+"o_alt": 1.41,
+"p_iddaa": 0.411,
+"deger_ust": 0.838,
+"deger_alt": 0.825
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -933,11 +933,11 @@
 "barem": "10.5",
 "p": 0.413,
 "e": 9.9,
-"o_ust": 2.08,
-"o_alt": 1.39,
-"p_iddaa": 0.401,
-"deger_ust": 0.86,
-"deger_alt": 0.816
+"o_ust": 2.12,
+"o_alt": 1.36,
+"p_iddaa": 0.391,
+"deger_ust": 0.876,
+"deger_alt": 0.798
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -947,11 +947,11 @@
 "barem": "10.5",
 "p": 0.412,
 "e": 9.9,
-"o_ust": 1.9,
-"o_alt": 1.47,
-"p_iddaa": 0.436,
-"deger_ust": 0.783,
-"deger_alt": 0.864
+"o_ust": 1.96,
+"o_alt": 1.44,
+"p_iddaa": 0.424,
+"deger_ust": 0.808,
+"deger_alt": 0.847
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -975,11 +975,11 @@
 "barem": "10.5",
 "p": 0.397,
 "e": 9.8,
-"o_ust": 2.11,
-"o_alt": 1.36,
-"p_iddaa": 0.392,
-"deger_ust": 0.838,
-"deger_alt": 0.82
+"o_ust": 2.15,
+"o_alt": 1.34,
+"p_iddaa": 0.384,
+"deger_ust": 0.853,
+"deger_alt": 0.808
 },
 {
 "t": "2026-12-26T19:45Z",
@@ -990,10 +990,10 @@
 "p": 0.395,
 "e": 9.8,
 "o_ust": 2.31,
-"o_alt": 1.29,
-"p_iddaa": 0.358,
+"o_alt": 1.3,
+"p_iddaa": 0.36,
 "deger_ust": 0.911,
-"deger_alt": 0.781
+"deger_alt": 0.787
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1003,11 +1003,11 @@
 "barem": "10.5",
 "p": 0.389,
 "e": 9.8,
-"o_ust": 2.03,
-"o_alt": 1.41,
-"p_iddaa": 0.41,
-"deger_ust": 0.79,
-"deger_alt": 0.861
+"o_ust": 2.06,
+"o_alt": 1.39,
+"p_iddaa": 0.403,
+"deger_ust": 0.802,
+"deger_alt": 0.849
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1017,11 +1017,11 @@
 "barem": "10.5",
 "p": 0.387,
 "e": 9.7,
-"o_ust": 2.1,
-"o_alt": 1.37,
-"p_iddaa": 0.395,
-"deger_ust": 0.812,
-"deger_alt": 0.84
+"o_ust": 2.15,
+"o_alt": 1.35,
+"p_iddaa": 0.386,
+"deger_ust": 0.832,
+"deger_alt": 0.828
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1335,8 +1335,8 @@
 "ev": "Everton",
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
-"o": 1.78,
-"p_piyasa": 0.481
+"o": 1.77,
+"p_piyasa": 0.482
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1415,8 +1415,8 @@
 "ev": "Standard",
 "dep": "St. Gilloise",
 "lig": "Belçika Pro Lig",
-"o": 1.6,
-"p_piyasa": 0.534
+"o": 1.62,
+"p_piyasa": 0.526
 }
 ],
 "atlanan": 0

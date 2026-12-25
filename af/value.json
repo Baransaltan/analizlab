@@ -1,5 +1,5 @@
 {
-"t": "2026-12-24T23:15Z",
+"t": "2026-12-25T00:11Z",
 "korner": [
 {
 "t": "2026-12-26T12:30Z",
@@ -180,8 +180,8 @@
 "o_ust": 1.32,
 "o_alt": 2.22,
 "p_iddaa": 0.627,
-"deger_ust": 0.863,
-"deger_alt": 0.768
+"deger_ust": 0.864,
+"deger_alt": 0.767
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -220,10 +220,10 @@
 "p": 0.644,
 "e": 9.8,
 "o_ust": 1.39,
-"o_alt": 2.07,
-"p_iddaa": 0.598,
+"o_alt": 2.06,
+"p_iddaa": 0.597,
 "deger_ust": 0.896,
-"deger_alt": 0.736
+"deger_alt": 0.733
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -247,10 +247,10 @@
 "barem": "8.5",
 "p": 0.641,
 "e": 9.9,
-"o_ust": 1.36,
+"o_ust": 1.37,
 "o_alt": 2.11,
-"p_iddaa": 0.608,
-"deger_ust": 0.872,
+"p_iddaa": 0.606,
+"deger_ust": 0.879,
 "deger_alt": 0.756
 },
 {
@@ -457,11 +457,11 @@
 "barem": "9.5",
 "p": 0.536,
 "e": 10.0,
-"o_ust": 1.61,
+"o_ust": 1.6,
 "o_alt": 1.72,
-"p_iddaa": 0.517,
-"deger_ust": 0.862,
-"deger_alt": 0.799
+"p_iddaa": 0.518,
+"deger_ust": 0.858,
+"deger_alt": 0.798
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -485,11 +485,11 @@
 "barem": "9.5",
 "p": 0.523,
 "e": 9.9,
-"o_ust": 1.67,
-"o_alt": 1.65,
-"p_iddaa": 0.497,
-"deger_ust": 0.873,
-"deger_alt": 0.788
+"o_ust": 1.65,
+"o_alt": 1.67,
+"p_iddaa": 0.503,
+"deger_ust": 0.862,
+"deger_alt": 0.797
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -513,11 +513,11 @@
 "barem": "9.5",
 "p": 0.513,
 "e": 9.8,
-"o_ust": 1.7,
-"o_alt": 1.63,
-"p_iddaa": 0.489,
-"deger_ust": 0.873,
-"deger_alt": 0.793
+"o_ust": 1.66,
+"o_alt": 1.65,
+"p_iddaa": 0.498,
+"deger_ust": 0.852,
+"deger_alt": 0.803
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -555,11 +555,11 @@
 "barem": "9.5",
 "p": 0.5,
 "e": 9.8,
-"o_ust": 1.65,
-"o_alt": 1.67,
-"p_iddaa": 0.503,
-"deger_ust": 0.824,
-"deger_alt": 0.836
+"o_ust": 1.63,
+"o_alt": 1.69,
+"p_iddaa": 0.509,
+"deger_ust": 0.814,
+"deger_alt": 0.846
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -689,6 +689,20 @@
 },
 {
 "t": "2026-12-26T15:00Z",
+"ev": "Ipswich",
+"dep": "Brentford",
+"lig": "İngiltere Premier Lig",
+"barem": "10.5",
+"p": 0.413,
+"e": 10.0,
+"o_ust": 2.02,
+"o_alt": 1.41,
+"p_iddaa": 0.411,
+"deger_ust": 0.833,
+"deger_alt": 0.828
+},
+{
+"t": "2026-12-26T15:00Z",
 "ev": "Kortrijk",
 "dep": "Cercle Brugge",
 "lig": "Belçika Pro Lig",
@@ -700,20 +714,6 @@
 "p_iddaa": 0.424,
 "deger_ust": 0.808,
 "deger_alt": 0.846
-},
-{
-"t": "2026-12-26T15:00Z",
-"ev": "Ipswich",
-"dep": "Brentford",
-"lig": "İngiltere Premier Lig",
-"barem": "10.5",
-"p": 0.412,
-"e": 10.0,
-"o_ust": 2.02,
-"o_alt": 1.41,
-"p_iddaa": 0.411,
-"deger_ust": 0.833,
-"deger_alt": 0.829
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -737,10 +737,10 @@
 "barem": "10.5",
 "p": 0.396,
 "e": 9.8,
-"o_ust": 2.15,
+"o_ust": 2.18,
 "o_alt": 1.34,
-"p_iddaa": 0.384,
-"deger_ust": 0.852,
+"p_iddaa": 0.381,
+"deger_ust": 0.864,
 "deger_alt": 0.809
 },
 {

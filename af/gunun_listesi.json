@@ -1570,21 +1570,6 @@ null,
 },
 {
 "t": "2026-12-26T15:00Z",
-"ev": "Huddersfield",
-"dep": "Blackpool",
-"lig": "İng League One",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.688,
-"o": 1.2,
-"q": 0.688,
-"v": 0.826,
-"o0": 1.2,
-"p0": 0.688
-},
-{
-"t": "2026-12-26T15:00Z",
 "ev": "Southend",
 "dep": "Hornchurch",
 "lig": "İng National",
@@ -1599,7 +1584,7 @@ null,
 "p0": 0.679
 }
 ],
-"guncel": "2026-12-25T13:17Z",
+"guncel": "2026-12-25T13:42Z",
 "gecmis": {
 "2026-12-02": [
 {

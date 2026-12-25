@@ -1,5 +1,5 @@
 {
-"t": "2026-12-25T17:27Z",
+"t": "2026-12-25T19:27Z",
 "korner": [
 {
 "t": "2026-12-26T12:30Z",
@@ -77,13 +77,13 @@
 "dep": "Derby",
 "lig": "İngiltere Championship",
 "barem": "8.5",
-"p": 0.718,
-"e": 10.7,
+"p": 0.716,
+"e": 10.6,
 "o_ust": 1.14,
 "o_alt": 3.07,
 "p_iddaa": 0.729,
-"deger_ust": 0.818,
-"deger_alt": 0.867
+"deger_ust": 0.816,
+"deger_alt": 0.872
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -164,10 +164,10 @@
 "p": 0.686,
 "e": 9.9,
 "o_ust": 1.24,
-"o_alt": 2.5,
-"p_iddaa": 0.668,
+"o_alt": 2.51,
+"p_iddaa": 0.669,
 "deger_ust": 0.85,
-"deger_alt": 0.786
+"deger_alt": 0.789
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -290,10 +290,10 @@
 "p": 0.646,
 "e": 9.8,
 "o_ust": 1.36,
-"o_alt": 2.11,
-"p_iddaa": 0.608,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
 "deger_ust": 0.879,
-"deger_alt": 0.747
+"deger_alt": 0.75
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -362,8 +362,8 @@
 "o_ust": 1.32,
 "o_alt": 2.21,
 "p_iddaa": 0.626,
-"deger_ust": 0.83,
-"deger_alt": 0.821
+"deger_ust": 0.829,
+"deger_alt": 0.822
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -418,8 +418,8 @@
 "o_ust": 1.35,
 "o_alt": 2.14,
 "p_iddaa": 0.613,
-"deger_ust": 0.81,
-"deger_alt": 0.856
+"deger_ust": 0.809,
+"deger_alt": 0.857
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -455,13 +455,13 @@
 "dep": "Derby",
 "lig": "İngiltere Championship",
 "barem": "9.5",
-"p": 0.595,
-"e": 10.7,
+"p": 0.593,
+"e": 10.6,
 "o_ust": 1.31,
 "o_alt": 2.27,
 "p_iddaa": 0.634,
-"deger_ust": 0.78,
-"deger_alt": 0.918
+"deger_ust": 0.777,
+"deger_alt": 0.924
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -653,11 +653,11 @@
 "barem": "10.5",
 "p": 0.529,
 "e": 10.9,
-"o_ust": 1.63,
-"o_alt": 1.69,
-"p_iddaa": 0.509,
-"deger_ust": 0.863,
-"deger_alt": 0.795
+"o_ust": 1.62,
+"o_alt": 1.71,
+"p_iddaa": 0.514,
+"deger_ust": 0.857,
+"deger_alt": 0.805
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -671,7 +671,7 @@
 "o_alt": 1.67,
 "p_iddaa": 0.503,
 "deger_ust": 0.861,
-"deger_alt": 0.798
+"deger_alt": 0.799
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -735,13 +735,13 @@
 "dep": "Derby",
 "lig": "İngiltere Championship",
 "barem": "10.5",
-"p": 0.502,
-"e": 10.7,
+"p": 0.5,
+"e": 10.6,
 "o_ust": 1.57,
 "o_alt": 1.77,
 "p_iddaa": 0.53,
-"deger_ust": 0.788,
-"deger_alt": 0.882
+"deger_ust": 0.784,
+"deger_alt": 0.886
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -749,13 +749,13 @@
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.498,
+"p": 0.497,
 "e": 9.8,
 "o_ust": 1.61,
 "o_alt": 1.71,
 "p_iddaa": 0.515,
-"deger_ust": 0.802,
-"deger_alt": 0.858
+"deger_ust": 0.8,
+"deger_alt": 0.86
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -824,7 +824,7 @@
 "o_ust": 1.81,
 "o_alt": 1.53,
 "p_iddaa": 0.458,
-"deger_ust": 0.833,
+"deger_ust": 0.832,
 "deger_alt": 0.826
 },
 {
@@ -936,8 +936,8 @@
 "o_ust": 2.08,
 "o_alt": 1.39,
 "p_iddaa": 0.401,
-"deger_ust": 0.86,
-"deger_alt": 0.815
+"deger_ust": 0.859,
+"deger_alt": 0.816
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -975,10 +975,10 @@
 "barem": "10.5",
 "p": 0.399,
 "e": 9.8,
-"o_ust": 2.12,
+"o_ust": 2.11,
 "o_alt": 1.36,
-"p_iddaa": 0.391,
-"deger_ust": 0.845,
+"p_iddaa": 0.392,
+"deger_ust": 0.841,
 "deger_alt": 0.818
 },
 {
@@ -1001,13 +1001,13 @@
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.389,
+"p": 0.388,
 "e": 9.8,
 "o_ust": 2.03,
 "o_alt": 1.41,
 "p_iddaa": 0.41,
-"deger_ust": 0.79,
-"deger_alt": 0.861
+"deger_ust": 0.788,
+"deger_alt": 0.863
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1160,23 +1160,6 @@
 },
 {
 "t": "2026-12-26T15:00Z",
-"ev": "Preston",
-"dep": "Derby",
-"lig": "İngiltere Championship",
-"o": 1.76,
-"p_model": 0.4869,
-"p_piyasa": 0.4854,
-"edge": 0.0015,
-"ev_": -0.1431,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.485 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.487; piyasadan fark +0.001. Beklenen gol 2.55, son10 Üst oranı 0.40, KG Var oranı 0.50.",
-"iddaa oranıyla model beklenen getirisi -14.3% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
-"t": "2026-12-26T15:00Z",
 "ev": "Notts County",
 "dep": "Cambridge",
 "lig": "İng League One",
@@ -1207,6 +1190,23 @@
 "Piyasa marjsız Üst olasılığı 0.510 (Üst+Alt oranından).",
 "Model Üst olasılığı 0.511; piyasadan fark +0.000. Beklenen gol 3.05, son10 Üst oranı 0.65, KG Var oranı 0.55.",
 "iddaa oranıyla model beklenen getirisi -14.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2026-12-26T15:00Z",
+"ev": "Preston",
+"dep": "Derby",
+"lig": "İngiltere Championship",
+"o": 1.8,
+"p_model": 0.4765,
+"p_piyasa": 0.4767,
+"edge": -0.0002,
+"ev_": -0.1422,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.477 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.477; piyasadan fark -0.000. Beklenen gol 2.55, son10 Üst oranı 0.40, KG Var oranı 0.50.",
+"iddaa oranıyla model beklenen getirisi -14.2% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -1248,16 +1248,16 @@
 "ev": "Everton",
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
-"o": 1.92,
-"p_model": 0.4406,
-"p_piyasa": 0.4451,
-"edge": -0.0045,
-"ev_": -0.1541,
+"o": 1.94,
+"p_model": 0.4356,
+"p_piyasa": 0.4409,
+"edge": -0.0053,
+"ev_": -0.155,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.445 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.441; piyasadan fark -0.005. Beklenen gol 2.45, son10 Üst oranı 0.50, KG Var oranı 0.50.",
-"iddaa oranıyla model beklenen getirisi -15.4% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.441 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.436; piyasadan fark -0.005. Beklenen gol 2.45, son10 Üst oranı 0.50, KG Var oranı 0.50.",
+"iddaa oranıyla model beklenen getirisi -15.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -1335,8 +1335,8 @@
 "ev": "Everton",
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
-"o": 1.77,
-"p_piyasa": 0.482
+"o": 1.8,
+"p_piyasa": 0.477
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -1353,6 +1353,14 @@
 "lig": "İngiltere Championship",
 "o": 1.73,
 "p_piyasa": 0.494
+},
+{
+"t": "2026-12-26T15:00Z",
+"ev": "Preston",
+"dep": "Derby",
+"lig": "İngiltere Championship",
+"o": 1.6,
+"p_piyasa": 0.534
 },
 {
 "t": "2026-12-26T15:00Z",

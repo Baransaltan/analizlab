@@ -1,5 +1,5 @@
 {
-"t": "2026-12-25T23:12Z",
+"t": "2026-12-25T23:23Z",
 "korner": [
 {
 "t": "2026-12-26T12:30Z",
@@ -212,6 +212,20 @@
 "deger_alt": 0.672
 },
 {
+"t": "2026-12-27T14:00Z",
+"ev": "Mantova",
+"dep": "Padova",
+"lig": "İtalya Serie B",
+"barem": "8.5",
+"p": 0.685,
+"e": 10.1,
+"o_ust": 1.35,
+"o_alt": 2.13,
+"p_iddaa": 0.612,
+"deger_ust": 0.924,
+"deger_alt": 0.672
+},
+{
 "t": "2026-12-26T15:00Z",
 "ev": "Tottenham",
 "dep": "Bournemouth",
@@ -224,6 +238,20 @@
 "p_iddaa": 0.685,
 "deger_ust": 0.827,
 "deger_alt": 0.832
+},
+{
+"t": "2026-12-27T14:00Z",
+"ev": "Coventry",
+"dep": "Chelsea",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.679,
+"e": 10.1,
+"o_ust": 1.28,
+"o_alt": 2.36,
+"p_iddaa": 0.648,
+"deger_ust": 0.869,
+"deger_alt": 0.758
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -395,6 +423,20 @@
 },
 {
 "t": "2026-12-26T15:00Z",
+"ev": "Lincoln",
+"dep": "West Brom",
+"lig": "İngiltere Championship",
+"barem": "8.5",
+"p": 0.645,
+"e": 9.9,
+"o_ust": 1.28,
+"o_alt": 2.34,
+"p_iddaa": 0.646,
+"deger_ust": 0.826,
+"deger_alt": 0.83
+},
+{
+"t": "2026-12-26T15:00Z",
 "ev": "Fulham",
 "dep": "Brighton",
 "lig": "İngiltere Premier Lig",
@@ -530,7 +572,7 @@
 "o_ust": 1.58,
 "o_alt": 1.74,
 "p_iddaa": 0.524,
-"deger_ust": 0.955,
+"deger_ust": 0.956,
 "deger_alt": 0.688
 },
 {
@@ -716,6 +758,34 @@
 "deger_alt": 0.8
 },
 {
+"t": "2026-12-27T14:00Z",
+"ev": "Mantova",
+"dep": "Padova",
+"lig": "İtalya Serie B",
+"barem": "9.5",
+"p": 0.56,
+"e": 10.1,
+"o_ust": 1.65,
+"o_alt": 1.66,
+"p_iddaa": 0.502,
+"deger_ust": 0.923,
+"deger_alt": 0.731
+},
+{
+"t": "2026-12-27T14:00Z",
+"ev": "Coventry",
+"dep": "Chelsea",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.556,
+"e": 10.1,
+"o_ust": 1.54,
+"o_alt": 1.8,
+"p_iddaa": 0.539,
+"deger_ust": 0.856,
+"deger_alt": 0.8
+},
+{
 "t": "2026-12-26T12:30Z",
 "ev": "Club Brugge",
 "dep": "Charleroi",
@@ -854,6 +924,20 @@
 "p_iddaa": 0.537,
 "deger_ust": 0.832,
 "deger_alt": 0.834
+},
+{
+"t": "2026-12-27T14:00Z",
+"ev": "Catanzaro",
+"dep": "Empoli",
+"lig": "İtalya Serie B",
+"barem": "9.5",
+"p": 0.535,
+"e": 9.9,
+"o_ust": 1.54,
+"o_alt": 1.8,
+"p_iddaa": 0.539,
+"deger_ust": 0.824,
+"deger_alt": 0.837
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -1029,13 +1113,13 @@
 "dep": "Benevento",
 "lig": "İtalya Serie B",
 "barem": "9.5",
-"p": 0.487,
+"p": 0.486,
 "e": 9.5,
 "o_ust": 2.01,
 "o_alt": 1.41,
 "p_iddaa": 0.412,
-"deger_ust": 0.978,
-"deger_alt": 0.724
+"deger_ust": 0.977,
+"deger_alt": 0.725
 },
 {
 "t": "2026-12-26T12:30Z",
@@ -1421,13 +1505,13 @@
 "dep": "Benevento",
 "lig": "İtalya Serie B",
 "barem": "10.5",
-"p": 0.362,
+"p": 0.361,
 "e": 9.5,
 "o_ust": 2.67,
 "o_alt": 1.2,
 "p_iddaa": 0.31,
-"deger_ust": 0.965,
-"deger_alt": 0.766
+"deger_ust": 0.964,
+"deger_alt": 0.767
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -1935,8 +2019,8 @@
 "ev": "Virtus Entella",
 "dep": "Benevento",
 "lig": "İtalya Serie B",
-"o": 1.71,
-"p_piyasa": 0.5
+"o": 1.72,
+"p_piyasa": 0.497
 }
 ],
 "atlanan": 0

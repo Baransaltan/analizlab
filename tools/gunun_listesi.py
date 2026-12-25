@@ -1,11 +1,16 @@
 """Günün listesi: programın TEK karar listesi.
 - Her gün TR saatiyle 10:30'dan sonraki ilk çalışmada kurulur ve DONDURULUR; gün içindeki güncellemeler listeyi değiştirmez,
   yalnız durum ekler (simülasyon düştü, oran düştü). Kapsam: donma anından ertesi gün 10:30'a kadar başlayan maçlar.
-- Kurallar (karnede ölçülenler): MS favori, 2.5 Üst, Korner 8.5 Üst (iddaa korner bahsini açtıysa) — simülasyon %67+,
+- Kurallar (karnede ölçülenler): MS favori ve 2.5 Üst simülasyon %67+, Korner 8.5 Üst simülasyon %72+ (iddaa korner bahsini açtıysa),
   iddaa oranı zorunlu; karnesi zayıf ligler hariç. Basketbol: iddaa'nın en olası çizgisi (272 NBA maçında %71).
+- Korner eşiği 25 Aralık 2026'da %67'den %72'ye çıktı: iki sezonluk testte %67-72 arası kornerler %68, %72+ olanlar %78 tuttu;
+  liste isabeti 2025-26'da %71,1 -> %74,3, 2026-27'de %71,5 -> %75,4 (iki sezon birlikte +3,5 puan, %95 aralık +0,5..+6,8).
+- Sonuçlanan seçimlere nedeni yazılır (tools/neden.py); 19 Aralık öncesi günler 'gecmis' altında, o sabahki verilerle yeniden kurulmuştur.
 - En fazla 10 seçim, maç başına 1 seçim. Sonuçlar karne dosyalarından işlenir; geçmiş günler arşivde kalır (silinmez).
 Çıktı: af/gunun_listesi.json"""
 import json, datetime as dt, os, collections
+try: import neden as ND
+except Exception as _e: ND = None; print('neden modülü yok', _e)
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(K, 'af/gunun_listesi.json')
 TR = dt.timezone(dt.timedelta(hours=3))
@@ -19,6 +24,8 @@ S = (J('af/sim.json', {}) or {}).get('maclar', [])
 KG = (J('af/karne_gun.json', {}) or {}).get('maclar', [])
 BQ = (J('oran/base.json', {}) or {}).get('bask') or {}
 GIR, CIK, MAKS, OMIN = .67, .62, 10, 1.20
+GIRK, CIKK = .72, .67   # korner: giriş ve uyarı eşiği
+DEGISIM = [{'gun': '2026-12-26', 'ad': 'Korner eşiği %67 → %72'}]   # karnede gösterilen kural değişiklikleri
 
 def t_of(m): return m.get('t') or ((m.get('tarih') or '') + 'T' + (m.get('saat') or '12:00') + 'Z')
 def kural(l, g=''):
@@ -52,7 +59,7 @@ def adaylar(bas, bit):
         u = (m.get('ust') or {}).get('2.5'); ua = (n.get('ua') or {}).get('2.5')
         if u is not None and u >= GIR and ua and ua[1]: C.append(dict(base, s='2.5 Üst', k='u25', p=u, o=ua[1]))
         ko = ((m.get('korner') or {}).get('ust') or {}).get('8.5'); nk = (n.get('kor') or {}).get('8.5')
-        if ko is not None and ko >= GIR and nk and nk[1]: C.append(dict(base, s='Korner 8.5 Üst', k='kor', p=ko, o=nk[1]))
+        if ko is not None and ko >= GIRK and nk and nk[1]: C.append(dict(base, s='Korner 8.5 Üst', k='kor', p=ko, o=nk[1]))
     C = [c for c in C if c['o'] >= OMIN and not zayif(c['k'], c['lig'])]
     for g in BQ.get('games') or []:
         x = g.get('secim'); t = (g.get('t') or '')[:16] + 'Z'
@@ -105,7 +112,7 @@ def durum(c):
             else: p = ((m.get('korner') or {}).get('ust') or {}).get('8.5'); o = ((n.get('kor') or {}).get('8.5') or [None, None])[1]
             c['p_simdi'] = round(p, 3) if p is not None else None; c['o_simdi'] = o
             u = []
-            if p is not None and p < CIK: u.append('simülasyon %' + str(round(p * 100)) + "'e düştü")
+            if p is not None and p < (CIKK if c['k'] == 'kor' else CIK): u.append('simülasyon %' + str(round(p * 100)) + "'e düştü")
             if o and c.get('o0') and o <= c['o0'] * .92: u.append('oran %.2f → %.2f düştü' % (c['o0'], o))
             if o is None and c['k'] == 'kor': u.append("iddaa korner bahsini kapattı")
             c['uyari'] = '; '.join(u) or None
@@ -114,7 +121,7 @@ def durum(c):
 if not G.get('gun') or (G['gun'] != nt.strftime('%Y-%m-%d') and nt.strftime('%H:%M') >= '10:30'):
     A = G.get('arsiv') or {}
     if G.get('gun'): A[G['gun']] = G.get('liste') or []
-    yeni = kur(); yeni['arsiv'] = dict(sorted(A.items())[-60:]); G = yeni
+    yeni = kur(); yeni['arsiv'] = dict(sorted(A.items())[-60:]); yeni['gecmis'] = G.get('gecmis') or {}; G = yeni
     print('günün listesi donduruldu:', len(G['liste']), 'seçim')
 for c in G.get('liste') or []:
     durum(c); w, sk = sonuc(c)
@@ -124,6 +131,11 @@ for gun, L in (G.get('arsiv') or {}).items():
         if c.get('w') is None:
             w, sk = sonuc(c)
             if w is not None: c['w'] = w; c['skor'] = sk
+# neden tuttu / tutmadı (yalnız sonuçlananlar; hata olursa liste etkilenmez)
+if ND:
+    for L in [G.get('liste') or []] + list((G.get('arsiv') or {}).values()) + list((G.get('gecmis') or {}).values()):
+        for c in L: ND.ekle(c, now)
+G['degisim'] = DEGISIM
 # yarının ön listesi: bugünkü listenin bittiği andan 24 saat; her güncellemede yeniden kurulur, yarın 10:30'da dondurulur
 try:
     yb = dt.datetime.fromisoformat(G['bit'].replace('Z', '+00:00'))

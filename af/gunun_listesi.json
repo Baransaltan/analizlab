@@ -84,7 +84,26 @@
 "o_simdi": 1.22,
 "uyari": null,
 "w": 1,
-"skor": "1-4"
+"skor": "1-4",
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "19 korner çıktı (9 yeterdi); beklenti 10,6 idi. Maçta 35 şut vardı; tempo seçimi destekledi.",
+"f": 10.5,
+"d": [
+[
+"Korner",
+10.6,
+19
+],
+[
+"Şut",
+null,
+35
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T12:30Z",
@@ -104,7 +123,26 @@
 "o_simdi": 1.26,
 "uyari": null,
 "w": 1,
-"skor": "3-2"
+"skor": "3-2",
+"ka": 1.26,
+"neden": {
+"e": "hak",
+"m": "16 korner çıktı (9 yeterdi); beklenti 10,4 idi. Maçta 27 şut vardı; tempo seçimi destekledi.",
+"f": 7.5,
+"d": [
+[
+"Korner",
+10.4,
+16
+],
+[
+"Şut",
+null,
+27
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T12:30Z",
@@ -124,7 +162,26 @@
 "o_simdi": 1.24,
 "uyari": null,
 "w": 1,
-"skor": "0-2"
+"skor": "0-2",
+"ka": 1.24,
+"neden": {
+"e": "hak",
+"m": "14 korner çıktı (9 yeterdi); beklenti 10,5 idi. Maçta 24 şut vardı; tempo seçimi destekledi.",
+"f": 5.5,
+"d": [
+[
+"Korner",
+10.5,
+14
+],
+[
+"Şut",
+null,
+24
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T13:00Z",
@@ -144,7 +201,26 @@
 "o_simdi": 1.25,
 "uyari": null,
 "w": 0,
-"skor": "4-0"
+"skor": "4-0",
+"ka": 1.25,
+"neden": {
+"e": "sanssiz",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,5 idi. 34 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.5,
+8
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T14:00Z",
@@ -164,7 +240,26 @@
 "o_simdi": 1.31,
 "uyari": null,
 "w": 0,
-"skor": "4-1"
+"skor": "4-1",
+"ka": 1.31,
+"neden": {
+"e": "sanssiz",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,5 idi. 43 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.5,
+8
+],
+[
+"Şut",
+null,
+43
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T15:00Z",
@@ -184,7 +279,26 @@
 "o_simdi": 1.32,
 "uyari": null,
 "w": 0,
-"skor": "3-3"
+"skor": "3-3",
+"ka": 1.32,
+"neden": {
+"e": "sanssiz",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,4 idi. 30 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.4,
+8
+],
+[
+"Şut",
+null,
+30
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T15:00Z",
@@ -204,7 +318,26 @@
 "o_simdi": 1.24,
 "uyari": null,
 "w": 1,
-"skor": "1-1"
+"skor": "1-1",
+"ka": 1.24,
+"neden": {
+"e": "hak",
+"m": "13 korner çıktı (9 yeterdi); beklenti 10,8 idi. Maçta 23 şut vardı; tempo seçimi destekledi.",
+"f": 4.5,
+"d": [
+[
+"Korner",
+10.8,
+13
+],
+[
+"Şut",
+null,
+23
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T15:00Z",
@@ -224,7 +357,26 @@
 "o_simdi": 1.29,
 "uyari": null,
 "w": 1,
-"skor": "1-1"
+"skor": "1-1",
+"ka": 1.29,
+"neden": {
+"e": "hak",
+"m": "17 korner çıktı (9 yeterdi); beklenti 10,3 idi. Maçta 29 şut vardı; tempo seçimi destekledi.",
+"f": 8.5,
+"d": [
+[
+"Korner",
+10.3,
+17
+],
+[
+"Şut",
+null,
+29
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T16:00Z",
@@ -244,7 +396,26 @@
 "o_simdi": 1.28,
 "uyari": null,
 "w": 0,
-"skor": "1-1"
+"skor": "1-1",
+"ka": 1.28,
+"neden": {
+"e": "sanssiz",
+"m": "2 gol oldu, beklenti 3,5 idi. Pozisyon vardı (toplam xG 3,5), gol olmadı.",
+"f": -0.5,
+"d": [
+[
+"Gol",
+3.5,
+2
+],
+[
+"xG",
+null,
+3.5
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-19T23:00Z",
@@ -261,7 +432,25 @@
 "o0": 1.38,
 "p0": 0.592,
 "w": 1,
-"skor": "108-119"
+"skor": "108-119",
+"neden": {
+"e": "sans",
+"m": "Trail Blazers maçı 11 önde bitirdi, çizgiyi 9,5 sayıyla geçti. Üçlükler: Trail Blazers 18/41 (ortalaması %34), Hornets 13/38 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 9.5,
+"d": [
+[
+"Fark",
+2.3,
+11
+],
+[
+"Trail Blazers üçlük %",
+34,
+44
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T00:00Z",
@@ -278,7 +467,25 @@
 "q": 0.619,
 "v": 0.848,
 "w": 0,
-"skor": "99-91"
+"skor": "99-91",
+"neden": {
+"e": "sanssiz",
+"m": "Magic maçı 8 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Üçlükler: Magic 12/44 (ortalaması %37), Hawks 13/43 (ortalaması %33). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -0.5,
+"d": [
+[
+"Fark",
+-3.3,
+-8
+],
+[
+"Magic üçlük %",
+37,
+27
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T01:00Z",
@@ -295,7 +502,25 @@
 "q": 0.619,
 "v": 0.836,
 "w": 0,
-"skor": "128-107"
+"skor": "128-107",
+"neden": {
+"e": "okuma",
+"m": "Bulls maçı 21 geride bitirdi, çizgiyi 11,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -11.5,
+"d": [
+[
+"Fark",
+-4.5,
+-21
+],
+[
+"Bulls üçlük %",
+35,
+32
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T02:00Z",
@@ -312,7 +537,25 @@
 "q": 0.619,
 "v": 0.842,
 "w": 0,
-"skor": "106-114"
+"skor": "106-114",
+"neden": {
+"e": "okuma",
+"m": "Nuggets maçı 8 geride bitirdi, çizgiyi 9,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -9.5,
+"d": [
+[
+"Fark",
+-2.1,
+-8
+],
+[
+"Nuggets üçlük %",
+35,
+39
+]
+],
+"tam": 1
+}
 }
 ],
 "2026-12-20": [
@@ -334,7 +577,26 @@
 "o_simdi": 1.23,
 "uyari": null,
 "w": 1,
-"skor": "3-0"
+"skor": "3-0",
+"ka": 1.23,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,2).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.5,
+3
+],
+[
+"xG",
+null,
+3.2
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T12:30Z",
@@ -354,7 +616,26 @@
 "o_simdi": 1.27,
 "uyari": null,
 "w": 0,
-"skor": "0-2"
+"skor": "0-2",
+"ka": 1.27,
+"neden": {
+"e": "okuma",
+"m": "7 korner çıktı, 2 eksik kaldı; beklenti 10,3 idi. Maçta yalnız 21 şut vardı: tempo beklenenden düşük kaldı.",
+"f": -1.5,
+"d": [
+[
+"Korner",
+10.3,
+7
+],
+[
+"Şut",
+null,
+21
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T13:00Z",
@@ -374,7 +655,26 @@
 "o_simdi": 1.2,
 "uyari": null,
 "w": 1,
-"skor": "3-2"
+"skor": "3-2",
+"ka": 1.2,
+"neden": {
+"e": "hak",
+"m": "19 korner çıktı (9 yeterdi); beklenti 10,7 idi. Maçta 34 şut vardı; tempo seçimi destekledi.",
+"f": 10.5,
+"d": [
+[
+"Korner",
+10.7,
+19
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T13:30Z",
@@ -394,7 +694,26 @@
 "o_simdi": 1.23,
 "uyari": null,
 "w": 1,
-"skor": "1-2"
+"skor": "1-2",
+"ka": 1.23,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,4 idi. Pozisyonlar da golü destekledi (toplam xG 2,9).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.4,
+3
+],
+[
+"xG",
+null,
+2.9
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T13:30Z",
@@ -414,7 +733,26 @@
 "o_simdi": 1.3,
 "uyari": null,
 "w": 1,
-"skor": "1-4"
+"skor": "1-4",
+"ka": 1.3,
+"neden": {
+"e": "hak",
+"m": "5 gol oldu, beklenti 3,4 idi. Pozisyonlar da golü destekledi (toplam xG 2,7).",
+"f": 2.5,
+"d": [
+[
+"Gol",
+3.4,
+5
+],
+[
+"xG",
+null,
+2.7
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T15:45Z",
@@ -434,7 +772,26 @@
 "o_simdi": 1.18,
 "uyari": null,
 "w": 1,
-"skor": "0-0"
+"skor": "0-0",
+"ka": 1.18,
+"neden": {
+"e": "hak",
+"m": "18 korner çıktı (9 yeterdi); beklenti 10,8 idi. Maçta 43 şut vardı; tempo seçimi destekledi.",
+"f": 9.5,
+"d": [
+[
+"Korner",
+10.8,
+18
+],
+[
+"Şut",
+null,
+43
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T16:00Z",
@@ -454,7 +811,26 @@
 "o_simdi": 1.23,
 "uyari": null,
 "w": 1,
-"skor": "3-0"
+"skor": "3-0",
+"ka": 1.23,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 2,6).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.5,
+3
+],
+[
+"xG",
+null,
+2.6
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T16:30Z",
@@ -474,7 +850,26 @@
 "o_simdi": 1.24,
 "uyari": null,
 "w": 1,
-"skor": "3-2"
+"skor": "3-2",
+"ka": 1.23,
+"neden": {
+"e": "sans",
+"m": "Arsenal 1 farkla kazandı. Ama pozisyonlarda gerideydi (xG 1,2–2,8).",
+"f": 1.0,
+"d": [
+[
+"Fark",
+1.4,
+1
+],
+[
+"xG",
+null,
+"1,2–2,8"
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T20:00Z",
@@ -494,7 +889,26 @@
 "o_simdi": null,
 "uyari": "iddaa korner bahsini kapattı",
 "w": 1,
-"skor": "0-3"
+"skor": "0-3",
+"ka": 1.18,
+"neden": {
+"e": "hak",
+"m": "10 korner çıktı (9 yeterdi); beklenti 10,6 idi. Maçta 28 şut vardı; tempo seçimi destekledi.",
+"f": 1.5,
+"d": [
+[
+"Korner",
+10.6,
+10
+],
+[
+"Şut",
+null,
+28
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T20:00Z",
@@ -511,7 +925,25 @@
 "o0": 1.38,
 "p0": 0.592,
 "w": 1,
-"skor": "105-102"
+"skor": "105-102",
+"neden": {
+"e": "sans",
+"m": "Nets maçı 3 önde bitirdi, çizgiyi 4,5 sayıyla geçti. Üçlükler: Nets 19/38 (ortalaması %37), Wizards 13/33 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 4.5,
+"d": [
+[
+"Fark",
+1.8,
+3
+],
+[
+"Nets üçlük %",
+37,
+50
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T21:00Z",
@@ -528,7 +960,25 @@
 "o0": 1.37,
 "p0": 0.595,
 "w": 1,
-"skor": "96-105"
+"skor": "96-105",
+"neden": {
+"e": "hak",
+"m": "Suns maçı 9 önde bitirdi, çizgiyi 16,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 16.5,
+"d": [
+[
+"Fark",
+-4.6,
+9
+],
+[
+"Grizzlies üçlük %",
+37,
+35
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-20T23:00Z",
@@ -545,7 +995,25 @@
 "o0": 1.38,
 "p0": 0.592,
 "w": 1,
-"skor": "119-107"
+"skor": "119-107",
+"neden": {
+"e": "hak",
+"m": "Heat maçı 12 önde bitirdi, çizgiyi 1,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+11.3,
+12
+],
+[
+"Heat üçlük %",
+36,
+29
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-21T00:00Z",
@@ -562,7 +1030,25 @@
 "o0": 1.36,
 "p0": 0.599,
 "w": 0,
-"skor": "110-120"
+"skor": "110-120",
+"neden": {
+"e": "sanssiz",
+"m": "Hawks maçı 10 geride bitirdi, çizgiyi 5,5 sayıyla kaçırdı. Üçlükler: Thunder 11/21 (ortalaması %35), Hawks 15/48 (ortalaması %33). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -5.5,
+"d": [
+[
+"Fark",
+0.9,
+-10
+],
+[
+"Thunder üçlük %",
+35,
+52
+]
+],
+"tam": 1
+}
 }
 ],
 "2026-12-21": [
@@ -584,7 +1070,26 @@
 "o_simdi": 1.18,
 "uyari": null,
 "w": 0,
-"skor": "2-1"
+"skor": "2-1",
+"ka": 1.18,
+"neden": {
+"e": "sanssiz",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,3 idi. 29 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.3,
+8
+],
+[
+"Şut",
+null,
+29
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T00:00Z",
@@ -601,7 +1106,25 @@
 "o0": 1.38,
 "p0": 0.592,
 "w": 1,
-"skor": "107-96"
+"skor": "107-96",
+"neden": {
+"e": "hak",
+"m": "Hornets maçı 11 önde bitirdi, çizgiyi 16,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 16.5,
+"d": [
+[
+"Fark",
+-0.0,
+11
+],
+[
+"Hornets üçlük %",
+34,
+43
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T00:00Z",
@@ -618,7 +1141,20 @@
 "o0": 1.38,
 "p0": 0.592,
 "w": 1,
-"skor": "136-103"
+"skor": "136-103",
+"neden": {
+"e": "hak",
+"m": "Magic ilk yarıyı 21 önde bitirdi, çizgiyi 17,5 sayıyla geçti. Çeyrekler: 38–24 ve 32–25.",
+"f": 17.5,
+"d": [
+[
+"İY farkı",
+4.3,
+21
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T00:00Z",
@@ -635,7 +1171,25 @@
 "o0": 1.37,
 "p0": 0.596,
 "w": 0,
-"skor": "107-100"
+"skor": "107-100",
+"neden": {
+"e": "sanssiz",
+"m": "Knicks maçı 7 geride bitirdi, çizgiyi 1,5 sayıyla kaçırdı. Üçlükler: Knicks 18/53 (ortalaması %36), Cavaliers 20/54 (ortalaması %36). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -1.5,
+"d": [
+[
+"Fark",
+3.7,
+-7
+],
+[
+"Knicks üçlük %",
+36,
+34
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T03:00Z",
@@ -652,7 +1206,25 @@
 "o0": 1.37,
 "p0": 0.596,
 "w": 1,
-"skor": "109-108"
+"skor": "109-108",
+"neden": {
+"e": "sans",
+"m": "Pacers maçı 1 geride bitirdi, çizgiyi 12,5 sayıyla geçti. Üçlükler: Lakers 11/39 (ortalaması %36), Pacers 15/38 (ortalaması %35). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 12.5,
+"d": [
+[
+"Fark",
+-5.9,
+-1
+],
+[
+"Lakers üçlük %",
+36,
+28
+]
+],
+"tam": 1
+}
 }
 ],
 "2026-12-22": [
@@ -671,7 +1243,20 @@
 "o0": 1.36,
 "p0": 0.6,
 "w": 1,
-"skor": "101-90"
+"skor": "101-90",
+"neden": {
+"e": "hak",
+"m": "Hapoel Tel-Aviv maçı 11 önde bitirdi, çizgiyi 8,5 sayıyla geçti. Farkı 2. çeyrek belirledi (24–16).",
+"f": 8.5,
+"d": [
+[
+"Fark",
+4.4,
+11
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T19:00Z",
@@ -688,7 +1273,20 @@
 "o0": 1.37,
 "p0": 0.595,
 "w": 0,
-"skor": "71-94"
+"skor": "71-94",
+"neden": {
+"e": "okuma",
+"m": "Bayern Munich ilk yarıyı 16 geride bitirdi, çizgiyi 10,5 sayıyla kaçırdı. Çeyrekler: 14–25 ve 17–22. Maç beklenenden farklı oynandı.",
+"f": -10.5,
+"d": [
+[
+"İY farkı",
+-4.0,
+-16
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-22T20:45Z",
@@ -708,7 +1306,26 @@
 "o_simdi": 1.26,
 "uyari": null,
 "w": 1,
-"skor": "3-1"
+"skor": "3-1",
+"ka": 1.26,
+"neden": {
+"e": "hak",
+"m": "4 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,6).",
+"f": 1.5,
+"d": [
+[
+"Gol",
+3.5,
+4
+],
+[
+"xG",
+null,
+3.6
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-23T01:00Z",
@@ -725,7 +1342,25 @@
 "o0": 1.4,
 "p0": 0.585,
 "w": 1,
-"skor": "117-127"
+"skor": "117-127",
+"neden": {
+"e": "hak",
+"m": "Pistons maçı 10 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 15.5,
+"d": [
+[
+"Fark",
+-0.2,
+10
+],
+[
+"Pistons üçlük %",
+37,
+48
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-23T03:30Z",
@@ -742,7 +1377,25 @@
 "o0": 1.39,
 "p0": 0.588,
 "w": 1,
-"skor": "118-128"
+"skor": "118-128",
+"neden": {
+"e": "hak",
+"m": "Mavericks maçı 10 önde bitirdi, çizgiyi 16,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 16.5,
+"d": [
+[
+"Fark",
+1.0,
+10
+],
+[
+"Mavericks üçlük %",
+34,
+44
+]
+],
+"tam": 1
+}
 }
 ],
 "2026-12-23": [
@@ -761,7 +1414,20 @@
 "o0": 1.38,
 "p0": 0.593,
 "w": 1,
-"skor": "73-70"
+"skor": "73-70",
+"neden": {
+"e": "hak",
+"m": "Dubai Basketball ilk yarıyı 5 önde bitirdi, çizgiyi 6,5 sayıyla geçti. Çeyrekler: 19–17 ve 20–17.",
+"f": 6.5,
+"d": [
+[
+"İY farkı",
+0.6,
+5
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-24T00:00Z",
@@ -778,7 +1444,25 @@
 "o0": 1.39,
 "p0": 0.588,
 "w": 0,
-"skor": "129-102"
+"skor": "129-102",
+"neden": {
+"e": "sanssiz",
+"m": "Pistons maçı 27 geride bitirdi, çizgiyi 22,5 sayıyla kaçırdı. Üçlükler: Pistons 11/47 (ortalaması %37), Hawks 14/29 (ortalaması %33). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -22.5,
+"d": [
+[
+"Fark",
+-0.9,
+-27
+],
+[
+"Pistons üçlük %",
+37,
+23
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-24T01:00Z",
@@ -795,7 +1479,25 @@
 "o0": 1.4,
 "p0": 0.583,
 "w": 1,
-"skor": "141-104"
+"skor": "141-104",
+"neden": {
+"e": "hak",
+"m": "Grizzlies maçı 37 önde bitirdi, çizgiyi 32,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 32.5,
+"d": [
+[
+"Fark",
+4.8,
+37
+],
+[
+"Grizzlies üçlük %",
+37,
+55
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-24T01:00Z",
@@ -812,7 +1514,25 @@
 "o0": 1.38,
 "p0": 0.593,
 "w": 1,
-"skor": "98-108"
+"skor": "98-108",
+"neden": {
+"e": "hak",
+"m": "Thunder maçı 10 önde bitirdi, çizgiyi 14,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 14.5,
+"d": [
+[
+"Fark",
+4.7,
+10
+],
+[
+"Pelicans üçlük %",
+34,
+30
+]
+],
+"tam": 1
+}
 }
 ],
 "2026-12-24": []
@@ -832,36 +1552,6 @@
 "v": 0.852,
 "o0": 1.23,
 "p0": 0.682
-},
-{
-"t": "2026-12-26T12:30Z",
-"ev": "Bolton",
-"dep": "Burnley",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.706,
-"o": 1.27,
-"q": 0.628,
-"v": 0.798,
-"o0": 1.27,
-"p0": 0.706
-},
-{
-"t": "2026-12-26T12:30Z",
-"ev": "Sheffield United",
-"dep": "Middlesbrough",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.685,
-"o": 1.24,
-"q": 0.61,
-"v": 0.756,
-"o0": 1.24,
-"p0": 0.685
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -907,67 +1597,3200 @@
 "v": 0.822,
 "o0": 1.21,
 "p0": 0.679
+}
+],
+"guncel": "2026-12-25T13:16Z",
+"gecmis": {
+"2026-12-02": [
+{
+"t": "2026-12-03T00:00Z",
+"ev": "Philadelphia 76ers",
+"dep": "Denver Nuggets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Philadelphia 76ers +9.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.592,
+"w": 1,
+"skor": "103-97",
+"neden": {
+"e": "hak",
+"m": "76ers maçı 6 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 15.5,
+"d": [
+[
+"Fark",
+0.3,
+6
+],
+[
+"Nuggets üçlük %",
+34,
+39
+]
+],
+"tam": 1
+}
 },
 {
-"t": "2026-12-26T15:00Z",
-"ev": "West Ham",
+"t": "2026-12-03T01:00Z",
+"ev": "New Orleans Pelicans",
+"dep": "Los Angeles Lakers",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: Los Angeles Lakers -2.5",
+"k": "bk",
+"p": 0.587,
+"o": 1.41,
+"q": 0.618,
+"v": 0.871,
+"o0": 1.41,
+"p0": 0.587,
+"w": 0,
+"skor": "123-129",
+"neden": {
+"e": "okuma",
+"m": "Lakers ilk yarıyı 6 geride bitirdi, çizgiyi 8,5 sayıyla kaçırdı. Çeyrekler: 30–35 ve 33–34. Maç beklenenden farklı oynandı.",
+"f": -8.5,
+"d": [
+[
+"İY farkı",
+3.8,
+-6
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-03T01:00Z",
+"ev": "San Antonio Spurs",
+"dep": "Toronto Raptors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Toronto Raptors +16.5",
+"k": "bk",
+"p": 0.585,
+"o": 1.41,
+"q": 0.618,
+"v": 0.871,
+"o0": 1.41,
+"p0": 0.585,
+"w": 1,
+"skor": "119-114",
+"neden": {
+"e": "hak",
+"m": "Raptors maçı 5 geride bitirdi, çizgiyi 11,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 11.5,
+"d": [
+[
+"Fark",
+-8.6,
+-5
+],
+[
+"Spurs üçlük %",
+34,
+29
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-03T01:00Z",
+"ev": "Atlanta Hawks",
+"dep": "Indiana Pacers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Indiana Pacers +9.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.591,
+"w": 1,
+"skor": "107-124",
+"neden": {
+"e": "hak",
+"m": "Pacers maçı 17 önde bitirdi, çizgiyi 26,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 26.5,
+"d": [
+[
+"Fark",
+-7.2,
+17
+],
+[
+"Pacers üçlük %",
+32,
+41
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-03": [
+{
+"t": "2026-12-03T17:30Z",
+"ev": "Anadolu Efes SK",
+"dep": "Valencia Basket",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Valencia Basket +2.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "78-79",
+"neden": {
+"e": "hak",
+"m": "Valencia Basket maçı 1 önde bitirdi, çizgiyi 3,5 sayıyla geçti. Farkı 3. çeyrek belirledi (24–20).",
+"f": 3.5,
+"d": [
+[
+"Fark",
+1.4,
+1
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-03T19:00Z",
+"ev": "Bayern Munich",
+"dep": "Paris Basketball",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Paris Basketball +2.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "77-87",
+"neden": {
+"e": "hak",
+"m": "Paris Basketball ilk yarıyı 7 önde bitirdi, çizgiyi 9,5 sayıyla geçti. Çeyrekler: 26–20 ve 27–26.",
+"f": 9.5,
+"d": [
+[
+"İY farkı",
+-0.1,
+7
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-03T19:45Z",
+"ev": "Real Madrid",
+"dep": "FC Barcelona",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Real Madrid -1.5",
+"k": "bk",
+"p": 0.599,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.599,
+"w": 1,
+"skor": "89-77",
+"neden": {
+"e": "hak",
+"m": "Real Madrid ilk yarıyı 17 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Çeyrekler: 30–20 ve 19–12.",
+"f": 15.5,
+"d": [
+[
+"İY farkı",
+4.2,
+17
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-04T03:00Z",
+"ev": "Portland Trail Blazers",
+"dep": "Utah Jazz",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Utah Jazz +13.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "118-109",
+"neden": {
+"e": "hak",
+"m": "Jazz maçı 9 geride bitirdi, çizgiyi 4,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 4.5,
+"d": [
+[
+"Fark",
+-10.0,
+-9
+],
+[
+"Jazz üçlük %",
+35,
+28
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-04": [
+{
+"t": "2026-12-04T17:00Z",
+"ev": "Besiktas JK",
+"dep": "Panathinaikos BC",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Besiktas JK +5.5",
+"k": "bk",
+"p": 0.603,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.603,
+"w": 1,
+"skor": "72-84",
+"neden": {
+"e": "hak",
+"m": "Besiktas JK ilk yarıyı 6 önde bitirdi, çizgiyi 11,5 sayıyla geçti. Çeyrekler: 18–20 ve 23–15.",
+"f": 11.5,
+"d": [
+[
+"İY farkı",
+-1.2,
+6
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-04T18:00Z",
+"ev": "BC Zalgiris Kaunas",
+"dep": "Dubai Basketball",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "BC Zalgiris Kaunas kazanır",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6,
+"w": 0,
+"skor": "90-109",
+"neden": {
+"e": "okuma",
+"m": "BC Zalgiris Kaunas maçı 19 geride bitirdi. Farkı 1. çeyrek belirledi (17–31). Maç beklenenden farklı oynandı.",
+"f": -19.0,
+"d": [
+[
+"Fark",
+5.1,
+-19
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-04T19:15Z",
+"ev": "BC Olympiakos Piraeus",
+"dep": "ASVEL Lyon-Villeurbanne",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: ASVEL Lyon-Villeurbanne +18.5",
+"k": "bk",
+"p": 0.605,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.605,
+"w": 1,
+"skor": "97-81",
+"neden": {
+"e": "hak",
+"m": "ASVEL Lyon-Villeurbanne maçı 16 geride bitirdi, çizgiyi 2,5 sayıyla geçti. Farkı 4. çeyrek belirledi (29–19).",
+"f": 2.5,
+"d": [
+[
+"Fark",
+-18.0,
+-16
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-05T00:00Z",
+"ev": "Atlanta Hawks",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Atlanta Hawks +5.5",
+"k": "bk",
+"p": 0.599,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.599,
+"w": 1,
+"skor": "107-98",
+"neden": {
+"e": "hak",
+"m": "Hawks maçı 9 önde bitirdi, çizgiyi 14,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 14.5,
+"d": [
+[
+"Fark",
+2.2,
+9
+],
+[
+"Hawks üçlük %",
+34,
+28
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-05": [
+{
+"t": "2026-12-06T00:30Z",
+"ev": "Detroit Pistons",
+"dep": "Boston Celtics",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Boston Celtics +1.5",
+"k": "bk",
+"p": 0.599,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.599,
+"w": 1,
+"skor": "103-117",
+"neden": {
+"e": "hak",
+"m": "Celtics maçı 14 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 15.5,
+"d": [
+[
+"Fark",
+0.3,
+14
+],
+[
+"Pistons üçlük %",
+36,
+39
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-06T03:00Z",
+"ev": "Portland Trail Blazers",
+"dep": "Memphis Grizzlies",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Memphis Grizzlies +7.5",
+"k": "bk",
+"p": 0.605,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.605,
+"w": 1,
+"skor": "88-102",
+"neden": {
+"e": "hak",
+"m": "Grizzlies maçı 14 önde bitirdi, çizgiyi 21,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 21.5,
+"d": [
+[
+"Fark",
+-2.8,
+14
+],
+[
+"Trail Blazers üçlük %",
+35,
+32
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-06": [
+{
+"t": "2026-12-06T20:30Z",
+"ev": "Houston Rockets",
+"dep": "Phoenix Suns",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Houston Rockets -6.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.606,
+"w": 1,
+"skor": "121-110",
+"neden": {
+"e": "hak",
+"m": "Rockets maçı 11 önde bitirdi, çizgiyi 4,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 4.5,
+"d": [
+[
+"Fark",
+8.7,
+11
+],
+[
+"Rockets üçlük %",
+39,
+31
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-06T22:00Z",
+"ev": "Utah Jazz",
+"dep": "Milwaukee Bucks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Utah Jazz +1.5",
+"k": "bk",
+"p": 0.595,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.595,
+"w": 1,
+"skor": "136-109",
+"neden": {
+"e": "hak",
+"m": "Jazz maçı 27 önde bitirdi, çizgiyi 28,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 28.5,
+"d": [
+[
+"Fark",
+2.3,
+27
+],
+[
+"Jazz üçlük %",
+35,
+36
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-06T23:00Z",
+"ev": "Cleveland Cavaliers",
+"dep": "Orlando Magic",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Orlando Magic +5.5",
+"k": "bk",
+"p": 0.601,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.601,
+"w": 1,
+"skor": "105-118",
+"neden": {
+"e": "hak",
+"m": "Magic maçı 13 önde bitirdi, çizgiyi 18,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 18.5,
+"d": [
+[
+"Fark",
+-1.3,
+13
+],
+[
+"Cavaliers üçlük %",
+36,
+36
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-07T00:00Z",
+"ev": "Oklahoma City Thunder",
+"dep": "Los Angeles Lakers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Oklahoma City Thunder +5.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588,
+"w": 1,
+"skor": "113-117",
+"neden": {
+"e": "sans",
+"m": "Thunder maçı 4 geride bitirdi, çizgiyi 1,5 sayıyla geçti. Üçlükler: Thunder 14/32 (ortalaması %35), Lakers 17/44 (ortalaması %36). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+-0.6,
+-4
+],
+[
+"Thunder üçlük %",
+35,
+44
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-07": [
+{
+"t": "2026-12-08T00:00Z",
+"ev": "Indiana Pacers",
+"dep": "Miami Heat",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Miami Heat +4.5",
+"k": "bk",
+"p": 0.599,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.599,
+"w": 0,
+"skor": "138-110",
+"neden": {
+"e": "sanssiz",
+"m": "Heat maçı 28 geride bitirdi, çizgiyi 23,5 sayıyla kaçırdı. Üçlükler: Pacers 20/37 (ortalaması %33), Heat 11/35 (ortalaması %35). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -23.5,
+"d": [
+[
+"Fark",
+3.3,
+-28
+],
+[
+"Pacers üçlük %",
+33,
+54
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-08T00:30Z",
+"ev": "Toronto Raptors",
+"dep": "Charlotte Hornets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Charlotte Hornets +9.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.606,
+"w": 1,
+"skor": "117-111",
+"neden": {
+"e": "sans",
+"m": "Hornets maçı 6 geride bitirdi, çizgiyi 3,5 sayıyla geçti. Üçlükler: Hornets 13/32 (ortalaması %32), Raptors 7/23 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 3.5,
+"d": [
+[
+"Fark",
+-6.1,
+-6
+],
+[
+"Hornets üçlük %",
+32,
+41
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-08T01:00Z",
+"ev": "New Orleans Pelicans",
+"dep": "Golden State Warriors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New Orleans Pelicans +6.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588,
+"w": 1,
+"skor": "119-120",
+"neden": {
+"e": "hak",
+"m": "Pelicans maçı 1 geride bitirdi, çizgiyi 5,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 5.5,
+"d": [
+[
+"Fark",
+-3.5,
+-1
+],
+[
+"Pelicans üçlük %",
+33,
+41
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-08T01:00Z",
+"ev": "Chicago Bulls",
+"dep": "Brooklyn Nets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Brooklyn Nets +6.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "91-118",
+"neden": {
+"e": "hak",
+"m": "Nets maçı 27 önde bitirdi, çizgiyi 33,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 33.5,
+"d": [
+[
+"Fark",
+-3.9,
+27
+],
+[
+"Nets üçlük %",
+36,
+45
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-08": [
+{
+"t": "2026-12-09T00:00Z",
+"ev": "Atlanta Hawks",
+"dep": "Boston Celtics",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Boston Celtics -1.5",
+"k": "bk",
+"p": 0.603,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.603,
+"w": 1,
+"skor": "97-111",
+"neden": {
+"e": "hak",
+"m": "Celtics maçı 14 önde bitirdi, çizgiyi 12,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 12.5,
+"d": [
+[
+"Fark",
+3.0,
+14
+],
+[
+"Hawks üçlük %",
+33,
+28
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-09T02:30Z",
+"ev": "Memphis Grizzlies",
+"dep": "San Antonio Spurs",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: San Antonio Spurs -5.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.606,
+"w": 1,
+"skor": "91-109",
+"neden": {
+"e": "sans",
+"m": "Spurs maçı 18 önde bitirdi, çizgiyi 12,5 sayıyla geçti. Üçlükler: Grizzlies 10/40 (ortalaması %37), Spurs 15/43 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 12.5,
+"d": [
+[
+"Fark",
+3.1,
+18
+],
+[
+"Grizzlies üçlük %",
+37,
+25
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-09": [],
+"2026-12-10": [
+{
+"t": "2026-12-11T00:00Z",
+"ev": "Orlando Magic",
+"dep": "Chicago Bulls",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Orlando Magic -5.5",
+"k": "bk",
+"p": 0.589,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.589,
+"w": 0,
+"skor": "101-106",
+"neden": {
+"e": "okuma",
+"m": "Magic maçı 5 geride bitirdi, çizgiyi 10,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -10.5,
+"d": [
+[
+"Fark",
+4.9,
+-5
+],
+[
+"Magic üçlük %",
+36,
+33
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T00:30Z",
+"ev": "Miami Heat",
+"dep": "Cleveland Cavaliers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Cleveland Cavaliers +4.5",
+"k": "bk",
+"p": 0.585,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.585,
+"w": 0,
+"skor": "139-89",
+"neden": {
+"e": "okuma",
+"m": "Cavaliers maçı 50 geride bitirdi, çizgiyi 45,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -45.5,
+"d": [
+[
+"Fark",
+-2.1,
+-50
+],
+[
+"Heat üçlük %",
+35,
+49
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T03:00Z",
+"ev": "Golden State Warriors",
+"dep": "Denver Nuggets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Golden State Warriors +4.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "142-117",
+"neden": {
+"e": "hak",
+"m": "Warriors maçı 25 önde bitirdi, çizgiyi 29,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 29.5,
+"d": [
+[
+"Fark",
+-0.6,
+25
+],
+[
+"Warriors üçlük %",
+36,
+50
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T03:30Z",
+"ev": "LA Clippers",
+"dep": "Houston Rockets",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: Houston Rockets -2.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "113-127",
+"neden": {
+"e": "hak",
+"m": "Rockets ilk yarıyı 15 önde bitirdi, çizgiyi 12,5 sayıyla geçti. Çeyrekler: 40–28 ve 30–27.",
+"f": 12.5,
+"d": [
+[
+"İY farkı",
+4.5,
+15
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-11": [
+{
+"t": "2026-12-11T16:00Z",
+"ev": "Dubai Basketball",
+"dep": "Besiktas JK",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Dubai Basketball -2.5",
+"k": "bk",
+"p": 0.585,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.585,
+"w": 1,
+"skor": "103-82",
+"neden": {
+"e": "hak",
+"m": "Dubai Basketball ilk yarıyı 15 önde bitirdi, çizgiyi 12,5 sayıyla geçti. Çeyrekler: 25–16 ve 25–19.",
+"f": 12.5,
+"d": [
+[
+"İY farkı",
+3.8,
+15
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T17:30Z",
+"ev": "Magdeburg",
+"dep": "Nurnberg",
+"lig": "Almanya 2. Bundesliga",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.68,
+"o": 1.28,
+"q": 0.714,
+"v": 0.914,
+"o0": 1.28,
+"p0": 0.68,
+"skor": "1-1",
+"w": 0,
+"ka": 1.25,
+"neden": {
+"e": "okuma",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,3 idi. Maçta yalnız 21 şut vardı: tempo beklenenden düşük kaldı.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.3,
+8
+],
+[
+"Şut",
+null,
+21
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T19:15Z",
+"ev": "Panathinaikos BC",
+"dep": "BC Olympiakos Piraeus",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: BC Olympiakos Piraeus +3.5",
+"k": "bk",
+"p": 0.604,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.604,
+"w": 1,
+"skor": "83-76",
+"neden": {
+"e": "hak",
+"m": "BC Olympiakos Piraeus ilk yarıyı 1 önde bitirdi, çizgiyi 4,5 sayıyla geçti. Çeyrekler: 21–22 ve 23–21.",
+"f": 4.5,
+"d": [
+[
+"İY farkı",
+0.2,
+1
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T19:30Z",
+"ev": "Virtus Bologna",
+"dep": "Maccabi Tel-Aviv",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Virtus Bologna kazanır",
+"k": "bk",
+"p": 0.599,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.599,
+"w": 1,
+"skor": "100-87",
+"neden": {
+"e": "hak",
+"m": "Virtus Bologna maçı 13 önde bitirdi. Farkı 3. çeyrek belirledi (29–17).",
+"f": 13.0,
+"d": [
+[
+"Fark",
+5.1,
+13
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-11T19:45Z",
+"ev": "KK Partizan Belgrade",
+"dep": "FC Barcelona",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: KK Partizan Belgrade +1.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6,
+"w": 0,
+"skor": "83-76",
+"neden": {
+"e": "orta",
+"m": "KK Partizan Belgrade ilk yarıyı 3 geride bitirdi, çizgiyi 1,5 sayıyla kaçırdı. Çeyrekler: 24–26 ve 21–22. Kıl payı; iki tarafa da dönebilirdi.",
+"f": -1.5,
+"d": [
+[
+"İY farkı",
+1.3,
+-3
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-12": [
+{
+"t": "2026-12-12T12:00Z",
+"ev": "Hertha",
+"dep": "Darmstadt",
+"lig": "Almanya 2. Bundesliga",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.671,
+"o": 1.26,
+"q": 0.705,
+"v": 0.888,
+"o0": 1.26,
+"p0": 0.671,
+"skor": "1-1",
+"w": 0,
+"ka": 1.26,
+"neden": {
+"e": "orta",
+"m": "2 gol oldu, beklenti 3,4 idi. Toplam xG 2,3: iki tarafa da dönebilirdi.",
+"f": -0.5,
+"d": [
+[
+"Gol",
+3.4,
+2
+],
+[
+"xG",
+null,
+2.3
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T14:00Z",
+"ev": "Pisa",
+"dep": "Ascoli",
+"lig": "İtalya Serie B",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.75,
+"o": 1.31,
+"q": 0.788,
+"v": 1.032,
+"o0": 1.31,
+"p0": 0.75,
+"skor": "1-1",
+"w": 1,
+"ka": 1.31,
+"neden": {
+"e": "hak",
+"m": "12 korner çıktı (9 yeterdi); beklenti 11,1 idi. Maçta 42 şut vardı; tempo seçimi destekledi.",
+"f": 3.5,
+"d": [
+[
+"Korner",
+11.1,
+12
+],
+[
+"Şut",
+null,
+42
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T14:30Z",
+"ev": "Paderborn",
+"dep": "Elversberg",
+"lig": "Almanya Bundesliga",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.744,
+"o": 1.24,
+"q": 0.781,
+"v": 0.969,
+"o0": 1.24,
+"p0": 0.744,
+"skor": "1-4",
+"w": 1,
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "10 korner çıktı (9 yeterdi); beklenti 11,0 idi. Maçta 34 şut vardı; tempo seçimi destekledi.",
+"f": 1.5,
+"d": [
+[
+"Korner",
+11.0,
+10
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T15:00Z",
+"ev": "Sheffield United",
+"dep": "Burnley",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.687,
+"o": 1.27,
+"q": 0.721,
+"v": 0.916,
+"o0": 1.27,
+"p0": 0.687,
+"skor": "3-0",
+"w": 0,
+"ka": 1.27,
+"neden": {
+"e": "okuma",
+"m": "7 korner çıktı, 2 eksik kaldı; beklenti 10,5 idi. Maçta yalnız 18 şut vardı: tempo beklenenden düşük kaldı.",
+"f": -1.5,
+"d": [
+[
+"Korner",
+10.5,
+7
+],
+[
+"Şut",
+null,
+18
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T15:00Z",
+"ev": "Cardiff",
+"dep": "Southampton",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.686,
+"o": 1.26,
+"q": 0.72,
+"v": 0.908,
+"o0": 1.26,
+"p0": 0.686,
+"skor": "4-1",
+"w": 1,
+"ka": 1.23,
+"neden": {
+"e": "hak",
+"m": "5 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 6,9).",
+"f": 2.5,
+"d": [
+[
+"Gol",
+3.5,
+5
+],
+[
+"xG",
+null,
+6.9
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T15:00Z",
+"ev": "Liverpool",
+"dep": "Leeds",
+"lig": "İngiltere Premier Lig",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.674,
+"o": 1.26,
+"q": 0.708,
+"v": 0.892,
+"o0": 1.26,
+"p0": 0.674,
+"skor": "0-0",
+"w": 1,
+"ka": 1.21,
+"neden": {
+"e": "hak",
+"m": "12 korner çıktı (9 yeterdi); beklenti 10,3 idi. Maçta 30 şut vardı; tempo seçimi destekledi.",
+"f": 3.5,
+"d": [
+[
+"Korner",
+10.3,
+12
+],
+[
+"Şut",
+null,
+30
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T17:30Z",
+"ev": "Oviedo",
+"dep": "Sociedad B",
+"lig": "İspanya La Liga 2",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.678,
+"o": 1.26,
+"q": 0.712,
+"v": 0.897,
+"o0": 1.26,
+"p0": 0.678,
+"skor": "2-1",
+"w": 1,
+"ka": 1.26,
+"neden": {
+"e": "hak",
+"m": "11 korner çıktı (9 yeterdi); beklenti 10,4 idi. Maçta 29 şut vardı; tempo seçimi destekledi.",
+"f": 2.5,
+"d": [
+[
+"Korner",
+10.4,
+11
+],
+[
+"Şut",
+null,
+29
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T17:30Z",
+"ev": "M'gladbach",
+"dep": "Ein Frankfurt",
+"lig": "Almanya Bundesliga",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.682,
+"o": 1.24,
+"q": 0.716,
+"v": 0.888,
+"o0": 1.24,
+"p0": 0.682,
+"skor": "2-2",
+"w": 1,
+"ka": 1.18,
+"neden": {
+"e": "hak",
+"m": "4 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,2).",
+"f": 1.5,
+"d": [
+[
+"Gol",
+3.5,
+4
+],
+[
+"xG",
+null,
+3.2
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T17:45Z",
+"ev": "Heerenveen",
+"dep": "Go Ahead Eagles",
+"lig": "Hollanda Eredivisie",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.674,
+"o": 1.26,
+"q": 0.708,
+"v": 0.892,
+"o0": 1.26,
+"p0": 0.674,
+"skor": "3-0",
+"w": 1,
+"ka": 1.28,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,4 idi. Pozisyonlar da golü destekledi (toplam xG 2,6).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.4,
+3
+],
+[
+"xG",
+null,
+2.6
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T19:45Z",
+"ev": "Beveren",
+"dep": "Cercle Brugge",
+"lig": "Belçika Pro Lig",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.687,
+"o": 1.27,
+"q": 0.721,
+"v": 0.916,
+"o0": 1.27,
+"p0": 0.687,
+"skor": "3-0",
+"w": 1,
+"ka": 1.27,
+"neden": {
+"e": "hak",
+"m": "18 korner çıktı (9 yeterdi); beklenti 10,4 idi. Maçta 34 şut vardı; tempo seçimi destekledi.",
+"f": 9.5,
+"d": [
+[
+"Korner",
+10.4,
+18
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-12T22:00Z",
+"ev": "Memphis Grizzlies",
+"dep": "Milwaukee Bucks",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: Memphis Grizzlies -2.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.591,
+"w": 1,
+"skor": "136-103",
+"neden": {
+"e": "hak",
+"m": "Grizzlies ilk yarıyı 24 önde bitirdi, çizgiyi 21,5 sayıyla geçti. Çeyrekler: 28–21 ve 39–22.",
+"f": 21.5,
+"d": [
+[
+"İY farkı",
+5.3,
+24
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T01:00Z",
+"ev": "Cleveland Cavaliers",
+"dep": "Golden State Warriors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Golden State Warriors +6.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "106-116",
+"neden": {
+"e": "sans",
+"m": "Warriors maçı 10 önde bitirdi, çizgiyi 16,5 sayıyla geçti. Üçlükler: Cavaliers 10/41 (ortalaması %36), Warriors 15/36 (ortalaması %36). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 16.5,
+"d": [
+[
+"Fark",
+1.7,
+10
+],
+[
+"Cavaliers üçlük %",
+36,
+24
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T01:30Z",
+"ev": "Miami Heat",
+"dep": "New York Knicks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New York Knicks +5.5",
+"k": "bk",
+"p": 0.583,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.583,
+"w": 0,
+"skor": "104-98",
+"neden": {
+"e": "sanssiz",
+"m": "Knicks maçı 6 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Üçlükler: Knicks 16/48 (ortalaması %37), Heat 16/47 (ortalaması %36). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -0.5,
+"d": [
+[
+"Fark",
+-0.2,
+-6
+],
+[
+"Knicks üçlük %",
+37,
+33
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T03:00Z",
+"ev": "Portland Trail Blazers",
+"dep": "Atlanta Hawks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Atlanta Hawks +4.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.591,
+"w": 1,
+"skor": "114-121",
+"neden": {
+"e": "hak",
+"m": "Hawks maçı 7 önde bitirdi, çizgiyi 11,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 11.5,
+"d": [
+[
+"Fark",
+-1.8,
+7
+],
+[
+"Trail Blazers üçlük %",
+34,
+41
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-13": [
+{
+"t": "2026-12-13T12:30Z",
+"ev": "Osnabruck",
+"dep": "St Pauli",
+"lig": "Almanya 2. Bundesliga",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.714,
+"o": 1.21,
+"q": 0.75,
+"v": 0.907,
+"o0": 1.21,
+"p0": 0.714,
+"skor": "0-0",
+"w": 1,
+"ka": 1.21,
+"neden": {
+"e": "hak",
+"m": "15 korner çıktı (9 yeterdi); beklenti 10,7 idi. Maçta 33 şut vardı; tempo seçimi destekledi.",
+"f": 6.5,
+"d": [
+[
+"Korner",
+10.7,
+15
+],
+[
+"Şut",
+null,
+33
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T13:00Z",
+"ev": "Ath Madrid",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.706,
+"o": 1.27,
+"q": 0.706,
+"v": 0.897,
+"o0": 1.27,
+"p0": 0.706,
+"skor": "2-2",
+"w": 0,
+"ka": 1.24,
+"neden": {
+"e": "okuma",
+"m": "Ath Madrid berabere kaldı. Oyunda da geride kaldı (xG 0,6–1,1).",
+"f": 0.0,
+"d": [
+[
+"Fark",
+1.5,
+0
+],
+[
+"xG",
+null,
+"0,6–1,1"
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T13:30Z",
+"ev": "Groningen",
+"dep": "Feyenoord",
+"lig": "Hollanda Eredivisie",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.672,
+"o": 1.29,
+"q": 0.672,
+"v": 0.867,
+"o0": 1.29,
+"p0": 0.672,
+"skor": "6-5",
+"w": 1,
+"ka": 1.27,
+"neden": {
+"e": "hak",
+"m": "11 gol oldu, beklenti 3,4 idi. Pozisyonlar da golü destekledi (toplam xG 5,3).",
+"f": 8.5,
+"d": [
+[
+"Gol",
+3.4,
+11
+],
+[
+"xG",
+null,
+5.3
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T14:00Z",
+"ev": "Lincoln",
 "dep": "Norwich",
 "lig": "İngiltere Championship",
 "spor": "fb",
 "s": "Korner 8.5 Üst",
 "k": "kor",
-"p": 0.688,
-"o": 1.31,
-"q": 0.612,
-"v": 0.802,
-"o0": 1.31,
-"p0": 0.688
+"p": 0.683,
+"o": 1.39,
+"q": 0.717,
+"v": 0.997,
+"o0": 1.39,
+"p0": 0.683,
+"skor": "2-2",
+"w": 0,
+"ka": 1.39,
+"neden": {
+"e": "orta",
+"m": "5 korner çıktı, 4 eksik kaldı; beklenti 10,4 idi. 24 şutla ortalama bir maçtı, şutlar kornere dönmedi.",
+"f": -3.5,
+"d": [
+[
+"Korner",
+10.4,
+5
+],
+[
+"Şut",
+null,
+24
+]
+],
+"tam": 1
+}
 },
 {
-"t": "2026-12-26T15:00Z",
-"ev": "Lincoln",
-"dep": "West Brom",
-"lig": "İngiltere Championship",
+"t": "2026-12-13T14:00Z",
+"ev": "Inter",
+"dep": "Torino",
+"lig": "İtalya Serie A",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.68,
+"o": 1.28,
+"q": 0.68,
+"v": 0.87,
+"o0": 1.28,
+"p0": 0.68,
+"skor": "3-3",
+"w": 1,
+"ka": 1.31,
+"neden": {
+"e": "hak",
+"m": "6 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,9).",
+"f": 3.5,
+"d": [
+[
+"Gol",
+3.5,
+6
+],
+[
+"xG",
+null,
+3.9
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T15:45Z",
+"ev": "AZ Alkmaar",
+"dep": "Nijmegen",
+"lig": "Hollanda Eredivisie",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.689,
+"o": 1.32,
+"q": 0.689,
+"v": 0.909,
+"o0": 1.32,
+"p0": 0.689,
+"skor": "0-1",
+"w": 0,
+"ka": 1.32,
+"neden": {
+"e": "orta",
+"m": "1 gol oldu, beklenti 3,5 idi. Toplam xG 2,8: iki tarafa da dönebilirdi.",
+"f": -1.5,
+"d": [
+[
+"Gol",
+3.5,
+1
+],
+[
+"xG",
+null,
+2.8
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T16:00Z",
+"ev": "Fenerbahce",
+"dep": "Trabzonspor",
+"lig": "Türkiye Süper Lig",
 "spor": "fb",
 "s": "Korner 8.5 Üst",
 "k": "kor",
-"p": 0.699,
-"o": 1.26,
-"q": 0.622,
-"v": 0.784,
-"o0": 1.26,
-"p0": 0.699
+"p": 0.705,
+"o": 1.24,
+"q": 0.74,
+"v": 0.918,
+"o0": 1.24,
+"p0": 0.705,
+"skor": "3-1",
+"w": 0,
+"ka": 1.24,
+"neden": {
+"e": "sanssiz",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,7 idi. 27 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.7,
+8
+],
+[
+"Şut",
+null,
+27
+]
+],
+"tam": 1
+}
 },
 {
-"t": "2026-12-26T15:00Z",
-"ev": "Blackburn",
-"dep": "Birmingham",
+"t": "2026-12-13T18:30Z",
+"ev": "Werder Bremen",
+"dep": "Leverkusen",
+"lig": "Almanya Bundesliga",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.69,
+"o": 1.24,
+"q": 0.69,
+"v": 0.856,
+"o0": 1.24,
+"p0": 0.69,
+"skor": "0-3",
+"w": 1,
+"ka": 1.26,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,4).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.5,
+3
+],
+[
+"xG",
+null,
+3.4
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T19:00Z",
+"ev": "Crystal Palace",
+"dep": "Man United",
+"lig": "İngiltere Premier Lig",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.682,
+"o": 1.26,
+"q": 0.716,
+"v": 0.902,
+"o0": 1.26,
+"p0": 0.682,
+"skor": "2-1",
+"w": 1,
+"ka": 1.26,
+"neden": {
+"e": "hak",
+"m": "10 korner çıktı (9 yeterdi); beklenti 10,4 idi. Maçta 34 şut vardı; tempo seçimi destekledi.",
+"f": 1.5,
+"d": [
+[
+"Korner",
+10.4,
+10
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T19:00Z",
+"ev": "Ajax",
+"dep": "Cambuur",
+"lig": "Hollanda Eredivisie",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.674,
+"o": 1.22,
+"q": 0.708,
+"v": 0.863,
+"o0": 1.22,
+"p0": 0.674,
+"skor": "2-1",
+"w": 0,
+"ka": 1.19,
+"neden": {
+"e": "sanssiz",
+"m": "7 korner çıktı, 2 eksik kaldı; beklenti 10,3 idi. 38 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -1.5,
+"d": [
+[
+"Korner",
+10.3,
+7
+],
+[
+"Şut",
+null,
+38
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T20:00Z",
+"ev": "Brooklyn Nets",
+"dep": "Boston Celtics",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Brooklyn Nets +11.5",
+"k": "bk",
+"p": 0.605,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.605,
+"w": 1,
+"skor": "105-115",
+"neden": {
+"e": "hak",
+"m": "Nets maçı 10 geride bitirdi, çizgiyi 1,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+-10.3,
+-10
+],
+[
+"Celtics üçlük %",
+36,
+46
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T20:30Z",
+"ev": "Oklahoma City Thunder",
+"dep": "Toronto Raptors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Toronto Raptors +7.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6,
+"w": 1,
+"skor": "116-110",
+"neden": {
+"e": "hak",
+"m": "Raptors maçı 6 geride bitirdi, çizgiyi 1,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+-2.5,
+-6
+],
+[
+"Raptors üçlük %",
+35,
+28
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-13T22:00Z",
+"ev": "Indiana Pacers",
+"dep": "Detroit Pistons",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Detroit Pistons +4.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 0,
+"skor": "122-108",
+"neden": {
+"e": "sanssiz",
+"m": "Pistons maçı 14 geride bitirdi, çizgiyi 9,5 sayıyla kaçırdı. Üçlükler: Pacers 15/33 (ortalaması %34), Pistons 13/36 (ortalaması %36). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -9.5,
+"d": [
+[
+"Fark",
+4.9,
+-14
+],
+[
+"Pacers üçlük %",
+34,
+45
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-14T00:00Z",
+"ev": "San Antonio Spurs",
+"dep": "LA Clippers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: San Antonio Spurs -3.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "111-106",
+"neden": {
+"e": "sans",
+"m": "Spurs maçı 5 önde bitirdi, çizgiyi 1,5 sayıyla geçti. Üçlükler: Clippers 12/36 (ortalaması %37), Spurs 12/35 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+11.6,
+5
+],
+[
+"Clippers üçlük %",
+37,
+33
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-14": [
+{
+"t": "2026-12-15T00:00Z",
+"ev": "Charlotte Hornets",
+"dep": "Toronto Raptors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Charlotte Hornets +4.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "110-99",
+"neden": {
+"e": "sans",
+"m": "Hornets maçı 11 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Üçlükler: Hornets 16/39 (ortalaması %32), Raptors 8/29 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 15.5,
+"d": [
+[
+"Fark",
+-4.2,
+11
+],
+[
+"Hornets üçlük %",
+32,
+41
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-15T00:00Z",
+"ev": "Orlando Magic",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Orlando Magic +5.5",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.593,
+"w": 1,
+"skor": "133-101",
+"neden": {
+"e": "hak",
+"m": "Magic maçı 32 önde bitirdi, çizgiyi 37,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 37.5,
+"d": [
+[
+"Fark",
+1.8,
+32
+],
+[
+"Magic üçlük %",
+36,
+46
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-15T01:30Z",
+"ev": "Houston Rockets",
+"dep": "New York Knicks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New York Knicks +7.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.592,
+"w": 1,
+"skor": "107-113",
+"neden": {
+"e": "sans",
+"m": "Knicks maçı 6 önde bitirdi, çizgiyi 13,5 sayıyla geçti. Üçlükler: Rockets 10/46 (ortalaması %38), Knicks 16/48 (ortalaması %36). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 13.5,
+"d": [
+[
+"Fark",
+-5.2,
+6
+],
+[
+"Rockets üçlük %",
+38,
+22
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-15T02:00Z",
+"ev": "Phoenix Suns",
+"dep": "Atlanta Hawks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Atlanta Hawks +5.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 0,
+"skor": "124-106",
+"neden": {
+"e": "okuma",
+"m": "Hawks maçı 18 geride bitirdi, çizgiyi 12,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -12.5,
+"d": [
+[
+"Fark",
+3.3,
+-18
+],
+[
+"Suns üçlük %",
+36,
+39
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-15": [
+{
+"t": "2026-12-15T17:00Z",
+"ev": "Maccabi Tel-Aviv",
+"dep": "BC Zalgiris Kaunas",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Maccabi Tel-Aviv +3.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "77-93",
+"neden": {
+"e": "hak",
+"m": "Maccabi Tel-Aviv ilk yarıyı 1 önde bitirdi, çizgiyi 4,5 sayıyla geçti. Çeyrekler: 26–22 ve 17–20.",
+"f": 4.5,
+"d": [
+[
+"İY farkı",
+-0.3,
+1
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-15T17:15Z",
+"ev": "Anadolu Efes SK",
+"dep": "KK Partizan Belgrade",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: KK Partizan Belgrade +5.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6,
+"w": 0,
+"skor": "89-76",
+"neden": {
+"e": "okuma",
+"m": "KK Partizan Belgrade maçı 13 geride bitirdi, çizgiyi 7,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (19–28). Maç beklenenden farklı oynandı.",
+"f": -7.5,
+"d": [
+[
+"Fark",
+-2.6,
+-13
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-15T19:45Z",
+"ev": "Paris Basketball",
+"dep": "BC Olympiakos Piraeus",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Paris Basketball +2.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588,
+"w": 0,
+"skor": "64-71",
+"neden": {
+"e": "okuma",
+"m": "Paris Basketball ilk yarıyı 7 geride bitirdi, çizgiyi 4,5 sayıyla kaçırdı. Çeyrekler: 14–17 ve 16–20. Maç beklenenden farklı oynandı.",
+"f": -4.5,
+"d": [
+[
+"İY farkı",
+-1.6,
+-7
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-16T04:00Z",
+"ev": "Portland Trail Blazers",
+"dep": "Denver Nuggets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Portland Trail Blazers +4.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.591,
+"w": 0,
+"skor": "111-120",
+"neden": {
+"e": "sanssiz",
+"m": "Trail Blazers maçı 9 geride bitirdi, çizgiyi 4,5 sayıyla kaçırdı. Üçlükler: Trail Blazers 13/41 (ortalaması %34), Nuggets 9/24 (ortalaması %35). Ortalamalarında atsalar seçim tutuyordu.",
+"f": -4.5,
+"d": [
+[
+"Fark",
+3.9,
+-9
+],
+[
+"Trail Blazers üçlük %",
+34,
+32
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-16": [
+{
+"t": "2026-12-17T00:00Z",
+"ev": "Boston Celtics",
+"dep": "Washington Wizards",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Washington Wizards +14.5",
+"k": "bk",
+"p": 0.583,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.583,
+"w": 1,
+"skor": "119-114",
+"neden": {
+"e": "hak",
+"m": "Wizards maçı 5 geride bitirdi, çizgiyi 9,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 9.5,
+"d": [
+[
+"Fark",
+-14.4,
+-5
+],
+[
+"Celtics üçlük %",
+37,
+32
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T00:30Z",
+"ev": "Toronto Raptors",
+"dep": "San Antonio Spurs",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Toronto Raptors +4.5",
+"k": "bk",
+"p": 0.589,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.589,
+"w": 1,
+"skor": "113-117",
+"neden": {
+"e": "sans",
+"m": "Raptors maçı 4 geride bitirdi, çizgiyi 0,5 sayıyla geçti. Üçlükler: Spurs 10/37 (ortalaması %34), Raptors 7/22 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 0.5,
+"d": [
+[
+"Fark",
+-5.4,
+-4
+],
+[
+"Spurs üçlük %",
+34,
+27
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T01:00Z",
+"ev": "Oklahoma City Thunder",
+"dep": "Sacramento Kings",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Sacramento Kings +17.5",
+"k": "bk",
+"p": 0.582,
+"o": 1.41,
+"q": 0.618,
+"v": 0.871,
+"o0": 1.41,
+"p0": 0.582,
+"w": 1,
+"skor": "113-102",
+"neden": {
+"e": "sans",
+"m": "Kings maçı 11 geride bitirdi, çizgiyi 6,5 sayıyla geçti. Üçlükler: Thunder 8/35 (ortalaması %36), Kings 12/34 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
+"f": 6.5,
+"d": [
+[
+"Fark",
+-12.0,
+-11
+],
+[
+"Thunder üçlük %",
+36,
+23
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T01:00Z",
+"ev": "New Orleans Pelicans",
+"dep": "New York Knicks",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: New Orleans Pelicans +5.5",
+"k": "bk",
+"p": 0.583,
+"o": 1.4,
+"q": 0.618,
+"v": 0.865,
+"o0": 1.4,
+"p0": 0.583,
+"w": 0,
+"skor": "113-114",
+"neden": {
+"e": "okuma",
+"m": "Pelicans ilk yarıyı 9 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Çeyrekler: 23–35 ve 25–22. Maç beklenenden farklı oynandı.",
+"f": -3.5,
+"d": [
+[
+"İY farkı",
+-3.0,
+-9
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-17": [
+{
+"t": "2026-12-17T18:00Z",
+"ev": "Hapoel Tel-Aviv",
+"dep": "BC Zalgiris Kaunas",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Hapoel Tel-Aviv +2.5",
+"k": "bk",
+"p": 0.604,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.604,
+"w": 1,
+"skor": "109-110",
+"neden": {
+"e": "sans",
+"m": "Hapoel Tel-Aviv maçı 1 geride bitirdi, çizgiyi 1,5 sayıyla geçti. Farkı 3. çeyrek belirledi (19–17). Kıl payı geldi.",
+"f": 1.5,
+"d": [
+[
+"Fark",
+4.2,
+-1
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T19:45Z",
+"ev": "Real Madrid",
+"dep": "Valencia Basket",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Real Madrid -0.5",
+"k": "bk",
+"p": 0.604,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.604,
+"w": 1,
+"skor": "107-101",
+"neden": {
+"e": "hak",
+"m": "Real Madrid ilk yarıyı 3 önde bitirdi, çizgiyi 2,5 sayıyla geçti. Çeyrekler: 29–26 ve 32–32.",
+"f": 2.5,
+"d": [
+[
+"İY farkı",
+2.0,
+3
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T20:00Z",
+"ev": "Red Star Belgrade",
+"dep": "Trabzonspor",
+"lig": "Konferans Ligi",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.694,
+"o": 1.37,
+"q": 0.674,
+"v": 0.923,
+"o0": 1.37,
+"p0": 0.694,
+"skor": "2-1",
+"w": 0,
+"ka": 1.37,
+"neden": {
+"e": "sanssiz",
+"m": "6 korner çıktı, 3 eksik kaldı; beklenti 10,5 idi. 31 şut atıldı; bu kadar şutlu maçların ~%73'ü sınırı geçer, bu kez geçmedi.",
+"f": -2.5,
+"d": [
+[
+"Korner",
+10.5,
+6
+],
+[
+"Şut",
+null,
+31
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T20:00Z",
+"ev": "AS Monaco",
+"dep": "Lincoln Red Imps",
+"lig": "Konferans Ligi",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.692,
+"o": 1.35,
+"q": 0.672,
+"v": 0.907,
+"o0": 1.35,
+"p0": 0.692,
+"skor": "6-0",
+"w": 1,
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "14 korner çıktı (9 yeterdi); beklenti 10,5 idi. Maçta 38 şut vardı; tempo seçimi destekledi.",
+"f": 5.5,
+"d": [
+[
+"Korner",
+10.5,
+14
+],
+[
+"Şut",
+null,
+38
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T20:00Z",
+"ev": "Atalanta",
+"dep": "Mjällby AIF",
+"lig": "Konferans Ligi",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.698,
+"o": 1.21,
+"q": 0.733,
+"v": 0.887,
+"o0": 1.21,
+"p0": 0.698,
+"skor": "4-0",
+"w": 1,
+"ka": 1.18,
+"neden": {
+"e": "hak",
+"m": "4 gol oldu, beklenti 3,8 idi. Pozisyonlar da golü destekledi (11 isabetli şut).",
+"f": 1.5,
+"d": [
+[
+"Gol",
+3.8,
+4
+],
+[
+"İsabetli şut",
+null,
+11
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T20:00Z",
+"ev": "CSKA Sofia",
+"dep": "FC Thun",
+"lig": "Konferans Ligi",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.671,
+"o": 1.36,
+"q": 0.651,
+"v": 0.886,
+"o0": 1.36,
+"p0": 0.671,
+"skor": "4-1",
+"w": 1,
+"ka": 1.32,
+"neden": {
+"e": "hak",
+"m": "10 korner çıktı (9 yeterdi); beklenti 10,2 idi. Maçta 27 şut vardı; tempo seçimi destekledi.",
+"f": 1.5,
+"d": [
+[
+"Korner",
+10.2,
+10
+],
+[
+"Şut",
+null,
+27
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-17T20:00Z",
+"ev": "KAA Gent",
+"dep": "SK Brann",
+"lig": "Konferans Ligi",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.673,
+"o": 1.21,
+"q": 0.653,
+"v": 0.79,
+"o0": 1.21,
+"p0": 0.673,
+"skor": "2-0",
+"w": 1,
+"ka": 1.21,
+"neden": {
+"e": "hak",
+"m": "12 korner çıktı (9 yeterdi); beklenti 10,2 idi. Maçta 34 şut vardı; tempo seçimi destekledi.",
+"f": 3.5,
+"d": [
+[
+"Korner",
+10.2,
+12
+],
+[
+"Şut",
+null,
+34
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T00:00Z",
+"ev": "Philadelphia 76ers",
+"dep": "Dallas Mavericks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Dallas Mavericks +10.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588,
+"w": 1,
+"skor": "118-124",
+"neden": {
+"e": "hak",
+"m": "Mavericks maçı 6 önde bitirdi, çizgiyi 16,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 16.5,
+"d": [
+[
+"Fark",
+1.3,
+6
+],
+[
+"76ers üçlük %",
+34,
+38
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T02:00Z",
+"ev": "Denver Nuggets",
+"dep": "Atlanta Hawks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Atlanta Hawks +8.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.618,
+"v": 0.84,
+"o0": 1.36,
+"p0": 0.6,
+"w": 1,
+"skor": "115-122",
+"neden": {
+"e": "hak",
+"m": "Hawks maçı 7 önde bitirdi, çizgiyi 15,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 15.5,
+"d": [
+[
+"Fark",
+0.0,
+7
+],
+[
+"Hawks üçlük %",
+33,
+30
+]
+],
+"tam": 1
+}
+}
+],
+"2026-12-18": [
+{
+"t": "2026-12-18T17:30Z",
+"ev": "Frosinone",
+"dep": "Lazio",
+"lig": "İtalya Serie A",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.72,
+"o": 1.21,
+"q": 0.756,
+"v": 0.915,
+"o0": 1.21,
+"p0": 0.72,
+"skor": "2-6",
+"w": 1,
+"ka": 1.24,
+"neden": {
+"e": "hak",
+"m": "8 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 5,5).",
+"f": 5.5,
+"d": [
+[
+"Gol",
+3.5,
+8
+],
+[
+"xG",
+null,
+5.5
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T17:30Z",
+"ev": "Nurnberg",
+"dep": "Osnabruck",
+"lig": "Almanya 2. Bundesliga",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.741,
+"o": 1.2,
+"q": 0.727,
+"v": 0.872,
+"o0": 1.2,
+"p0": 0.741,
+"skor": "2-2",
+"w": 1,
+"ka": 1.2,
+"neden": {
+"e": "hak",
+"m": "11 korner çıktı (9 yeterdi); beklenti 11,0 idi. Maçta 31 şut vardı; tempo seçimi destekledi.",
+"f": 2.5,
+"d": [
+[
+"Korner",
+11.0,
+11
+],
+[
+"Şut",
+null,
+31
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T19:00Z",
+"ev": "Telstar",
+"dep": "Willem II",
+"lig": "Hollanda Eredivisie",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.679,
+"o": 1.2,
+"q": 0.666,
+"v": 0.799,
+"o0": 1.2,
+"p0": 0.679,
+"skor": "2-0",
+"w": 0,
+"ka": 1.21,
+"neden": {
+"e": "orta",
+"m": "3 korner çıktı, 6 eksik kaldı; beklenti 10,4 idi. 25 şutla ortalama bir maçtı, şutlar kornere dönmedi.",
+"f": -5.5,
+"d": [
+[
+"Korner",
+10.4,
+3
+],
+[
+"Şut",
+null,
+25
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T19:30Z",
+"ev": "KK Crvena zvezda Belgrade",
+"dep": "Besiktas JK",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: KK Crvena zvezda Belgrade -3.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "113-73",
+"neden": {
+"e": "hak",
+"m": "KK Crvena zvezda Belgrade ilk yarıyı 21 önde bitirdi, çizgiyi 17,5 sayıyla geçti. Çeyrekler: 26–13 ve 32–24.",
+"f": 17.5,
+"d": [
+[
+"İY farkı",
+4.8,
+21
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T19:30Z",
+"ev": "Bayern Munich",
+"dep": "Werder Bremen",
+"lig": "Almanya Bundesliga",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.676,
+"o": 1.2,
+"q": 0.676,
+"v": 0.811,
+"o0": 1.2,
+"p0": 0.676,
+"skor": "2-0",
+"w": 1,
+"ka": 1.12,
+"neden": {
+"e": "hak",
+"m": "Bayern Munich 2 farkla kazandı. Oyunda da geride değildi (xG 2,2–1,0).",
+"f": 2.0,
+"d": [
+[
+"Fark",
+1.6,
+2
+],
+[
+"xG",
+null,
+"2,2–1,0"
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T19:45Z",
+"ev": "Lecce",
+"dep": "Inter",
+"lig": "İtalya Serie A",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.682,
+"o": 1.29,
+"q": 0.716,
+"v": 0.924,
+"o0": 1.29,
+"p0": 0.682,
+"skor": "1-5",
+"w": 1,
+"ka": 1.34,
+"neden": {
+"e": "hak",
+"m": "6 gol oldu, beklenti 3,3 idi. Pozisyonlar da golü destekledi (toplam xG 3,5).",
+"f": 3.5,
+"d": [
+[
+"Gol",
+3.3,
+6
+],
+[
+"xG",
+null,
+3.5
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-18T20:00Z",
+"ev": "West Brom",
+"dep": "Sheffield United",
 "lig": "İngiltere Championship",
 "spor": "fb",
 "s": "Korner 8.5 Üst",
 "k": "kor",
 "p": 0.672,
-"o": 1.27,
-"q": 0.598,
-"v": 0.76,
-"o0": 1.27,
-"p0": 0.672
+"o": 1.25,
+"q": 0.659,
+"v": 0.824,
+"o0": 1.25,
+"p0": 0.672,
+"skor": "2-0",
+"w": 0,
+"ka": 1.26,
+"neden": {
+"e": "okuma",
+"m": "8 korner çıktı, 1 eksik kaldı; beklenti 10,2 idi. Maçta yalnız 20 şut vardı: tempo beklenenden düşük kaldı.",
+"f": -0.5,
+"d": [
+[
+"Korner",
+10.2,
+8
+],
+[
+"Şut",
+null,
+20
+]
+],
+"tam": 1
+}
 },
 {
-"t": "2026-12-26T15:00Z",
-"ev": "Wolves",
-"dep": "Swansea",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.711,
-"o": 1.2,
-"q": 0.633,
-"v": 0.759,
-"o0": 1.2,
-"p0": 0.711
-}
+"t": "2026-12-19T00:30Z",
+"ev": "Brooklyn Nets",
+"dep": "Orlando Magic",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Orlando Magic +1.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.847,
+"o0": 1.37,
+"p0": 0.596,
+"w": 1,
+"skor": "97-101",
+"neden": {
+"e": "hak",
+"m": "Magic maçı 4 önde bitirdi, çizgiyi 5,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 5.5,
+"d": [
+[
+"Fark",
+2.9,
+4
 ],
-"guncel": "2026-12-25T11:41Z"
+[
+"Magic üçlük %",
+37,
+26
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-19T01:00Z",
+"ev": "New Orleans Pelicans",
+"dep": "Sacramento Kings",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New Orleans Pelicans -5.5",
+"k": "bk",
+"p": 0.589,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.589,
+"w": 0,
+"skor": "112-123",
+"neden": {
+"e": "okuma",
+"m": "Pelicans maçı 11 geride bitirdi, çizgiyi 16,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
+"f": -16.5,
+"d": [
+[
+"Fark",
+5.2,
+-11
+],
+[
+"Pelicans üçlük %",
+34,
+29
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-19T01:00Z",
+"ev": "San Antonio Spurs",
+"dep": "Chicago Bulls",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Chicago Bulls +16.5",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.618,
+"v": 0.853,
+"o0": 1.38,
+"p0": 0.593,
+"w": 1,
+"skor": "107-111",
+"neden": {
+"e": "hak",
+"m": "Bulls maçı 4 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 20.5,
+"d": [
+[
+"Fark",
+-11.4,
+4
+],
+[
+"Bulls üçlük %",
+35,
+48
+]
+],
+"tam": 1
+}
+}
+]
+},
+"degisim": [
+{
+"gun": "2026-12-26",
+"ad": "Korner eşiği %67 → %72"
+}
+]
 }

@@ -1,5 +1,5 @@
 {
-"t": "2026-12-25T00:11Z",
+"t": "2026-12-25T02:11Z",
 "korner": [
 {
 "t": "2026-12-26T12:30Z",
@@ -16,6 +16,20 @@
 "deger_alt": 0.608
 },
 {
+"t": "2026-12-26T17:15Z",
+"ev": "Oud-Heverlee Leuven",
+"dep": "Westerlo",
+"lig": "Belçika Pro Lig",
+"barem": "8.5",
+"p": 0.76,
+"e": 11.1,
+"o_ust": 1.19,
+"o_alt": 2.76,
+"p_iddaa": 0.699,
+"deger_ust": 0.905,
+"deger_alt": 0.661
+},
+{
 "t": "2026-12-26T15:00Z",
 "ev": "Charlton",
 "dep": "Southampton",
@@ -28,6 +42,20 @@
 "p_iddaa": 0.743,
 "deger_ust": 0.834,
 "deger_alt": 0.828
+},
+{
+"t": "2026-12-26T17:30Z",
+"ev": "Hull",
+"dep": "Liverpool",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.739,
+"e": 10.9,
+"o_ust": 1.17,
+"o_alt": 2.85,
+"p_iddaa": 0.709,
+"deger_ust": 0.865,
+"deger_alt": 0.744
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -198,6 +226,20 @@
 "deger_alt": 0.721
 },
 {
+"t": "2026-12-26T16:15Z",
+"ev": "Avellino",
+"dep": "Juve Stabia",
+"lig": "İtalya Serie B",
+"barem": "8.5",
+"p": 0.654,
+"e": 10.1,
+"o_ust": 1.43,
+"o_alt": 1.98,
+"p_iddaa": 0.581,
+"deger_ust": 0.935,
+"deger_alt": 0.685
+},
+{
 "t": "2026-12-26T15:00Z",
 "ev": "Kortrijk",
 "dep": "Cercle Brugge",
@@ -220,10 +262,10 @@
 "p": 0.644,
 "e": 9.8,
 "o_ust": 1.39,
-"o_alt": 2.06,
-"p_iddaa": 0.597,
+"o_alt": 2.07,
+"p_iddaa": 0.598,
 "deger_ust": 0.896,
-"deger_alt": 0.733
+"deger_alt": 0.736
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -252,6 +294,20 @@
 "p_iddaa": 0.606,
 "deger_ust": 0.879,
 "deger_alt": 0.756
+},
+{
+"t": "2026-12-26T17:15Z",
+"ev": "Oud-Heverlee Leuven",
+"dep": "Westerlo",
+"lig": "Belçika Pro Lig",
+"barem": "9.5",
+"p": 0.637,
+"e": 11.1,
+"o_ust": 1.39,
+"o_alt": 2.07,
+"p_iddaa": 0.598,
+"deger_ust": 0.885,
+"deger_alt": 0.752
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -336,6 +392,20 @@
 "p_iddaa": 0.596,
 "deger_ust": 0.831,
 "deger_alt": 0.824
+},
+{
+"t": "2026-12-26T17:30Z",
+"ev": "Hull",
+"dep": "Liverpool",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.597,
+"e": 10.9,
+"o_ust": 1.36,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
+"deger_ust": 0.812,
+"deger_alt": 0.855
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -450,6 +520,20 @@
 "deger_alt": 0.804
 },
 {
+"t": "2026-12-26T17:15Z",
+"ev": "Oud-Heverlee Leuven",
+"dep": "Westerlo",
+"lig": "Belçika Pro Lig",
+"barem": "10.5",
+"p": 0.536,
+"e": 11.1,
+"o_ust": 1.65,
+"o_alt": 1.67,
+"p_iddaa": 0.503,
+"deger_ust": 0.885,
+"deger_alt": 0.774
+},
+{
 "t": "2026-12-26T15:00Z",
 "ev": "Ipswich",
 "dep": "Brentford",
@@ -476,6 +560,34 @@
 "p_iddaa": 0.549,
 "deger_ust": 0.8,
 "deger_alt": 0.865
+},
+{
+"t": "2026-12-26T16:15Z",
+"ev": "Avellino",
+"dep": "Juve Stabia",
+"lig": "İtalya Serie B",
+"barem": "9.5",
+"p": 0.53,
+"e": 10.1,
+"o_ust": 1.77,
+"o_alt": 1.57,
+"p_iddaa": 0.47,
+"deger_ust": 0.938,
+"deger_alt": 0.738
+},
+{
+"t": "2026-12-26T17:30Z",
+"ev": "Hull",
+"dep": "Liverpool",
+"lig": "İngiltere Premier Lig",
+"barem": "10.5",
+"p": 0.526,
+"e": 10.9,
+"o_ust": 1.65,
+"o_alt": 1.68,
+"p_iddaa": 0.505,
+"deger_ust": 0.868,
+"deger_alt": 0.796
 },
 {
 "t": "2026-12-26T15:00Z",
@@ -660,6 +772,20 @@
 "deger_alt": 0.842
 },
 {
+"t": "2026-12-26T16:15Z",
+"ev": "Avellino",
+"dep": "Juve Stabia",
+"lig": "İtalya Serie B",
+"barem": "10.5",
+"p": 0.425,
+"e": 10.1,
+"o_ust": 2.27,
+"o_alt": 1.31,
+"p_iddaa": 0.366,
+"deger_ust": 0.965,
+"deger_alt": 0.753
+},
+{
 "t": "2026-12-26T15:00Z",
 "ev": "Fulham",
 "dep": "Brighton",
@@ -737,10 +863,10 @@
 "barem": "10.5",
 "p": 0.396,
 "e": 9.8,
-"o_ust": 2.18,
+"o_ust": 2.15,
 "o_alt": 1.34,
-"p_iddaa": 0.381,
-"deger_ust": 0.864,
+"p_iddaa": 0.384,
+"deger_ust": 0.852,
 "deger_alt": 0.809
 },
 {
@@ -870,6 +996,23 @@
 "Piyasa marjsız Üst olasılığı 0.506 (Üst+Alt oranından).",
 "Model Üst olasılığı 0.515; piyasadan fark +0.009. Beklenen gol 2.45, son10 Üst oranı 0.40, KG Var oranı 0.45.",
 "iddaa oranıyla model beklenen getirisi -12.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2026-12-26T16:15Z",
+"ev": "Avellino",
+"dep": "Juve Stabia",
+"lig": "İtalya Serie B",
+"o": 1.62,
+"p_model": 0.5359,
+"p_piyasa": 0.5277,
+"edge": 0.0082,
+"ev_": -0.1318,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.528 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.536; piyasadan fark +0.008. Beklenen gol 2.90, son10 Üst oranı 0.50, KG Var oranı 0.70.",
+"iddaa oranıyla model beklenen getirisi -13.2% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {

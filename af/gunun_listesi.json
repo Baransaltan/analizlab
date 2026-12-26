@@ -1609,16 +1609,21 @@ null,
 "skor": "91-93",
 "neden": {
 "e": "sans",
-"m": "Spurs maçı 2 önde bitirdi, çizgiyi 0,5 sayıyla geçti. Farkı 2. çeyrek belirledi (33–24). Kıl payı geldi.",
+"m": "Spurs maçı 2 önde bitirdi, çizgiyi 0,5 sayıyla geçti. Üçlükler: Knicks 6/29 (ortalaması %36), Spurs 11/40 (ortalaması %34). Ortalamalarında atsalar çizgi geçilmiyordu.",
 "f": 0.5,
 "d": [
 [
 "Fark",
 4.3,
 2
+],
+[
+"Knicks üçlük %",
+36,
+21
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -1639,16 +1644,21 @@ null,
 "skor": "131-85",
 "neden": {
 "e": "okuma",
-"m": "Heat maçı 46 geride bitirdi, çizgiyi 36,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (18–33). Maç beklenenden farklı oynandı.",
+"m": "Heat maçı 46 geride bitirdi, çizgiyi 36,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
 "f": -36.5,
 "d": [
 [
 "Fark",
 -6.7,
 -46
+],
+[
+"Celtics üçlük %",
+37,
+45
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -4893,5 +4903,5 @@ null,
 "p0": 0.678
 }
 ],
-"guncel": "2026-12-26T12:43Z"
+"guncel": "2026-12-26T14:31Z"
 }

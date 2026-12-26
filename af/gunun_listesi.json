@@ -1674,7 +1674,27 @@ null,
 "q": 0.618,
 "v": 0.834,
 "o0": 1.35,
-"p0": 0.606
+"p0": 0.606,
+"w": 1,
+"skor": "104-126",
+"neden": {
+"e": "hak",
+"m": "76ers maçı 22 önde bitirdi, çizgiyi 27,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 27.5,
+"d": [
+[
+"Fark",
+-5.7,
+22
+],
+[
+"Lakers üçlük %",
+36,
+32
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-26T03:30Z",
@@ -1689,7 +1709,27 @@ null,
 "q": 0.618,
 "v": 0.846,
 "o0": 1.37,
-"p0": 0.596
+"p0": 0.596,
+"w": 1,
+"skor": "108-116",
+"neden": {
+"e": "hak",
+"m": "Nuggets maçı 8 önde bitirdi, çizgiyi 6,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
+"f": 6.5,
+"d": [
+[
+"Fark",
+1.9,
+8
+],
+[
+"Warriors üçlük %",
+36,
+29
+]
+],
+"tam": 1
+}
 }
 ]
 },
@@ -4903,5 +4943,5 @@ null,
 "p0": 0.678
 }
 ],
-"guncel": "2026-12-26T14:31Z"
+"guncel": "2026-12-26T14:39Z"
 }

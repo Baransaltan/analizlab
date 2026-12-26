@@ -70,7 +70,22 @@
 "q": 0.617,
 "v": 0.845,
 "o0": 1.37,
-"p0": 0.596
+"p0": 0.596,
+"w": 0,
+"skor": "123-113",
+"neden": {
+"e": "okuma",
+"m": "Trail Blazers maçı 10 geride bitirdi, çizgiyi 12,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (22–36). Maç beklenenden farklı oynandı.",
+"f": -12.5,
+"d": [
+[
+"Fark",
+5.7,
+-10
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-26T23:00Z",
@@ -4943,5 +4958,5 @@ null,
 "p0": 0.678
 }
 ],
-"guncel": "2026-12-26T22:14Z"
+"guncel": "2026-12-26T22:22Z"
 }

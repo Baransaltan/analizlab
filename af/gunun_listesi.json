@@ -1,97 +1,61 @@
 {
-"gun": "2026-12-25",
-"dondu": "2026-12-25T08:14Z",
-"bit": "2026-12-26T07:30Z",
+"gun": "2026-12-26",
+"dondu": "2026-12-26T08:45Z",
+"bit": "2026-12-27T07:30Z",
 "liste": [
 {
-"t": "2026-12-25T17:00Z",
-"ev": "New York Knicks",
-"dep": "San Antonio Spurs",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: San Antonio Spurs -1.5",
-"k": "bk",
-"p": 0.606,
-"o": 1.35,
-"q": 0.618,
-"v": 0.834,
-"o0": 1.35,
-"p0": 0.606,
-"w": 1,
-"skor": "91-93",
-"neden": {
-"e": "sans",
-"m": "Spurs maçı 2 önde bitirdi, çizgiyi 0,5 sayıyla geçti. Farkı 2. çeyrek belirledi (33–24). Kıl payı geldi.",
-"f": 0.5,
-"d": [
-[
-"Fark",
-4.3,
-2
-]
-],
-"tam": 0
-}
+"t": "2026-12-26T12:30Z",
+"ev": "Club Brugge",
+"dep": "Charleroi",
+"lig": "Belçika Pro Lig",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.682,
+"o": 1.21,
+"q": 0.682,
+"v": 0.825,
+"o0": 1.21,
+"p0": 0.682,
+"p_simdi": 0.682,
+"o_simdi": 1.21,
+"uyari": null
 },
 {
-"t": "2026-12-25T19:30Z",
-"ev": "Boston Celtics",
-"dep": "Miami Heat",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Miami Heat +9.5",
-"k": "bk",
-"p": 0.588,
-"o": 1.39,
-"q": 0.618,
-"v": 0.859,
-"o0": 1.39,
-"p0": 0.588,
-"w": 0,
-"skor": "131-85",
-"neden": {
-"e": "okuma",
-"m": "Heat maçı 46 geride bitirdi, çizgiyi 36,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (18–33). Maç beklenenden farklı oynandı.",
-"f": -36.5,
-"d": [
-[
-"Fark",
--6.7,
--46
-]
-],
-"tam": 0
-}
+"t": "2026-12-26T15:00Z",
+"ev": "Luton",
+"dep": "Bromley",
+"lig": "İng League One",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.67,
+"o": 1.24,
+"q": 0.67,
+"v": 0.831,
+"o0": 1.24,
+"p0": 0.67,
+"p_simdi": 0.67,
+"o_simdi": 1.24,
+"uyari": null
 },
 {
-"t": "2026-12-25T22:00Z",
-"ev": "Los Angeles Lakers",
-"dep": "Philadelphia 76ers",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Philadelphia 76ers +5.5",
-"k": "bk",
-"p": 0.606,
-"o": 1.35,
-"q": 0.618,
-"v": 0.834,
-"o0": 1.35,
-"p0": 0.606
-},
-{
-"t": "2026-12-26T03:30Z",
-"ev": "Golden State Warriors",
-"dep": "Denver Nuggets",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Denver Nuggets -1.5",
-"k": "bk",
-"p": 0.596,
-"o": 1.37,
-"q": 0.618,
-"v": 0.846,
-"o0": 1.37,
-"p0": 0.596
+"t": "2026-12-26T15:00Z",
+"ev": "Southend",
+"dep": "Hornchurch",
+"lig": "İng National",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.679,
+"o": 1.21,
+"q": 0.679,
+"v": 0.822,
+"o0": 1.21,
+"p0": 0.679,
+"p_simdi": 0.679,
+"o_simdi": 1.21,
+"uyari": null
 }
 ],
 "arsiv": {
@@ -1565,56 +1529,100 @@ null,
 }
 }
 ],
-"2026-12-24": []
-},
-"yarin": [
+"2026-12-24": [],
+"2026-12-25": [
 {
-"t": "2026-12-26T12:30Z",
-"ev": "Club Brugge",
-"dep": "Charleroi",
-"lig": "Belçika Pro Lig",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.682,
-"o": 1.21,
-"q": 0.682,
-"v": 0.825,
-"o0": 1.21,
-"p0": 0.682
-},
-{
-"t": "2026-12-26T15:00Z",
-"ev": "Luton",
-"dep": "Bromley",
-"lig": "İng League One",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.67,
-"o": 1.24,
-"q": 0.67,
-"v": 0.831,
-"o0": 1.24,
-"p0": 0.67
-},
-{
-"t": "2026-12-26T15:00Z",
-"ev": "Southend",
-"dep": "Hornchurch",
-"lig": "İng National",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.679,
-"o": 1.21,
-"q": 0.679,
-"v": 0.822,
-"o0": 1.21,
-"p0": 0.679
-}
+"t": "2026-12-25T17:00Z",
+"ev": "New York Knicks",
+"dep": "San Antonio Spurs",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: San Antonio Spurs -1.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.606,
+"w": 1,
+"skor": "91-93",
+"neden": {
+"e": "sans",
+"m": "Spurs maçı 2 önde bitirdi, çizgiyi 0,5 sayıyla geçti. Farkı 2. çeyrek belirledi (33–24). Kıl payı geldi.",
+"f": 0.5,
+"d": [
+[
+"Fark",
+4.3,
+2
+]
 ],
-"guncel": "2026-12-26T06:57Z",
+"tam": 0
+}
+},
+{
+"t": "2026-12-25T19:30Z",
+"ev": "Boston Celtics",
+"dep": "Miami Heat",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Miami Heat +9.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.618,
+"v": 0.859,
+"o0": 1.39,
+"p0": 0.588,
+"w": 0,
+"skor": "131-85",
+"neden": {
+"e": "okuma",
+"m": "Heat maçı 46 geride bitirdi, çizgiyi 36,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (18–33). Maç beklenenden farklı oynandı.",
+"f": -36.5,
+"d": [
+[
+"Fark",
+-6.7,
+-46
+]
+],
+"tam": 0
+}
+},
+{
+"t": "2026-12-25T22:00Z",
+"ev": "Los Angeles Lakers",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Philadelphia 76ers +5.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.618,
+"v": 0.834,
+"o0": 1.35,
+"p0": 0.606
+},
+{
+"t": "2026-12-26T03:30Z",
+"ev": "Golden State Warriors",
+"dep": "Denver Nuggets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Denver Nuggets -1.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.618,
+"v": 0.846,
+"o0": 1.37,
+"p0": 0.596
+}
+]
+},
 "gecmis": {
 "2026-12-02": [
 {
@@ -4807,5 +4815,23 @@ null,
 "gun": "2026-12-26",
 "ad": "Korner eşiği %67 → %72"
 }
-]
+],
+"yarin": [
+{
+"t": "2026-12-27T15:00Z",
+"ev": "Genk",
+"dep": "Lommel SK",
+"lig": "Belçika Pro Lig",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.678,
+"o": 1.24,
+"q": 0.678,
+"v": 0.841,
+"o0": 1.24,
+"p0": 0.678
+}
+],
+"guncel": "2026-12-26T08:45Z"
 }

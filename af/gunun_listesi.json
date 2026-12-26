@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-26",
-"dondu": "2026-12-26T08:45Z",
+"dondu": "2026-12-26T08:54Z",
 "bit": "2026-12-27T07:30Z",
 "liste": [
 {
@@ -56,6 +56,66 @@
 "p_simdi": 0.679,
 "o_simdi": 1.21,
 "uyari": null
+},
+{
+"t": "2026-12-26T18:00Z",
+"ev": "Washington Wizards",
+"dep": "Portland Trail Blazers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Portland Trail Blazers -2.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.617,
+"v": 0.845,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-26T23:00Z",
+"ev": "Brooklyn Nets",
+"dep": "New Orleans Pelicans",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: New Orleans Pelicans +5.5",
+"k": "bk",
+"p": 0.596,
+"o": 1.37,
+"q": 0.617,
+"v": 0.845,
+"o0": 1.37,
+"p0": 0.596
+},
+{
+"t": "2026-12-27T00:00Z",
+"ev": "Orlando Magic",
+"dep": "Toronto Raptors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Toronto Raptors +6.5",
+"k": "bk",
+"p": 0.589,
+"o": 1.39,
+"q": 0.617,
+"v": 0.857,
+"o0": 1.39,
+"p0": 0.589
+},
+{
+"t": "2026-12-27T01:00Z",
+"ev": "Chicago Bulls",
+"dep": "Detroit Pistons",
+"lig": "NBA",
+"spor": "bk",
+"s": "Detroit Pistons kazanır",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.617,
+"v": 0.851,
+"o0": 1.38,
+"p0": 0.593
 }
 ],
 "arsiv": {
@@ -4833,5 +4893,5 @@ null,
 "p0": 0.678
 }
 ],
-"guncel": "2026-12-26T08:45Z"
+"guncel": "2026-12-26T08:54Z"
 }

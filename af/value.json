@@ -1,5 +1,5 @@
 {
-"t": "2026-12-27T03:59Z",
+"t": "2026-12-27T05:59Z",
 "korner": [
 {
 "t": "2026-12-27T15:00Z",
@@ -7,13 +7,13 @@
 "dep": "Lommel SK",
 "lig": "Belçika Pro Lig",
 "barem": "8.5",
-"p": 0.762,
+"p": 0.763,
 "e": 11.2,
 "o_ust": 1.13,
 "o_alt": 3.12,
 "p_iddaa": 0.734,
-"deger_ust": 0.861,
-"deger_alt": 0.742
+"deger_ust": 0.862,
+"deger_alt": 0.739
 },
 {
 "t": "2026-12-27T12:30Z",
@@ -35,13 +35,13 @@
 "dep": "Antwerp",
 "lig": "Belçika Pro Lig",
 "barem": "8.5",
-"p": 0.708,
+"p": 0.709,
 "e": 10.4,
 "o_ust": 1.33,
 "o_alt": 2.19,
 "p_iddaa": 0.622,
-"deger_ust": 0.942,
-"deger_alt": 0.64
+"deger_ust": 0.943,
+"deger_alt": 0.637
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -59,31 +59,17 @@
 },
 {
 "t": "2026-12-27T14:00Z",
-"ev": "Coventry",
-"dep": "Chelsea",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.676,
-"e": 10.1,
-"o_ust": 1.27,
-"o_alt": 2.38,
-"p_iddaa": 0.652,
-"deger_ust": 0.858,
-"deger_alt": 0.772
-},
-{
-"t": "2026-12-27T14:00Z",
 "ev": "Cremonese",
 "dep": "Ascoli",
 "lig": "İtalya Serie B",
 "barem": "8.5",
-"p": 0.671,
+"p": 0.672,
 "e": 10.1,
-"o_ust": 1.5,
+"o_ust": 1.51,
 "o_alt": 1.86,
-"p_iddaa": 0.554,
-"deger_ust": 1.006,
-"deger_alt": 0.612
+"p_iddaa": 0.552,
+"deger_ust": 1.014,
+"deger_alt": 0.611
 },
 {
 "t": "2026-12-27T16:30Z",
@@ -114,18 +100,32 @@
 "deger_alt": 0.814
 },
 {
+"t": "2026-12-27T14:00Z",
+"ev": "Coventry",
+"dep": "Chelsea",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.664,
+"e": 9.9,
+"o_ust": 1.27,
+"o_alt": 2.37,
+"p_iddaa": 0.651,
+"deger_ust": 0.843,
+"deger_alt": 0.796
+},
+{
 "t": "2026-12-27T15:00Z",
 "ev": "Genk",
 "dep": "Lommel SK",
 "lig": "Belçika Pro Lig",
 "barem": "9.5",
-"p": 0.66,
+"p": 0.661,
 "e": 11.2,
 "o_ust": 1.3,
 "o_alt": 2.3,
 "p_iddaa": 0.639,
-"deger_ust": 0.858,
-"deger_alt": 0.781
+"deger_ust": 0.859,
+"deger_alt": 0.78
 },
 {
 "t": "2026-12-27T18:15Z",
@@ -133,13 +133,13 @@
 "dep": "Waregem",
 "lig": "Belçika Pro Lig",
 "barem": "8.5",
-"p": 0.657,
+"p": 0.655,
 "e": 9.8,
 "o_ust": 1.21,
 "o_alt": 2.64,
 "p_iddaa": 0.686,
-"deger_ust": 0.795,
-"deger_alt": 0.906
+"deger_ust": 0.792,
+"deger_alt": 0.911
 },
 {
 "t": "2026-12-27T19:00Z",
@@ -147,13 +147,13 @@
 "dep": "Arsenal",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.656,
+"p": 0.655,
 "e": 10.1,
 "o_ust": 1.3,
 "o_alt": 2.31,
 "p_iddaa": 0.64,
-"deger_ust": 0.853,
-"deger_alt": 0.795
+"deger_ust": 0.852,
+"deger_alt": 0.796
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -175,13 +175,13 @@
 "dep": "Verona",
 "lig": "İtalya Serie B",
 "barem": "8.5",
-"p": 0.631,
-"e": 9.8,
+"p": 0.629,
+"e": 9.7,
 "o_ust": 1.37,
 "o_alt": 2.1,
 "p_iddaa": 0.605,
-"deger_ust": 0.864,
-"deger_alt": 0.775
+"deger_ust": 0.862,
+"deger_alt": 0.779
 },
 {
 "t": "2026-12-27T15:30Z",
@@ -213,20 +213,6 @@
 },
 {
 "t": "2026-12-27T14:00Z",
-"ev": "Virtus Entella",
-"dep": "Benevento",
-"lig": "İtalya Serie B",
-"barem": "8.5",
-"p": 0.605,
-"e": 9.5,
-"o_ust": 1.5,
-"o_alt": 1.88,
-"p_iddaa": 0.556,
-"deger_ust": 0.907,
-"deger_alt": 0.743
-},
-{
-"t": "2026-12-27T14:00Z",
 "ev": "Arezzo",
 "dep": "Vicenza",
 "lig": "İtalya Serie B",
@@ -238,6 +224,20 @@
 "p_iddaa": 0.548,
 "deger_ust": 0.912,
 "deger_alt": 0.724
+},
+{
+"t": "2026-12-27T14:00Z",
+"ev": "Virtus Entella",
+"dep": "Benevento",
+"lig": "İtalya Serie B",
+"barem": "8.5",
+"p": 0.604,
+"e": 9.5,
+"o_ust": 1.5,
+"o_alt": 1.88,
+"p_iddaa": 0.556,
+"deger_ust": 0.906,
+"deger_alt": 0.745
 },
 {
 "t": "2026-12-27T12:30Z",
@@ -254,18 +254,32 @@
 "deger_alt": 0.765
 },
 {
+"t": "2026-12-28T18:45Z",
+"ev": "Gil Vicente",
+"dep": "Arouca",
+"lig": "Portekiz Liga",
+"barem": "8.5",
+"p": 0.596,
+"e": 9.4,
+"o_ust": 1.51,
+"o_alt": 1.84,
+"p_iddaa": 0.549,
+"deger_ust": 0.9,
+"deger_alt": 0.743
+},
+{
 "t": "2026-12-27T14:00Z",
 "ev": "Sudtirol",
 "dep": "Carrarese",
 "lig": "İtalya Serie B",
 "barem": "8.5",
-"p": 0.581,
+"p": 0.579,
 "e": 9.4,
 "o_ust": 1.44,
-"o_alt": 1.97,
-"p_iddaa": 0.578,
-"deger_ust": 0.836,
-"deger_alt": 0.826
+"o_alt": 1.98,
+"p_iddaa": 0.579,
+"deger_ust": 0.833,
+"deger_alt": 0.834
 },
 {
 "t": "2026-12-27T17:30Z",
@@ -273,13 +287,13 @@
 "dep": "Antwerp",
 "lig": "Belçika Pro Lig",
 "barem": "9.5",
-"p": 0.573,
+"p": 0.574,
 "e": 10.4,
 "o_ust": 1.63,
 "o_alt": 1.7,
 "p_iddaa": 0.511,
-"deger_ust": 0.934,
-"deger_alt": 0.726
+"deger_ust": 0.935,
+"deger_alt": 0.725
 },
 {
 "t": "2026-12-27T16:30Z",
@@ -289,11 +303,11 @@
 "barem": "9.5",
 "p": 0.567,
 "e": 10.1,
-"o_ust": 1.57,
-"o_alt": 1.77,
-"p_iddaa": 0.53,
-"deger_ust": 0.89,
-"deger_alt": 0.767
+"o_ust": 1.56,
+"o_alt": 1.78,
+"p_iddaa": 0.533,
+"deger_ust": 0.884,
+"deger_alt": 0.771
 },
 {
 "t": "2026-12-27T16:15Z",
@@ -315,13 +329,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.563,
-"e": 9.2,
+"p": 0.565,
+"e": 9.3,
 "o_ust": 1.73,
 "o_alt": 1.59,
 "p_iddaa": 0.479,
-"deger_ust": 0.974,
-"deger_alt": 0.695
+"deger_ust": 0.978,
+"deger_alt": 0.691
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -343,27 +357,13 @@
 "dep": "Ascoli",
 "lig": "İtalya Serie B",
 "barem": "9.5",
-"p": 0.557,
+"p": 0.558,
 "e": 10.1,
-"o_ust": 1.89,
-"o_alt": 1.49,
-"p_iddaa": 0.441,
-"deger_ust": 1.053,
-"deger_alt": 0.66
-},
-{
-"t": "2026-12-27T14:00Z",
-"ev": "Coventry",
-"dep": "Chelsea",
-"lig": "İngiltere Premier Lig",
-"barem": "9.5",
-"p": 0.552,
-"e": 10.1,
-"o_ust": 1.53,
-"o_alt": 1.81,
-"p_iddaa": 0.542,
-"deger_ust": 0.844,
-"deger_alt": 0.812
+"o_ust": 1.83,
+"o_alt": 1.52,
+"p_iddaa": 0.454,
+"deger_ust": 1.02,
+"deger_alt": 0.673
 },
 {
 "t": "2026-12-27T15:00Z",
@@ -371,13 +371,27 @@
 "dep": "Lommel SK",
 "lig": "Belçika Pro Lig",
 "barem": "10.5",
-"p": 0.546,
+"p": 0.547,
 "e": 11.2,
+"o_ust": 1.58,
+"o_alt": 1.75,
+"p_iddaa": 0.526,
+"deger_ust": 0.864,
+"deger_alt": 0.793
+},
+{
+"t": "2026-12-27T14:00Z",
+"ev": "Coventry",
+"dep": "Chelsea",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.536,
+"e": 9.9,
 "o_ust": 1.55,
 "o_alt": 1.79,
 "p_iddaa": 0.536,
-"deger_ust": 0.847,
-"deger_alt": 0.812
+"deger_ust": 0.831,
+"deger_alt": 0.831
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -399,12 +413,12 @@
 "dep": "Arsenal",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.533,
+"p": 0.532,
 "e": 10.1,
 "o_ust": 1.57,
 "o_alt": 1.77,
 "p_iddaa": 0.53,
-"deger_ust": 0.837,
+"deger_ust": 0.836,
 "deger_alt": 0.827
 },
 {
@@ -413,13 +427,13 @@
 "dep": "Waregem",
 "lig": "Belçika Pro Lig",
 "barem": "9.5",
-"p": 0.527,
+"p": 0.524,
 "e": 9.8,
 "o_ust": 1.43,
 "o_alt": 1.99,
 "p_iddaa": 0.582,
-"deger_ust": 0.753,
-"deger_alt": 0.942
+"deger_ust": 0.75,
+"deger_alt": 0.947
 },
 {
 "t": "2026-12-27T18:30Z",
@@ -427,13 +441,13 @@
 "dep": "Verona",
 "lig": "İtalya Serie B",
 "barem": "9.5",
-"p": 0.505,
-"e": 9.8,
+"p": 0.503,
+"e": 9.7,
 "o_ust": 1.68,
 "o_alt": 1.65,
 "p_iddaa": 0.495,
-"deger_ust": 0.849,
-"deger_alt": 0.816
+"deger_ust": 0.845,
+"deger_alt": 0.82
 },
 {
 "t": "2026-12-27T11:30Z",
@@ -457,11 +471,11 @@
 "barem": "9.5",
 "p": 0.491,
 "e": 9.8,
-"o_ust": 1.85,
-"o_alt": 1.5,
-"p_iddaa": 0.448,
-"deger_ust": 0.908,
-"deger_alt": 0.764
+"o_ust": 1.8,
+"o_alt": 1.54,
+"p_iddaa": 0.461,
+"deger_ust": 0.884,
+"deger_alt": 0.784
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -469,13 +483,13 @@
 "dep": "Benevento",
 "lig": "İtalya Serie B",
 "barem": "9.5",
-"p": 0.487,
+"p": 0.486,
 "e": 9.5,
 "o_ust": 1.87,
 "o_alt": 1.5,
 "p_iddaa": 0.445,
-"deger_ust": 0.91,
-"deger_alt": 0.77
+"deger_ust": 0.908,
+"deger_alt": 0.771
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -485,25 +499,11 @@
 "barem": "9.5",
 "p": 0.476,
 "e": 9.4,
-"o_ust": 1.91,
-"o_alt": 1.47,
-"p_iddaa": 0.435,
-"deger_ust": 0.91,
-"deger_alt": 0.77
-},
-{
-"t": "2026-12-27T14:00Z",
-"ev": "Sudtirol",
-"dep": "Carrarese",
-"lig": "İtalya Serie B",
-"barem": "9.5",
-"p": 0.474,
-"e": 9.4,
-"o_ust": 1.77,
-"o_alt": 1.57,
-"p_iddaa": 0.47,
-"deger_ust": 0.838,
-"deger_alt": 0.826
+"o_ust": 1.86,
+"o_alt": 1.5,
+"p_iddaa": 0.446,
+"deger_ust": 0.886,
+"deger_alt": 0.786
 },
 {
 "t": "2026-12-27T12:30Z",
@@ -520,6 +520,20 @@
 "deger_alt": 0.806
 },
 {
+"t": "2026-12-27T14:00Z",
+"ev": "Sudtirol",
+"dep": "Carrarese",
+"lig": "İtalya Serie B",
+"barem": "9.5",
+"p": 0.472,
+"e": 9.4,
+"o_ust": 1.77,
+"o_alt": 1.57,
+"p_iddaa": 0.47,
+"deger_ust": 0.836,
+"deger_alt": 0.829
+},
+{
 "t": "2026-12-27T16:15Z",
 "ev": "Cesena",
 "dep": "Pisa",
@@ -534,17 +548,31 @@
 "deger_alt": 0.796
 },
 {
+"t": "2026-12-28T18:45Z",
+"ev": "Gil Vicente",
+"dep": "Arouca",
+"lig": "Portekiz Liga",
+"barem": "9.5",
+"p": 0.467,
+"e": 9.4,
+"o_ust": 1.9,
+"o_alt": 1.47,
+"p_iddaa": 0.436,
+"deger_ust": 0.887,
+"deger_alt": 0.784
+},
+{
 "t": "2026-12-27T17:30Z",
 "ev": "Gent",
 "dep": "Antwerp",
 "lig": "Belçika Pro Lig",
 "barem": "10.5",
-"p": 0.464,
+"p": 0.465,
 "e": 10.4,
 "o_ust": 2.05,
 "o_alt": 1.39,
 "p_iddaa": 0.404,
-"deger_ust": 0.952,
+"deger_ust": 0.953,
 "deger_alt": 0.744
 },
 {
@@ -553,13 +581,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.447,
-"e": 9.2,
+"p": 0.45,
+"e": 9.3,
 "o_ust": 2.26,
 "o_alt": 1.31,
 "p_iddaa": 0.367,
-"deger_ust": 1.01,
-"deger_alt": 0.724
+"deger_ust": 1.017,
+"deger_alt": 0.72
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -591,34 +619,6 @@
 },
 {
 "t": "2026-12-27T14:00Z",
-"ev": "Coventry",
-"dep": "Chelsea",
-"lig": "İngiltere Premier Lig",
-"barem": "10.5",
-"p": 0.426,
-"e": 10.1,
-"o_ust": 1.89,
-"o_alt": 1.48,
-"p_iddaa": 0.439,
-"deger_ust": 0.805,
-"deger_alt": 0.85
-},
-{
-"t": "2026-12-27T19:00Z",
-"ev": "Crystal Palace",
-"dep": "Arsenal",
-"lig": "İngiltere Premier Lig",
-"barem": "10.5",
-"p": 0.424,
-"e": 10.1,
-"o_ust": 1.95,
-"o_alt": 1.45,
-"p_iddaa": 0.426,
-"deger_ust": 0.826,
-"deger_alt": 0.836
-},
-{
-"t": "2026-12-27T14:00Z",
 "ev": "Mantova",
 "dep": "Padova",
 "lig": "İtalya Serie B",
@@ -630,6 +630,20 @@
 "p_iddaa": 0.396,
 "deger_ust": 0.887,
 "deger_alt": 0.789
+},
+{
+"t": "2026-12-27T19:00Z",
+"ev": "Crystal Palace",
+"dep": "Arsenal",
+"lig": "İngiltere Premier Lig",
+"barem": "10.5",
+"p": 0.423,
+"e": 10.1,
+"o_ust": 1.95,
+"o_alt": 1.45,
+"p_iddaa": 0.426,
+"deger_ust": 0.825,
+"deger_alt": 0.836
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -646,18 +660,32 @@
 "deger_alt": 0.849
 },
 {
+"t": "2026-12-27T14:00Z",
+"ev": "Coventry",
+"dep": "Chelsea",
+"lig": "İngiltere Premier Lig",
+"barem": "10.5",
+"p": 0.413,
+"e": 9.9,
+"o_ust": 1.9,
+"o_alt": 1.47,
+"p_iddaa": 0.436,
+"deger_ust": 0.784,
+"deger_alt": 0.864
+},
+{
 "t": "2026-12-27T18:15Z",
 "ev": "Mechelen",
 "dep": "Waregem",
 "lig": "Belçika Pro Lig",
 "barem": "10.5",
-"p": 0.409,
+"p": 0.406,
 "e": 9.8,
 "o_ust": 1.73,
 "o_alt": 1.59,
 "p_iddaa": 0.479,
-"deger_ust": 0.707,
-"deger_alt": 0.94
+"deger_ust": 0.703,
+"deger_alt": 0.944
 },
 {
 "t": "2026-12-27T18:30Z",
@@ -665,13 +693,13 @@
 "dep": "Verona",
 "lig": "İtalya Serie B",
 "barem": "10.5",
-"p": 0.394,
-"e": 9.8,
+"p": 0.392,
+"e": 9.7,
 "o_ust": 2.13,
 "o_alt": 1.35,
 "p_iddaa": 0.388,
-"deger_ust": 0.838,
-"deger_alt": 0.819
+"deger_ust": 0.834,
+"deger_alt": 0.821
 },
 {
 "t": "2026-12-27T15:30Z",
@@ -707,13 +735,13 @@
 "dep": "Benevento",
 "lig": "İtalya Serie B",
 "barem": "10.5",
-"p": 0.362,
+"p": 0.361,
 "e": 9.5,
 "o_ust": 2.43,
 "o_alt": 1.26,
 "p_iddaa": 0.341,
-"deger_ust": 0.879,
-"deger_alt": 0.804
+"deger_ust": 0.877,
+"deger_alt": 0.805
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -730,18 +758,32 @@
 "deger_alt": 0.8
 },
 {
+"t": "2026-12-28T18:45Z",
+"ev": "Gil Vicente",
+"dep": "Arouca",
+"lig": "Portekiz Liga",
+"barem": "10.5",
+"p": 0.351,
+"e": 9.4,
+"o_ust": 2.48,
+"o_alt": 1.25,
+"p_iddaa": 0.335,
+"deger_ust": 0.87,
+"deger_alt": 0.811
+},
+{
 "t": "2026-12-27T14:00Z",
 "ev": "Sudtirol",
 "dep": "Carrarese",
 "lig": "İtalya Serie B",
 "barem": "10.5",
-"p": 0.35,
+"p": 0.349,
 "e": 9.4,
 "o_ust": 2.28,
-"o_alt": 1.3,
-"p_iddaa": 0.363,
-"deger_ust": 0.799,
-"deger_alt": 0.845
+"o_alt": 1.31,
+"p_iddaa": 0.365,
+"deger_ust": 0.796,
+"deger_alt": 0.853
 },
 {
 "t": "2026-12-28T18:00Z",
@@ -749,13 +791,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.33,
-"e": 9.2,
+"p": 0.333,
+"e": 9.3,
 "o_ust": 3.03,
 "o_alt": 1.14,
 "p_iddaa": 0.273,
-"deger_ust": 1.001,
-"deger_alt": 0.764
+"deger_ust": 1.008,
+"deger_alt": 0.761
 }
 ],
 "ust25": [
@@ -781,16 +823,16 @@
 "ev": "Sampdoria",
 "dep": "Verona",
 "lig": "İtalya Serie B",
-"o": 1.87,
-"p_model": 0.4737,
-"p_piyasa": 0.458,
-"edge": 0.0157,
-"ev_": -0.1142,
+"o": 1.9,
+"p_model": 0.4632,
+"p_piyasa": 0.4493,
+"edge": 0.014,
+"ev_": -0.1198,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.458 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.474; piyasadan fark +0.016. Beklenen gol 2.30, son10 Üst oranı 0.45, KG Var oranı 0.40.",
-"iddaa oranıyla model beklenen getirisi -11.4% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.449 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.463; piyasadan fark +0.014. Beklenen gol 2.30, son10 Üst oranı 0.45, KG Var oranı 0.40.",
+"iddaa oranıyla model beklenen getirisi -12.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -883,16 +925,16 @@
 "ev": "Maritimo",
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
-"o": 1.72,
-"p_model": 0.4883,
-"p_piyasa": 0.4971,
-"edge": -0.0088,
-"ev_": -0.1601,
+"o": 1.68,
+"p_model": 0.5006,
+"p_piyasa": 0.5073,
+"edge": -0.0067,
+"ev_": -0.159,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.497 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.488; piyasadan fark -0.009. Beklenen gol 3.05, son10 Üst oranı 0.65, KG Var oranı 0.65.",
-"iddaa oranıyla model beklenen getirisi -16.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.507 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.501; piyasadan fark -0.007. Beklenen gol 3.05, son10 Üst oranı 0.65, KG Var oranı 0.65.",
+"iddaa oranıyla model beklenen getirisi -15.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -917,16 +959,16 @@
 "ev": "Mechelen",
 "dep": "Waregem",
 "lig": "Belçika Pro Lig",
-"o": 1.65,
-"p_model": 0.5064,
-"p_piyasa": 0.5175,
-"edge": -0.0111,
-"ev_": -0.1644,
+"o": 1.68,
+"p_model": 0.4959,
+"p_piyasa": 0.5088,
+"edge": -0.0128,
+"ev_": -0.1668,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.518 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.506; piyasadan fark -0.011. Beklenen gol 3.40, son10 Üst oranı 0.60, KG Var oranı 0.50.",
-"iddaa oranıyla model beklenen getirisi -16.4% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.509 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.496; piyasadan fark -0.013. Beklenen gol 3.40, son10 Üst oranı 0.60, KG Var oranı 0.50.",
+"iddaa oranıyla model beklenen getirisi -16.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 }
 ],
@@ -952,8 +994,8 @@
 "ev": "Sudtirol",
 "dep": "Carrarese",
 "lig": "İtalya Serie B",
-"o": 1.74,
-"p_piyasa": 0.49
+"o": 1.73,
+"p_piyasa": 0.493
 },
 {
 "t": "2026-12-27T14:00Z",
@@ -976,8 +1018,8 @@
 "ev": "Sampdoria",
 "dep": "Verona",
 "lig": "İtalya Serie B",
-"o": 1.63,
-"p_piyasa": 0.525
+"o": 1.65,
+"p_piyasa": 0.519
 },
 {
 "t": "2026-12-27T19:00Z",
@@ -992,8 +1034,8 @@
 "ev": "Maritimo",
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
-"o": 1.73,
-"p_piyasa": 0.493
+"o": 1.7,
+"p_piyasa": 0.503
 },
 {
 "t": "2026-12-28T18:45Z",

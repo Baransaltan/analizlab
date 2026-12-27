@@ -1,5 +1,5 @@
 {
-"t": "2026-12-27T15:30Z",
+"t": "2026-12-27T15:38Z",
 "korner": [
 {
 "t": "2026-12-27T17:30Z",
@@ -14,20 +14,6 @@
 "p_iddaa": 0.622,
 "deger_ust": 0.943,
 "deger_alt": 0.637
-},
-{
-"t": "2026-12-27T16:30Z",
-"ev": "Man United",
-"dep": "Nott'm Forest",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.671,
-"e": 10.1,
-"o_ust": 1.29,
-"o_alt": 2.32,
-"p_iddaa": 0.643,
-"deger_ust": 0.865,
-"deger_alt": 0.764
 },
 {
 "t": "2026-12-27T16:15Z",
@@ -58,6 +44,20 @@
 "deger_alt": 0.79
 },
 {
+"t": "2026-12-27T19:00Z",
+"ev": "Crystal Palace",
+"dep": "Arsenal",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.656,
+"e": 10.1,
+"o_ust": 1.29,
+"o_alt": 2.33,
+"p_iddaa": 0.644,
+"deger_ust": 0.847,
+"deger_alt": 0.8
+},
+{
 "t": "2026-12-27T18:15Z",
 "ev": "Mechelen",
 "dep": "Waregem",
@@ -65,11 +65,11 @@
 "barem": "8.5",
 "p": 0.655,
 "e": 9.8,
-"o_ust": 1.21,
-"o_alt": 2.64,
-"p_iddaa": 0.686,
-"deger_ust": 0.792,
-"deger_alt": 0.911
+"o_ust": 1.26,
+"o_alt": 2.4,
+"p_iddaa": 0.656,
+"deger_ust": 0.825,
+"deger_alt": 0.828
 },
 {
 "t": "2026-12-27T18:30Z",
@@ -156,6 +156,20 @@
 "deger_alt": 0.691
 },
 {
+"t": "2026-12-27T16:30Z",
+"ev": "Man United",
+"dep": "Nott'm Forest",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.558,
+"e": 10.0,
+"o_ust": 1.56,
+"o_alt": 1.78,
+"p_iddaa": 0.533,
+"deger_ust": 0.87,
+"deger_alt": 0.787
+},
+{
 "t": "2026-12-27T19:00Z",
 "ev": "Crystal Palace",
 "dep": "Arsenal",
@@ -208,8 +222,8 @@
 "o_ust": 1.85,
 "o_alt": 1.5,
 "p_iddaa": 0.448,
-"deger_ust": 0.874,
-"deger_alt": 0.792
+"deger_ust": 0.868,
+"deger_alt": 0.796
 },
 {
 "t": "2026-12-28T18:45Z",
@@ -264,8 +278,8 @@
 "o_ust": 1.95,
 "o_alt": 1.45,
 "p_iddaa": 0.426,
-"deger_ust": 0.851,
-"deger_alt": 0.817
+"deger_ust": 0.835,
+"deger_alt": 0.829
 },
 {
 "t": "2026-12-27T19:00Z",
@@ -277,8 +291,8 @@
 "e": 10.1,
 "o_ust": 1.95,
 "o_alt": 1.45,
-"p_iddaa": 0.426,
-"deger_ust": 0.827,
+"p_iddaa": 0.428,
+"deger_ust": 0.823,
 "deger_alt": 0.835
 },
 {

@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-27",
-"dondu": "2026-12-27T07:47Z",
+"dondu": "2026-12-27T07:52Z",
 "bit": "2026-12-28T07:30Z",
 "liste": [
 {
@@ -12,14 +12,74 @@
 "s": "MS 1",
 "k": "ms",
 "p": 0.678,
-"o": 1.24,
+"o": 1.22,
 "q": 0.678,
-"v": 0.841,
-"o0": 1.24,
+"v": 0.827,
+"o0": 1.22,
 "p0": 0.678,
 "p_simdi": 0.678,
-"o_simdi": 1.24,
+"o_simdi": 1.22,
 "uyari": null
+},
+{
+"t": "2026-12-27T23:00Z",
+"ev": "Orlando Magic",
+"dep": "Milwaukee Bucks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Milwaukee Bucks +10.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.613,
+"v": 0.852,
+"o0": 1.39,
+"p0": 0.588
+},
+{
+"t": "2026-12-28T00:00Z",
+"ev": "San Antonio Spurs",
+"dep": "Atlanta Hawks",
+"lig": "NBA",
+"spor": "bk",
+"s": "İlk yarı handikap: Atlanta Hawks +5.5",
+"k": "bk",
+"p": 0.583,
+"o": 1.4,
+"q": 0.613,
+"v": 0.858,
+"o0": 1.4,
+"p0": 0.583
+},
+{
+"t": "2026-12-28T00:00Z",
+"ev": "Detroit Pistons",
+"dep": "Portland Trail Blazers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Portland Trail Blazers +6.5",
+"k": "bk",
+"p": 0.589,
+"o": 1.39,
+"q": 0.613,
+"v": 0.852,
+"o0": 1.39,
+"p0": 0.589
+},
+{
+"t": "2026-12-28T02:00Z",
+"ev": "Los Angeles Lakers",
+"dep": "Memphis Grizzlies",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Memphis Grizzlies +5.5",
+"k": "bk",
+"p": 0.586,
+"o": 1.39,
+"q": 0.613,
+"v": 0.852,
+"o0": 1.39,
+"p0": 0.586
 }
 ],
 "arsiv": {
@@ -1734,7 +1794,22 @@ null,
 "q": 0.617,
 "v": 0.845,
 "o0": 1.37,
-"p0": 0.596
+"p0": 0.596,
+"w": 1,
+"skor": "113-110",
+"neden": {
+"e": "hak",
+"m": "Pelicans maçı 3 geride bitirdi, çizgiyi 2,5 sayıyla geçti. Farkı 4. çeyrek belirledi (33–32).",
+"f": 2.5,
+"d": [
+[
+"Fark",
+-2.9,
+-3
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-27T00:00Z",
@@ -1749,7 +1824,22 @@ null,
 "q": 0.617,
 "v": 0.857,
 "o0": 1.39,
-"p0": 0.589
+"p0": 0.589,
+"w": 0,
+"skor": "94-84",
+"neden": {
+"e": "okuma",
+"m": "Raptors maçı 10 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (13–28). Maç beklenenden farklı oynandı.",
+"f": -3.5,
+"d": [
+[
+"Fark",
+-2.0,
+-10
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-27T01:00Z",
@@ -1764,7 +1854,22 @@ null,
 "q": 0.617,
 "v": 0.851,
 "o0": 1.38,
-"p0": 0.593
+"p0": 0.593,
+"w": 1,
+"skor": "106-115",
+"neden": {
+"e": "hak",
+"m": "Pistons maçı 9 önde bitirdi. Farkı 1. çeyrek belirledi (36–30).",
+"f": 9.0,
+"d": [
+[
+"Fark",
+2.8,
+9
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -4993,5 +5098,5 @@ null,
 "p0": 0.687
 }
 ],
-"guncel": "2026-12-27T07:47Z"
+"guncel": "2026-12-27T07:52Z"
 }

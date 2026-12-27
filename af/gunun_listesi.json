@@ -1749,7 +1749,28 @@ null,
 "p0": 0.679,
 "p_simdi": 0.679,
 "o_simdi": 1.21,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "2-1",
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "Southend 1 farkla kazandı. Oyunda da geride değildi (isabetli şut 6–3).",
+"f": 1.0,
+"d": [
+[
+"Fark",
+1.4,
+1
+],
+[
+"İsabetli şut",
+null,
+"6–3"
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-26T18:00Z",
@@ -5098,5 +5119,5 @@ null,
 "p0": 0.687
 }
 ],
-"guncel": "2026-12-27T11:44Z"
+"guncel": "2026-12-27T13:32Z"
 }

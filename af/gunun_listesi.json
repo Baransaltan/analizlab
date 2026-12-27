@@ -1789,17 +1789,22 @@ null,
 "w": 0,
 "skor": "123-113",
 "neden": {
-"e": "okuma",
-"m": "Trail Blazers maçı 10 geride bitirdi, çizgiyi 12,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (22–36). Maç beklenenden farklı oynandı.",
+"e": "sanssiz",
+"m": "Trail Blazers maçı 10 geride bitirdi, çizgiyi 12,5 sayıyla kaçırdı. Üçlükler: Trail Blazers 10/40 (ortalaması %34), Wizards 15/36 (ortalaması %35). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -12.5,
 "d": [
 [
 "Fark",
 5.7,
 -10
+],
+[
+"Trail Blazers üçlük %",
+34,
+25
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -1820,16 +1825,21 @@ null,
 "skor": "113-110",
 "neden": {
 "e": "hak",
-"m": "Pelicans maçı 3 geride bitirdi, çizgiyi 2,5 sayıyla geçti. Farkı 4. çeyrek belirledi (33–32).",
+"m": "Pelicans maçı 3 geride bitirdi, çizgiyi 2,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 2.5,
 "d": [
 [
 "Fark",
 -2.9,
 -3
+],
+[
+"Pelicans üçlük %",
+34,
+25
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -1849,17 +1859,22 @@ null,
 "w": 0,
 "skor": "94-84",
 "neden": {
-"e": "okuma",
-"m": "Raptors maçı 10 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (13–28). Maç beklenenden farklı oynandı.",
+"e": "sanssiz",
+"m": "Raptors maçı 10 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Üçlükler: Raptors 4/31 (ortalaması %34), Magic 12/43 (ortalaması %37). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -3.5,
 "d": [
 [
 "Fark",
 -2.0,
 -10
+],
+[
+"Raptors üçlük %",
+34,
+13
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -1879,17 +1894,22 @@ null,
 "w": 1,
 "skor": "106-115",
 "neden": {
-"e": "hak",
-"m": "Pistons maçı 9 önde bitirdi. Farkı 1. çeyrek belirledi (36–30).",
+"e": "sans",
+"m": "Pistons maçı 9 önde bitirdi. Üçlükler: Bulls 5/27 (ortalaması %36), Pistons 13/35 (ortalaması %37). Ortalamalarında atsalar çizgi geçilmiyordu.",
 "f": 9.0,
 "d": [
 [
 "Fark",
 2.8,
 9
+],
+[
+"Bulls üçlük %",
+36,
+19
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -5090,34 +5110,19 @@ null,
 "yarin": [
 {
 "t": "2026-12-28T15:00Z",
-"ev": "Worthing",
-"dep": "Aldershot",
-"lig": "İng National",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.681,
-"o": 1.24,
-"q": 0.681,
-"v": 0.844,
-"o0": 1.24,
-"p0": 0.681
-},
-{
-"t": "2026-12-28T15:00Z",
 "ev": "Fylde",
 "dep": "Gateshead",
 "lig": "İng National",
 "spor": "fb",
 "s": "2.5 Üst",
 "k": "u25",
-"p": 0.687,
+"p": 0.679,
 "o": 1.21,
-"q": 0.687,
-"v": 0.831,
+"q": 0.679,
+"v": 0.822,
 "o0": 1.21,
-"p0": 0.687
+"p0": 0.679
 }
 ],
-"guncel": "2026-12-27T13:58Z"
+"guncel": "2026-12-27T15:30Z"
 }

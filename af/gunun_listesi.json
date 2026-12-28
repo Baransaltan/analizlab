@@ -5325,6 +5325,21 @@ null,
 },
 {
 "t": "2026-12-29T19:45Z",
+"ev": "West Brom",
+"dep": "Preston",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.686,
+"o": 1.27,
+"q": 0.686,
+"v": 0.871,
+"o0": 1.27,
+"p0": 0.686
+},
+{
+"t": "2026-12-29T19:45Z",
 "ev": "Middlesbrough",
 "dep": "Bolton",
 "lig": "İngiltere Championship",
@@ -5337,21 +5352,6 @@ null,
 "v": 0.849,
 "o0": 1.24,
 "p0": 0.685
-},
-{
-"t": "2026-12-29T19:45Z",
-"ev": "West Brom",
-"dep": "Preston",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.686,
-"o": 1.22,
-"q": 0.686,
-"v": 0.837,
-"o0": 1.22,
-"p0": 0.686
 },
 {
 "t": "2026-12-29T19:45Z",
@@ -5384,5 +5384,5 @@ null,
 "p0": 0.692
 }
 ],
-"guncel": "2026-12-28T20:17Z"
+"guncel": "2026-12-28T22:17Z"
 }

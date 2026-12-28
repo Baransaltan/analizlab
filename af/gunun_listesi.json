@@ -5295,6 +5295,51 @@ null,
 },
 {
 "t": "2026-12-29T19:45Z",
+"ev": "Burnley",
+"dep": "Lincoln",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.721,
+"o": 1.24,
+"q": 0.721,
+"v": 0.894,
+"o0": 1.24,
+"p0": 0.721
+},
+{
+"t": "2026-12-29T19:45Z",
+"ev": "Middlesbrough",
+"dep": "Bolton",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.685,
+"o": 1.24,
+"q": 0.685,
+"v": 0.849,
+"o0": 1.24,
+"p0": 0.685
+},
+{
+"t": "2026-12-29T19:45Z",
+"ev": "West Brom",
+"dep": "Preston",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "MS 1",
+"k": "ms",
+"p": 0.691,
+"o": 1.22,
+"q": 0.691,
+"v": 0.843,
+"o0": 1.22,
+"p0": 0.691
+},
+{
+"t": "2026-12-29T19:45Z",
 "ev": "KK Partizan Belgrade",
 "dep": "BC Zalgiris Kaunas",
 "lig": "EuroLeague",
@@ -5309,5 +5354,5 @@ null,
 "p0": 0.603
 }
 ],
-"guncel": "2026-12-28T10:46Z"
+"guncel": "2026-12-28T12:34Z"
 }

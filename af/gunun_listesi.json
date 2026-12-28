@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-28",
-"dondu": "2026-12-28T08:46Z",
+"dondu": "2026-12-28T08:56Z",
 "bit": "2026-12-29T07:30Z",
 "liste": [
 {
@@ -20,6 +20,66 @@
 "p_simdi": 0.679,
 "o_simdi": 1.2,
 "uyari": null
+},
+{
+"t": "2026-12-29T00:30Z",
+"ev": "Toronto Raptors",
+"dep": "New Orleans Pelicans",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Toronto Raptors -1.5",
+"k": "bk",
+"p": 0.599,
+"o": 1.36,
+"q": 0.602,
+"v": 0.819,
+"o0": 1.36,
+"p0": 0.599
+},
+{
+"t": "2026-12-29T01:00Z",
+"ev": "Boston Celtics",
+"dep": "Cleveland Cavaliers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Cleveland Cavaliers +13.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.602,
+"v": 0.831,
+"o0": 1.38,
+"p0": 0.592
+},
+{
+"t": "2026-12-29T02:00Z",
+"ev": "Phoenix Suns",
+"dep": "Golden State Warriors",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Phoenix Suns -6.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.602,
+"v": 0.813,
+"o0": 1.35,
+"p0": 0.606
+},
+{
+"t": "2026-12-29T03:30Z",
+"ev": "Denver Nuggets",
+"dep": "Minnesota Timberwolves",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Minnesota Timberwolves +8.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.602,
+"v": 0.813,
+"o0": 1.35,
+"p0": 0.606
 }
 ],
 "arsiv": {
@@ -1885,7 +1945,22 @@ null,
 "q": 0.613,
 "v": 0.852,
 "o0": 1.39,
-"p0": 0.588
+"p0": 0.588,
+"w": 0,
+"skor": "113-92",
+"neden": {
+"e": "okuma",
+"m": "Bucks maçı 21 geride bitirdi, çizgiyi 10,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (19–34). Maç beklenenden farklı oynandı.",
+"f": -10.5,
+"d": [
+[
+"Fark",
+-8.2,
+-21
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-28T00:00Z",
@@ -1900,7 +1975,22 @@ null,
 "q": 0.613,
 "v": 0.858,
 "o0": 1.4,
-"p0": 0.583
+"p0": 0.583,
+"w": 0,
+"skor": "132-96",
+"neden": {
+"e": "okuma",
+"m": "Hawks ilk yarıyı 24 geride bitirdi, çizgiyi 18,5 sayıyla kaçırdı. Çeyrekler: 19–28 ve 22–37. Maç beklenenden farklı oynandı.",
+"f": -18.5,
+"d": [
+[
+"İY farkı",
+-2.3,
+-24
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-28T00:00Z",
@@ -1915,7 +2005,22 @@ null,
 "q": 0.613,
 "v": 0.852,
 "o0": 1.39,
-"p0": 0.589
+"p0": 0.589,
+"w": 0,
+"skor": "104-97",
+"neden": {
+"e": "orta",
+"m": "Trail Blazers maçı 7 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (14–34). Kıl payı; iki tarafa da dönebilirdi.",
+"f": -0.5,
+"d": [
+[
+"Fark",
+-0.4,
+-7
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-28T02:00Z",
@@ -1930,7 +2035,22 @@ null,
 "q": 0.613,
 "v": 0.852,
 "o0": 1.39,
-"p0": 0.586
+"p0": 0.586,
+"w": 0,
+"skor": "110-98",
+"neden": {
+"e": "okuma",
+"m": "Grizzlies maçı 12 geride bitirdi, çizgiyi 6,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (16–36). Maç beklenenden farklı oynandı.",
+"f": -6.5,
+"d": [
+[
+"Fark",
+-0.1,
+-12
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -5129,50 +5249,65 @@ null,
 ],
 "yarin": [
 {
-"t": "2026-12-29T19:45Z",
-"ev": "Burnley",
-"dep": "Lincoln",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.721,
-"o": 1.24,
-"q": 0.721,
-"v": 0.894,
-"o0": 1.24,
-"p0": 0.721
+"t": "2026-12-29T17:45Z",
+"ev": "Fenerbahce Istanbul",
+"dep": "Panathinaikos BC",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Panathinaikos BC +4.5",
+"k": "bk",
+"p": 0.603,
+"o": 1.35,
+"q": 0.602,
+"v": 0.813,
+"o0": 1.35,
+"p0": 0.603
+},
+{
+"t": "2026-12-29T19:00Z",
+"ev": "Hapoel Tel-Aviv",
+"dep": "Maccabi Tel-Aviv",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Maccabi Tel-Aviv +9.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.602,
+"v": 0.813,
+"o0": 1.35,
+"p0": 0.606
+},
+{
+"t": "2026-12-29T19:30Z",
+"ev": "Baskonia Vitoria-Gasteiz",
+"dep": "Valencia Basket",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: Baskonia Vitoria-Gasteiz +8.5",
+"k": "bk",
+"p": 0.6,
+"o": 1.36,
+"q": 0.602,
+"v": 0.819,
+"o0": 1.36,
+"p0": 0.6
 },
 {
 "t": "2026-12-29T19:45Z",
-"ev": "Middlesbrough",
-"dep": "Bolton",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.685,
-"o": 1.24,
-"q": 0.685,
-"v": 0.849,
-"o0": 1.24,
-"p0": 0.685
-},
-{
-"t": "2026-12-29T19:45Z",
-"ev": "West Brom",
-"dep": "Preston",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.691,
-"o": 1.22,
-"q": 0.691,
-"v": 0.843,
-"o0": 1.22,
-"p0": 0.691
+"ev": "KK Partizan Belgrade",
+"dep": "BC Zalgiris Kaunas",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Handikap: KK Partizan Belgrade +2.5",
+"k": "bk",
+"p": 0.603,
+"o": 1.35,
+"q": 0.602,
+"v": 0.813,
+"o0": 1.35,
+"p0": 0.603
 }
 ],
-"guncel": "2026-12-28T08:46Z"
+"guncel": "2026-12-28T08:56Z"
 }

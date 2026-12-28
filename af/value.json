@@ -1,5 +1,5 @@
 {
-"t": "2026-12-28T01:00Z",
+"t": "2026-12-28T03:01Z",
 "korner": [
 {
 "t": "2026-12-28T18:45Z",
@@ -21,13 +21,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "8.5",
-"p": 0.566,
+"p": 0.568,
 "e": 9.3,
 "o_ust": 1.65,
 "o_alt": 1.68,
 "p_iddaa": 0.505,
-"deger_ust": 0.934,
-"deger_alt": 0.729
+"deger_ust": 0.937,
+"deger_alt": 0.726
 },
 {
 "t": "2026-12-28T18:45Z",
@@ -49,13 +49,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "9.5",
-"p": 0.452,
+"p": 0.454,
 "e": 9.3,
-"o_ust": 2.26,
-"o_alt": 1.31,
-"p_iddaa": 0.367,
-"deger_ust": 1.021,
-"deger_alt": 0.718
+"o_ust": 2.11,
+"o_alt": 1.36,
+"p_iddaa": 0.392,
+"deger_ust": 0.959,
+"deger_alt": 0.742
 },
 {
 "t": "2026-12-28T18:45Z",
@@ -77,13 +77,13 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.334,
+"p": 0.336,
 "e": 9.3,
-"o_ust": 3.03,
-"o_alt": 1.14,
-"p_iddaa": 0.273,
-"deger_ust": 1.011,
-"deger_alt": 0.76
+"o_ust": 2.81,
+"o_alt": 1.18,
+"p_iddaa": 0.296,
+"deger_ust": 0.943,
+"deger_alt": 0.784
 }
 ],
 "ust25": [
@@ -109,16 +109,16 @@
 "ev": "Maritimo",
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
-"o": 1.68,
-"p_model": 0.5006,
-"p_piyasa": 0.5073,
-"edge": -0.0067,
-"ev_": -0.159,
+"o": 1.65,
+"p_model": 0.5111,
+"p_piyasa": 0.5161,
+"edge": -0.005,
+"ev_": -0.1567,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.507 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.501; piyasadan fark -0.007. Beklenen gol 3.05, son10 Üst oranı 0.65, KG Var oranı 0.65.",
-"iddaa oranıyla model beklenen getirisi -15.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.516 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.511; piyasadan fark -0.005. Beklenen gol 3.05, son10 Üst oranı 0.65, KG Var oranı 0.65.",
+"iddaa oranıyla model beklenen getirisi -15.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 }
 ],
@@ -128,8 +128,8 @@
 "ev": "Maritimo",
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
-"o": 1.67,
-"p_piyasa": 0.512
+"o": 1.65,
+"p_piyasa": 0.519
 },
 {
 "t": "2026-12-28T18:45Z",

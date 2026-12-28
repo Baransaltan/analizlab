@@ -1,5 +1,5 @@
 {
-"t": "2026-12-28T22:17Z",
+"t": "2026-12-28T22:27Z",
 "korner": [
 {
 "t": "2026-12-29T20:00Z",
@@ -455,13 +455,13 @@
 "dep": "Brighton",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.518,
+"p": 0.517,
 "e": 9.9,
 "o_ust": 1.51,
 "o_alt": 1.84,
 "p_iddaa": 0.549,
-"deger_ust": 0.782,
-"deger_alt": 0.887
+"deger_ust": 0.781,
+"deger_alt": 0.888
 },
 {
 "t": "2026-12-29T18:00Z",
@@ -656,8 +656,8 @@
 "o_ust": 1.89,
 "o_alt": 1.49,
 "p_iddaa": 0.441,
-"deger_ust": 0.789,
-"deger_alt": 0.868
+"deger_ust": 0.788,
+"deger_alt": 0.869
 },
 {
 "t": "2026-12-29T19:45Z",
@@ -1080,6 +1080,14 @@
 "lig": "İngiltere Championship",
 "o": 1.87,
 "p_piyasa": 0.458
+},
+{
+"t": "2026-12-29T19:45Z",
+"ev": "Cambridge",
+"dep": "Doncaster",
+"lig": "İng League One",
+"o": 1.6,
+"p_piyasa": 0.514
 },
 {
 "t": "2026-12-29T19:45Z",

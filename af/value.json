@@ -1,5 +1,5 @@
 {
-"t": "2026-12-28T03:01Z",
+"t": "2026-12-28T05:00Z",
 "korner": [
 {
 "t": "2026-12-28T18:45Z",
@@ -26,8 +26,8 @@
 "o_ust": 1.65,
 "o_alt": 1.68,
 "p_iddaa": 0.505,
-"deger_ust": 0.937,
-"deger_alt": 0.726
+"deger_ust": 0.938,
+"deger_alt": 0.725
 },
 {
 "t": "2026-12-28T18:45Z",
@@ -54,8 +54,8 @@
 "o_ust": 2.11,
 "o_alt": 1.36,
 "p_iddaa": 0.392,
-"deger_ust": 0.959,
-"deger_alt": 0.742
+"deger_ust": 0.957,
+"deger_alt": 0.743
 },
 {
 "t": "2026-12-28T18:45Z",
@@ -77,12 +77,12 @@
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
 "barem": "10.5",
-"p": 0.336,
+"p": 0.335,
 "e": 9.3,
 "o_ust": 2.81,
 "o_alt": 1.18,
 "p_iddaa": 0.296,
-"deger_ust": 0.943,
+"deger_ust": 0.942,
 "deger_alt": 0.784
 }
 ],
@@ -128,8 +128,8 @@
 "ev": "Maritimo",
 "dep": "Sp Braga",
 "lig": "Portekiz Liga",
-"o": 1.65,
-"p_piyasa": 0.519
+"o": 1.66,
+"p_piyasa": 0.513
 },
 {
 "t": "2026-12-28T18:45Z",

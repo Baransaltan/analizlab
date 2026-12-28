@@ -1950,16 +1950,21 @@ null,
 "skor": "113-92",
 "neden": {
 "e": "okuma",
-"m": "Bucks maçı 21 geride bitirdi, çizgiyi 10,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (19–34). Maç beklenenden farklı oynandı.",
+"m": "Bucks maçı 21 geride bitirdi, çizgiyi 10,5 sayıyla kaçırdı. Üçlük şansı çıkarılınca da çizgi geçilmiyor: maç beklenenden farklı oynandı.",
 "f": -10.5,
 "d": [
 [
 "Fark",
 -8.2,
 -21
+],
+[
+"Bucks üçlük %",
+35,
+28
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2009,17 +2014,22 @@ null,
 "w": 0,
 "skor": "104-97",
 "neden": {
-"e": "orta",
-"m": "Trail Blazers maçı 7 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (14–34). Kıl payı; iki tarafa da dönebilirdi.",
+"e": "sanssiz",
+"m": "Trail Blazers maçı 7 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Üçlükler: Trail Blazers 13/43 (ortalaması %34), Pistons 12/35 (ortalaması %37). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -0.5,
 "d": [
 [
 "Fark",
 -0.4,
 -7
+],
+[
+"Trail Blazers üçlük %",
+34,
+30
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2039,17 +2049,22 @@ null,
 "w": 0,
 "skor": "110-98",
 "neden": {
-"e": "okuma",
-"m": "Grizzlies maçı 12 geride bitirdi, çizgiyi 6,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (16–36). Maç beklenenden farklı oynandı.",
+"e": "sanssiz",
+"m": "Grizzlies maçı 12 geride bitirdi, çizgiyi 6,5 sayıyla kaçırdı. Üçlükler: Grizzlies 9/35 (ortalaması %37), Lakers 13/36 (ortalaması %36). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -6.5,
 "d": [
 [
 "Fark",
 -0.1,
 -12
+],
+[
+"Grizzlies üçlük %",
+37,
+26
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -5354,5 +5369,5 @@ null,
 "p0": 0.603
 }
 ],
-"guncel": "2026-12-28T16:31Z"
+"guncel": "2026-12-28T18:19Z"
 }

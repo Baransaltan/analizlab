@@ -1,52 +1,22 @@
 {
 "gun": "2026-12-29",
-"dondu": "2026-12-29T07:47Z",
+"dondu": "2026-12-29T07:57Z",
 "bit": "2026-12-30T07:30Z",
 "liste": [
-{
-"t": "2026-12-29T17:45Z",
-"ev": "Fenerbahce Istanbul",
-"dep": "Panathinaikos BC",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "Handikap: Panathinaikos BC +4.5",
-"k": "bk",
-"p": 0.603,
-"o": 1.35,
-"q": 0.602,
-"v": 0.813,
-"o0": 1.35,
-"p0": 0.603
-},
-{
-"t": "2026-12-29T19:00Z",
-"ev": "Hapoel Tel-Aviv",
-"dep": "Maccabi Tel-Aviv",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "Handikap: Maccabi Tel-Aviv +9.5",
-"k": "bk",
-"p": 0.606,
-"o": 1.35,
-"q": 0.602,
-"v": 0.813,
-"o0": 1.35,
-"p0": 0.606
-},
 {
 "t": "2026-12-29T19:30Z",
 "ev": "Baskonia Vitoria-Gasteiz",
 "dep": "Valencia Basket",
 "lig": "EuroLeague",
 "spor": "bk",
-"s": "Handikap: Baskonia Vitoria-Gasteiz +8.5",
+"s": "Handikap: Baskonia Vitoria-Gasteiz +7.5",
 "k": "bk",
-"p": 0.6,
-"o": 1.36,
-"q": 0.602,
-"v": 0.819,
-"o0": 1.36,
-"p0": 0.6
+"p": 0.596,
+"o": 1.37,
+"q": 0.6,
+"v": 0.822,
+"o0": 1.37,
+"p0": 0.596
 },
 {
 "t": "2026-12-29T19:45Z",
@@ -57,29 +27,14 @@
 "s": "MS 1",
 "k": "ms",
 "p": 0.684,
-"o": 1.25,
+"o": 1.23,
 "q": 0.684,
-"v": 0.855,
-"o0": 1.25,
+"v": 0.841,
+"o0": 1.23,
 "p0": 0.684,
 "p_simdi": 0.684,
-"o_simdi": 1.25,
+"o_simdi": 1.23,
 "uyari": null
-},
-{
-"t": "2026-12-29T19:45Z",
-"ev": "KK Partizan Belgrade",
-"dep": "BC Zalgiris Kaunas",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "Handikap: KK Partizan Belgrade +2.5",
-"k": "bk",
-"p": 0.603,
-"o": 1.35,
-"q": 0.602,
-"v": 0.813,
-"o0": 1.35,
-"p0": 0.603
 },
 {
 "t": "2026-12-29T20:00Z",
@@ -90,14 +45,59 @@
 "s": "2.5 Üst",
 "k": "u25",
 "p": 0.691,
-"o": 1.21,
+"o": 1.24,
 "q": 0.691,
-"v": 0.836,
-"o0": 1.21,
+"v": 0.857,
+"o0": 1.24,
 "p0": 0.691,
 "p_simdi": 0.691,
-"o_simdi": 1.21,
+"o_simdi": 1.24,
 "uyari": null
+},
+{
+"t": "2026-12-30T00:00Z",
+"ev": "Indiana Pacers",
+"dep": "LA Clippers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Indiana Pacers -4.5",
+"k": "bk",
+"p": 0.586,
+"o": 1.39,
+"q": 0.6,
+"v": 0.834,
+"o0": 1.39,
+"p0": 0.586
+},
+{
+"t": "2026-12-30T01:00Z",
+"ev": "Dallas Mavericks",
+"dep": "Miami Heat",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Dallas Mavericks +4.5",
+"k": "bk",
+"p": 0.586,
+"o": 1.39,
+"q": 0.6,
+"v": 0.834,
+"o0": 1.39,
+"p0": 0.586
+},
+{
+"t": "2026-12-30T03:30Z",
+"ev": "Los Angeles Lakers",
+"dep": "Houston Rockets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Los Angeles Lakers +5.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.6,
+"v": 0.828,
+"o0": 1.38,
+"p0": 0.592
 }
 ],
 "arsiv": {
@@ -2202,7 +2202,22 @@ null,
 "q": 0.602,
 "v": 0.819,
 "o0": 1.36,
-"p0": 0.599
+"p0": 0.599,
+"w": 1,
+"skor": "108-95",
+"neden": {
+"e": "hak",
+"m": "Raptors maçı 13 önde bitirdi, çizgiyi 11,5 sayıyla geçti. Farkı 3. çeyrek belirledi (31–17).",
+"f": 11.5,
+"d": [
+[
+"Fark",
+4.8,
+13
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-29T01:00Z",
@@ -2217,7 +2232,22 @@ null,
 "q": 0.602,
 "v": 0.831,
 "o0": 1.38,
-"p0": 0.592
+"p0": 0.592,
+"w": 0,
+"skor": "134-120",
+"neden": {
+"e": "orta",
+"m": "Cavaliers maçı 14 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Farkı 4. çeyrek belirledi (27–39). Kıl payı; iki tarafa da dönebilirdi.",
+"f": -0.5,
+"d": [
+[
+"Fark",
+-10.0,
+-14
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-29T02:00Z",
@@ -2232,7 +2262,22 @@ null,
 "q": 0.602,
 "v": 0.813,
 "o0": 1.35,
-"p0": 0.606
+"p0": 0.606,
+"w": 0,
+"skor": "110-107",
+"neden": {
+"e": "okuma",
+"m": "Suns maçı 3 önde bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 4. çeyrek belirledi (19–27). Maç beklenenden farklı oynandı.",
+"f": -3.5,
+"d": [
+[
+"Fark",
+2.2,
+3
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-29T03:30Z",
@@ -2247,7 +2292,22 @@ null,
 "q": 0.602,
 "v": 0.813,
 "o0": 1.35,
-"p0": 0.606
+"p0": 0.606,
+"w": 1,
+"skor": "101-113",
+"neden": {
+"e": "hak",
+"m": "Timberwolves maçı 12 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Farkı 2. çeyrek belirledi (37–27).",
+"f": 20.5,
+"d": [
+[
+"Fark",
+-0.3,
+12
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -5453,12 +5513,12 @@ null,
 "spor": "bk",
 "s": "Anadolu Efes SK kazanır",
 "k": "bk",
-"p": 0.599,
-"o": 1.36,
-"q": 0.602,
-"v": 0.819,
-"o0": 1.36,
-"p0": 0.599
+"p": 0.596,
+"o": 1.37,
+"q": 0.6,
+"v": 0.822,
+"o0": 1.37,
+"p0": 0.596
 },
 {
 "t": "2026-12-30T19:00Z",
@@ -5470,8 +5530,8 @@ null,
 "k": "bk",
 "p": 0.588,
 "o": 1.39,
-"q": 0.602,
-"v": 0.837,
+"q": 0.6,
+"v": 0.834,
 "o0": 1.39,
 "p0": 0.588
 },
@@ -5485,8 +5545,8 @@ null,
 "k": "bk",
 "p": 0.605,
 "o": 1.35,
-"q": 0.602,
-"v": 0.813,
+"q": 0.6,
+"v": 0.81,
 "o0": 1.35,
 "p0": 0.605
 },
@@ -5511,15 +5571,15 @@ null,
 "dep": "KK Crvena zvezda Belgrade",
 "lig": "EuroLeague",
 "spor": "bk",
-"s": "Handikap: KK Crvena zvezda Belgrade +4.5",
+"s": "Toplam sayı 172.5 Üst",
 "k": "bk",
-"p": 0.6,
-"o": 1.36,
-"q": 0.602,
-"v": 0.819,
-"o0": 1.36,
-"p0": 0.6
+"p": 0.593,
+"o": 1.38,
+"q": 0.6,
+"v": 0.828,
+"o0": 1.38,
+"p0": 0.593
 }
 ],
-"guncel": "2026-12-29T07:47Z"
+"guncel": "2026-12-29T07:57Z"
 }

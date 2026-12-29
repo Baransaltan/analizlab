@@ -32,7 +32,7 @@
 "v": 0.841,
 "o0": 1.23,
 "p0": 0.684,
-"p_simdi": 0.684,
+"p_simdi": 0.672,
 "o_simdi": 1.28,
 "uyari": null
 },
@@ -50,7 +50,7 @@
 "v": 0.857,
 "o0": 1.24,
 "p0": 0.691,
-"p_simdi": 0.691,
+"p_simdi": 0.698,
 "o_simdi": 1.21,
 "uyari": null
 },
@@ -2207,16 +2207,21 @@ null,
 "skor": "108-95",
 "neden": {
 "e": "hak",
-"m": "Raptors maçı 13 önde bitirdi, çizgiyi 11,5 sayıyla geçti. Farkı 3. çeyrek belirledi (31–17).",
+"m": "Raptors maçı 13 önde bitirdi, çizgiyi 11,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 11.5,
 "d": [
 [
 "Fark",
 4.8,
 13
+],
+[
+"Raptors üçlük %",
+33,
+28
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2236,17 +2241,22 @@ null,
 "w": 0,
 "skor": "134-120",
 "neden": {
-"e": "orta",
-"m": "Cavaliers maçı 14 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Farkı 4. çeyrek belirledi (27–39). Kıl payı; iki tarafa da dönebilirdi.",
+"e": "sanssiz",
+"m": "Cavaliers maçı 14 geride bitirdi, çizgiyi 0,5 sayıyla kaçırdı. Üçlükler: Celtics 21/51 (ortalaması %38), Cavaliers 16/45 (ortalaması %37). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -0.5,
 "d": [
 [
 "Fark",
 -10.0,
 -14
+],
+[
+"Celtics üçlük %",
+38,
+41
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2266,17 +2276,22 @@ null,
 "w": 0,
 "skor": "110-107",
 "neden": {
-"e": "okuma",
-"m": "Suns maçı 3 önde bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 4. çeyrek belirledi (19–27). Maç beklenenden farklı oynandı.",
+"e": "sanssiz",
+"m": "Suns maçı 3 önde bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Üçlükler: Suns 12/40 (ortalaması %36), Warriors 10/28 (ortalaması %36). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -3.5,
 "d": [
 [
 "Fark",
 2.2,
 3
+],
+[
+"Suns üçlük %",
+36,
+30
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2297,16 +2312,21 @@ null,
 "skor": "101-113",
 "neden": {
 "e": "hak",
-"m": "Timberwolves maçı 12 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Farkı 2. çeyrek belirledi (37–27).",
+"m": "Timberwolves maçı 12 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 20.5,
 "d": [
 [
 "Fark",
 -0.3,
 12
+],
+[
+"Timberwolves üçlük %",
+38,
+31
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -5558,12 +5578,12 @@ null,
 "spor": "fb",
 "s": "2.5 Üst",
 "k": "u25",
-"p": 0.703,
+"p": 0.688,
 "o": 1.23,
-"q": 0.703,
-"v": 0.865,
+"q": 0.688,
+"v": 0.846,
 "o0": 1.23,
-"p0": 0.703
+"p0": 0.688
 },
 {
 "t": "2026-12-30T19:45Z",
@@ -5581,5 +5601,5 @@ null,
 "p0": 0.593
 }
 ],
-"guncel": "2026-12-29T15:33Z"
+"guncel": "2026-12-29T17:21Z"
 }

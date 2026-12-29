@@ -1,5 +1,5 @@
 {
-"t": "2026-12-29T21:33Z",
+"t": "2026-12-29T23:06Z",
 "korner": [
 {
 "t": "2026-12-30T20:15Z",
@@ -9,11 +9,11 @@
 "barem": "8.5",
 "p": 0.74,
 "e": 11.1,
-"o_ust": 1.19,
-"o_alt": 2.75,
-"p_iddaa": 0.698,
-"deger_ust": 0.88,
-"deger_alt": 0.716
+"o_ust": 1.14,
+"o_alt": 3.03,
+"p_iddaa": 0.727,
+"deger_ust": 0.843,
+"deger_alt": 0.789
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -21,13 +21,13 @@
 "dep": "Bournemouth",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.679,
+"p": 0.678,
 "e": 10.2,
-"o_ust": 1.32,
-"o_alt": 2.21,
-"p_iddaa": 0.626,
-"deger_ust": 0.896,
-"deger_alt": 0.71
+"o_ust": 1.33,
+"o_alt": 2.2,
+"p_iddaa": 0.623,
+"deger_ust": 0.902,
+"deger_alt": 0.708
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -35,13 +35,13 @@
 "dep": "Sunderland",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.675,
+"p": 0.674,
 "e": 10.2,
 "o_ust": 1.32,
 "o_alt": 2.21,
 "p_iddaa": 0.626,
 "deger_ust": 0.89,
-"deger_alt": 0.719
+"deger_alt": 0.72
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -55,7 +55,7 @@
 "o_alt": 2.24,
 "p_iddaa": 0.629,
 "deger_ust": 0.869,
-"deger_alt": 0.765
+"deger_alt": 0.766
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -66,10 +66,10 @@
 "p": 0.646,
 "e": 9.9,
 "o_ust": 1.32,
-"o_alt": 2.21,
-"p_iddaa": 0.626,
-"deger_ust": 0.853,
-"deger_alt": 0.783
+"o_alt": 2.22,
+"p_iddaa": 0.627,
+"deger_ust": 0.852,
+"deger_alt": 0.786
 },
 {
 "t": "2026-12-30T20:15Z",
@@ -93,11 +93,11 @@
 "barem": "8.5",
 "p": 0.625,
 "e": 9.8,
-"o_ust": 1.32,
-"o_alt": 2.2,
-"p_iddaa": 0.625,
-"deger_ust": 0.825,
-"deger_alt": 0.825
+"o_ust": 1.33,
+"o_alt": 2.19,
+"p_iddaa": 0.622,
+"deger_ust": 0.832,
+"deger_alt": 0.821
 },
 {
 "t": "2026-12-30T20:15Z",
@@ -107,11 +107,11 @@
 "barem": "9.5",
 "p": 0.617,
 "e": 11.1,
-"o_ust": 1.39,
-"o_alt": 2.06,
-"p_iddaa": 0.597,
-"deger_ust": 0.857,
-"deger_alt": 0.79
+"o_ust": 1.32,
+"o_alt": 2.24,
+"p_iddaa": 0.629,
+"deger_ust": 0.814,
+"deger_alt": 0.858
 },
 {
 "t": "2026-12-30T20:15Z",
@@ -121,11 +121,11 @@
 "barem": "8.5",
 "p": 0.613,
 "e": 9.8,
-"o_ust": 1.39,
-"o_alt": 2.07,
-"p_iddaa": 0.598,
-"deger_ust": 0.853,
-"deger_alt": 0.8
+"o_ust": 1.36,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
+"deger_ust": 0.834,
+"deger_alt": 0.82
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -135,11 +135,11 @@
 "barem": "9.5",
 "p": 0.557,
 "e": 10.2,
-"o_ust": 1.62,
-"o_alt": 1.71,
-"p_iddaa": 0.514,
-"deger_ust": 0.903,
-"deger_alt": 0.757
+"o_ust": 1.6,
+"o_alt": 1.72,
+"p_iddaa": 0.518,
+"deger_ust": 0.891,
+"deger_alt": 0.762
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -147,13 +147,13 @@
 "dep": "Bournemouth",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.551,
+"p": 0.55,
 "e": 10.2,
 "o_ust": 1.62,
 "o_alt": 1.7,
 "p_iddaa": 0.512,
-"deger_ust": 0.893,
-"deger_alt": 0.763
+"deger_ust": 0.892,
+"deger_alt": 0.764
 },
 {
 "t": "2026-12-30T20:15Z",
@@ -161,13 +161,13 @@
 "dep": "Liverpool",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.548,
+"p": 0.549,
 "e": 11.1,
 "o_ust": 1.58,
 "o_alt": 1.75,
 "p_iddaa": 0.526,
-"deger_ust": 0.866,
-"deger_alt": 0.791
+"deger_ust": 0.867,
+"deger_alt": 0.79
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -175,12 +175,12 @@
 "dep": "Brentford",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.544,
+"p": 0.543,
 "e": 10.1,
 "o_ust": 1.6,
 "o_alt": 1.72,
 "p_iddaa": 0.518,
-"deger_ust": 0.87,
+"deger_ust": 0.869,
 "deger_alt": 0.785
 },
 {
@@ -194,7 +194,7 @@
 "o_ust": 1.61,
 "o_alt": 1.72,
 "p_iddaa": 0.517,
-"deger_ust": 0.831,
+"deger_ust": 0.83,
 "deger_alt": 0.833
 },
 {
@@ -231,13 +231,13 @@
 "dep": "Arsenal",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.497,
+"p": 0.496,
 "e": 9.8,
 "o_ust": 1.63,
 "o_alt": 1.7,
 "p_iddaa": 0.511,
-"deger_ust": 0.81,
-"deger_alt": 0.855
+"deger_ust": 0.809,
+"deger_alt": 0.857
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -245,13 +245,13 @@
 "dep": "Bournemouth",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.432,
+"p": 0.431,
 "e": 10.2,
-"o_ust": 2.03,
-"o_alt": 1.41,
-"p_iddaa": 0.41,
-"deger_ust": 0.876,
-"deger_alt": 0.802
+"o_ust": 2.04,
+"o_alt": 1.4,
+"p_iddaa": 0.407,
+"deger_ust": 0.879,
+"deger_alt": 0.797
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -264,8 +264,8 @@
 "o_ust": 2.01,
 "o_alt": 1.42,
 "p_iddaa": 0.414,
-"deger_ust": 0.857,
-"deger_alt": 0.814
+"deger_ust": 0.856,
+"deger_alt": 0.815
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -303,11 +303,11 @@
 "barem": "10.5",
 "p": 0.395,
 "e": 9.8,
-"o_ust": 2.18,
-"o_alt": 1.34,
-"p_iddaa": 0.381,
-"deger_ust": 0.86,
-"deger_alt": 0.811
+"o_ust": 2.11,
+"o_alt": 1.36,
+"p_iddaa": 0.392,
+"deger_ust": 0.833,
+"deger_alt": 0.823
 },
 {
 "t": "2026-12-30T19:30Z",
@@ -317,10 +317,10 @@
 "barem": "10.5",
 "p": 0.38,
 "e": 9.8,
-"o_ust": 2.03,
+"o_ust": 2.05,
 "o_alt": 1.4,
-"p_iddaa": 0.408,
-"deger_ust": 0.772,
+"p_iddaa": 0.406,
+"deger_ust": 0.779,
 "deger_alt": 0.868
 },
 {
@@ -397,8 +397,8 @@
 "ev": "Fulham",
 "dep": "Arsenal",
 "lig": "İngiltere Premier Lig",
-"o": 1.75,
-"p_piyasa": 0.487
+"o": 1.78,
+"p_piyasa": 0.481
 },
 {
 "t": "2026-12-30T19:45Z",

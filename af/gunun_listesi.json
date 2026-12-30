@@ -51,7 +51,7 @@
 "o0": 1.25,
 "p0": 0.688,
 "p_simdi": 0.688,
-"o_simdi": 1.23,
+"o_simdi": 1.22,
 "uyari": null
 },
 {
@@ -2415,16 +2415,21 @@ null,
 "skor": "120-118",
 "neden": {
 "e": "orta",
-"m": "Pacers maçı 2 önde bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Farkı 2. çeyrek belirledi (18–37). Kıl payı; iki tarafa da dönebilirdi.",
+"m": "Pacers maçı 2 önde bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Kıl payı; iki tarafa da dönebilirdi.",
 "f": -2.5,
 "d": [
 [
 "Fark",
 6.8,
 2
+],
+[
+"Pacers üçlük %",
+36,
+47
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2445,16 +2450,21 @@ null,
 "skor": "115-99",
 "neden": {
 "e": "hak",
-"m": "Mavericks maçı 16 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Farkı 1. çeyrek belirledi (41–17).",
+"m": "Mavericks maçı 16 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 20.5,
 "d": [
 [
 "Fark",
 3.9,
 16
+],
+[
+"Mavericks üçlük %",
+34,
+53
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2475,16 +2485,21 @@ null,
 "skor": "131-113",
 "neden": {
 "e": "hak",
-"m": "Lakers maçı 18 önde bitirdi, çizgiyi 23,5 sayıyla geçti. Farkı 3. çeyrek belirledi (34–24).",
+"m": "Lakers maçı 18 önde bitirdi, çizgiyi 23,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 23.5,
 "d": [
 [
 "Fark",
 -3.1,
 18
+],
+[
+"Lakers üçlük %",
+36,
+42
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -5683,5 +5698,5 @@ null,
 }
 ],
 "yarin": [],
-"guncel": "2026-12-30T14:46Z"
+"guncel": "2026-12-30T16:22Z"
 }

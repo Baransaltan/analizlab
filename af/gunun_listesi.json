@@ -16,7 +16,22 @@
 "q": 0.594,
 "v": 0.808,
 "o0": 1.36,
-"p0": 0.601
+"p0": 0.601,
+"w": 1,
+"skor": "101-75",
+"neden": {
+"e": "hak",
+"m": "Anadolu Efes SK maçı 26 önde bitirdi. Farkı 2. çeyrek belirledi (32–16).",
+"f": 26.0,
+"d": [
+[
+"Fark",
+2.3,
+26
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-30T19:45Z",
@@ -67,7 +82,22 @@
 "q": 0.594,
 "v": 0.808,
 "o0": 1.36,
-"p0": 0.601
+"p0": 0.601,
+"w": 0,
+"skor": "73-80",
+"neden": {
+"e": "okuma",
+"m": "Paris Basketball ilk yarıyı 10 geride bitirdi, çizgiyi 8,5 sayıyla kaçırdı. Çeyrekler: 18–21 ve 19–26. Maç beklenenden farklı oynandı.",
+"f": -8.5,
+"d": [
+[
+"İY farkı",
+-0.5,
+-10
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-31T02:00Z",
@@ -5698,5 +5728,5 @@ null,
 }
 ],
 "yarin": [],
-"guncel": "2026-12-30T20:20Z"
+"guncel": "2026-12-30T22:16Z"
 }

@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-30",
-"dondu": "2026-12-30T08:49Z",
+"dondu": "2026-12-30T08:59Z",
 "bit": "2026-12-31T07:30Z",
 "liste": [
 {
@@ -11,42 +11,12 @@
 "spor": "bk",
 "s": "Anadolu Efes SK kazanır",
 "k": "bk",
-"p": 0.596,
-"o": 1.37,
-"q": 0.596,
-"v": 0.816,
-"o0": 1.37,
-"p0": 0.596
-},
-{
-"t": "2026-12-30T19:00Z",
-"ev": "Bayern Munich",
-"dep": "Besiktas JK",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "İlk yarı toplam 86.5 Üst",
-"k": "bk",
-"p": 0.588,
-"o": 1.39,
-"q": 0.596,
-"v": 0.828,
-"o0": 1.39,
-"p0": 0.588
-},
-{
-"t": "2026-12-30T19:00Z",
-"ev": "ASVEL Lyon-Villeurbanne",
-"dep": "BC Olympiakos Piraeus",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "Handikap: BC Olympiakos Piraeus -7.5",
-"k": "bk",
-"p": 0.605,
-"o": 1.35,
-"q": 0.596,
-"v": 0.804,
-"o0": 1.35,
-"p0": 0.605
+"p": 0.601,
+"o": 1.36,
+"q": 0.594,
+"v": 0.808,
+"o0": 1.36,
+"p0": 0.601
 },
 {
 "t": "2026-12-30T19:45Z",
@@ -57,13 +27,13 @@
 "s": "2.5 Üst",
 "k": "u25",
 "p": 0.713,
-"o": 1.23,
+"o": 1.21,
 "q": 0.713,
-"v": 0.877,
-"o0": 1.23,
+"v": 0.863,
+"o0": 1.21,
 "p0": 0.713,
 "p_simdi": 0.713,
-"o_simdi": 1.23,
+"o_simdi": 1.21,
 "uyari": null
 },
 {
@@ -75,13 +45,13 @@
 "s": "2.5 Üst",
 "k": "u25",
 "p": 0.688,
-"o": 1.23,
+"o": 1.25,
 "q": 0.688,
-"v": 0.846,
-"o0": 1.23,
+"v": 0.86,
+"o0": 1.25,
 "p0": 0.688,
 "p_simdi": 0.688,
-"o_simdi": 1.23,
+"o_simdi": 1.25,
 "uyari": null
 },
 {
@@ -90,14 +60,44 @@
 "dep": "KK Crvena zvezda Belgrade",
 "lig": "EuroLeague",
 "spor": "bk",
-"s": "Toplam sayı 172.5 Üst",
+"s": "İlk yarı handikap: Paris Basketball +1.5",
+"k": "bk",
+"p": 0.601,
+"o": 1.36,
+"q": 0.594,
+"v": 0.808,
+"o0": 1.36,
+"p0": 0.601
+},
+{
+"t": "2026-12-31T02:00Z",
+"ev": "Phoenix Suns",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Phoenix Suns kazanır",
 "k": "bk",
 "p": 0.593,
 "o": 1.38,
-"q": 0.596,
-"v": 0.822,
+"q": 0.594,
+"v": 0.82,
 "o0": 1.38,
 "p0": 0.593
+},
+{
+"t": "2026-12-31T03:00Z",
+"ev": "Golden State Warriors",
+"dep": "Houston Rockets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Golden State Warriors +9.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.38,
+"q": 0.594,
+"v": 0.82,
+"o0": 1.38,
+"p0": 0.591
 }
 ],
 "arsiv": {
@@ -2410,7 +2410,22 @@ null,
 "q": 0.6,
 "v": 0.834,
 "o0": 1.39,
-"p0": 0.586
+"p0": 0.586,
+"w": 0,
+"skor": "120-118",
+"neden": {
+"e": "orta",
+"m": "Pacers maçı 2 önde bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Farkı 2. çeyrek belirledi (18–37). Kıl payı; iki tarafa da dönebilirdi.",
+"f": -2.5,
+"d": [
+[
+"Fark",
+6.8,
+2
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-30T01:00Z",
@@ -2425,7 +2440,22 @@ null,
 "q": 0.6,
 "v": 0.834,
 "o0": 1.39,
-"p0": 0.586
+"p0": 0.586,
+"w": 1,
+"skor": "115-99",
+"neden": {
+"e": "hak",
+"m": "Mavericks maçı 16 önde bitirdi, çizgiyi 20,5 sayıyla geçti. Farkı 1. çeyrek belirledi (41–17).",
+"f": 20.5,
+"d": [
+[
+"Fark",
+3.9,
+16
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-30T03:30Z",
@@ -2440,7 +2470,22 @@ null,
 "q": 0.6,
 "v": 0.828,
 "o0": 1.38,
-"p0": 0.592
+"p0": 0.592,
+"w": 1,
+"skor": "131-113",
+"neden": {
+"e": "hak",
+"m": "Lakers maçı 18 önde bitirdi, çizgiyi 23,5 sayıyla geçti. Farkı 3. çeyrek belirledi (34–24).",
+"f": 23.5,
+"d": [
+[
+"Fark",
+-3.1,
+18
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -5638,5 +5683,5 @@ null,
 }
 ],
 "yarin": [],
-"guncel": "2026-12-30T08:49Z"
+"guncel": "2026-12-30T08:59Z"
 }

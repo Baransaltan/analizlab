@@ -1,135 +1,8 @@
 {
-"gun": "2026-12-30",
-"dondu": "2026-12-30T08:59Z",
-"bit": "2026-12-31T07:30Z",
-"liste": [
-{
-"t": "2026-12-30T17:30Z",
-"ev": "Anadolu Efes SK",
-"dep": "FC Barcelona",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "Anadolu Efes SK kazanır",
-"k": "bk",
-"p": 0.601,
-"o": 1.36,
-"q": 0.594,
-"v": 0.808,
-"o0": 1.36,
-"p0": 0.601,
-"w": 1,
-"skor": "101-75",
-"neden": {
-"e": "hak",
-"m": "Anadolu Efes SK maçı 26 önde bitirdi. Farkı 2. çeyrek belirledi (32–16).",
-"f": 26.0,
-"d": [
-[
-"Fark",
-2.3,
-26
-]
-],
-"tam": 1
-}
-},
-{
-"t": "2026-12-30T19:45Z",
-"ev": "Rangers",
-"dep": "Dundee",
-"lig": "İskoçya Premiership",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.713,
-"o": 1.21,
-"q": 0.713,
-"v": 0.863,
-"o0": 1.21,
-"p0": 0.713,
-"p_simdi": 0.713,
-"o_simdi": 1.21,
-"uyari": null
-},
-{
-"t": "2026-12-30T19:45Z",
-"ev": "Dundee United",
-"dep": "Celtic",
-"lig": "İskoçya Premiership",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.688,
-"o": 1.25,
-"q": 0.688,
-"v": 0.86,
-"o0": 1.25,
-"p0": 0.688,
-"p_simdi": 0.688,
-"o_simdi": 1.22,
-"uyari": null
-},
-{
-"t": "2026-12-30T19:45Z",
-"ev": "Paris Basketball",
-"dep": "KK Crvena zvezda Belgrade",
-"lig": "EuroLeague",
-"spor": "bk",
-"s": "İlk yarı handikap: Paris Basketball +1.5",
-"k": "bk",
-"p": 0.601,
-"o": 1.36,
-"q": 0.594,
-"v": 0.808,
-"o0": 1.36,
-"p0": 0.601,
-"w": 0,
-"skor": "73-80",
-"neden": {
-"e": "okuma",
-"m": "Paris Basketball ilk yarıyı 10 geride bitirdi, çizgiyi 8,5 sayıyla kaçırdı. Çeyrekler: 18–21 ve 19–26. Maç beklenenden farklı oynandı.",
-"f": -8.5,
-"d": [
-[
-"İY farkı",
--0.5,
--10
-]
-],
-"tam": 1
-}
-},
-{
-"t": "2026-12-31T02:00Z",
-"ev": "Phoenix Suns",
-"dep": "Philadelphia 76ers",
-"lig": "NBA",
-"spor": "bk",
-"s": "Phoenix Suns kazanır",
-"k": "bk",
-"p": 0.593,
-"o": 1.38,
-"q": 0.594,
-"v": 0.82,
-"o0": 1.38,
-"p0": 0.593
-},
-{
-"t": "2026-12-31T03:00Z",
-"ev": "Golden State Warriors",
-"dep": "Houston Rockets",
-"lig": "NBA",
-"spor": "bk",
-"s": "Handikap: Golden State Warriors +9.5",
-"k": "bk",
-"p": 0.591,
-"o": 1.38,
-"q": 0.594,
-"v": 0.82,
-"o0": 1.38,
-"p0": 0.591
-}
-],
+"gun": "2026-12-31",
+"dondu": "2026-12-31T07:50Z",
+"bit": "2027-01-01T07:30Z",
+"liste": [],
 "arsiv": {
 "2026-12-19": [
 {
@@ -2531,6 +2404,134 @@ null,
 ],
 "tam": 1
 }
+}
+],
+"2026-12-30": [
+{
+"t": "2026-12-30T17:30Z",
+"ev": "Anadolu Efes SK",
+"dep": "FC Barcelona",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "Anadolu Efes SK kazanır",
+"k": "bk",
+"p": 0.601,
+"o": 1.36,
+"q": 0.594,
+"v": 0.808,
+"o0": 1.36,
+"p0": 0.601,
+"w": 1,
+"skor": "101-75",
+"neden": {
+"e": "hak",
+"m": "Anadolu Efes SK maçı 26 önde bitirdi. Farkı 2. çeyrek belirledi (32–16).",
+"f": 26.0,
+"d": [
+[
+"Fark",
+2.3,
+26
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-30T19:45Z",
+"ev": "Rangers",
+"dep": "Dundee",
+"lig": "İskoçya Premiership",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.713,
+"o": 1.21,
+"q": 0.713,
+"v": 0.863,
+"o0": 1.21,
+"p0": 0.713,
+"p_simdi": 0.713,
+"o_simdi": 1.21,
+"uyari": null
+},
+{
+"t": "2026-12-30T19:45Z",
+"ev": "Dundee United",
+"dep": "Celtic",
+"lig": "İskoçya Premiership",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.688,
+"o": 1.25,
+"q": 0.688,
+"v": 0.86,
+"o0": 1.25,
+"p0": 0.688,
+"p_simdi": 0.688,
+"o_simdi": 1.22,
+"uyari": null
+},
+{
+"t": "2026-12-30T19:45Z",
+"ev": "Paris Basketball",
+"dep": "KK Crvena zvezda Belgrade",
+"lig": "EuroLeague",
+"spor": "bk",
+"s": "İlk yarı handikap: Paris Basketball +1.5",
+"k": "bk",
+"p": 0.601,
+"o": 1.36,
+"q": 0.594,
+"v": 0.808,
+"o0": 1.36,
+"p0": 0.601,
+"w": 0,
+"skor": "73-80",
+"neden": {
+"e": "okuma",
+"m": "Paris Basketball ilk yarıyı 10 geride bitirdi, çizgiyi 8,5 sayıyla kaçırdı. Çeyrekler: 18–21 ve 19–26. Maç beklenenden farklı oynandı.",
+"f": -8.5,
+"d": [
+[
+"İY farkı",
+-0.5,
+-10
+]
+],
+"tam": 1
+}
+},
+{
+"t": "2026-12-31T02:00Z",
+"ev": "Phoenix Suns",
+"dep": "Philadelphia 76ers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Phoenix Suns kazanır",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.594,
+"v": 0.82,
+"o0": 1.38,
+"p0": 0.593
+},
+{
+"t": "2026-12-31T03:00Z",
+"ev": "Golden State Warriors",
+"dep": "Houston Rockets",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Golden State Warriors +9.5",
+"k": "bk",
+"p": 0.591,
+"o": 1.38,
+"q": 0.594,
+"v": 0.82,
+"o0": 1.38,
+"p0": 0.591
 }
 ]
 },
@@ -5727,6 +5728,37 @@ null,
 "ad": "Korner eşiği %67 → %72"
 }
 ],
-"yarin": [],
-"guncel": "2026-12-31T05:50Z"
+"yarin": [
+{
+"t": "2027-01-01T12:30Z",
+"ev": "Millwall",
+"dep": "Wolves",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.727,
+"o": 1.2,
+"q": 0.763,
+"v": 0.916,
+"o0": 1.2,
+"p0": 0.727
+},
+{
+"t": "2027-01-01T15:00Z",
+"ev": "Bristol City",
+"dep": "West Ham",
+"lig": "İngiltere Championship",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.726,
+"o": 1.2,
+"q": 0.762,
+"v": 0.915,
+"o0": 1.2,
+"p0": 0.726
+}
+],
+"guncel": "2026-12-31T07:50Z"
 }

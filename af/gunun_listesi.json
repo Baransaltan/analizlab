@@ -1,6 +1,6 @@
 {
 "gun": "2026-12-31",
-"dondu": "2026-12-31T07:50Z",
+"dondu": "2026-12-31T07:53Z",
 "bit": "2027-01-01T07:30Z",
 "liste": [],
 "arsiv": {
@@ -2516,7 +2516,22 @@ null,
 "q": 0.594,
 "v": 0.82,
 "o0": 1.38,
-"p0": 0.593
+"p0": 0.593,
+"w": 1,
+"skor": "123-117",
+"neden": {
+"e": "hak",
+"m": "Suns maçı 6 önde bitirdi. Farkı 4. çeyrek belirledi (33–27).",
+"f": 6.0,
+"d": [
+[
+"Fark",
+1.8,
+6
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2026-12-31T03:00Z",
@@ -2531,7 +2546,22 @@ null,
 "q": 0.594,
 "v": 0.82,
 "o0": 1.38,
-"p0": 0.591
+"p0": 0.591,
+"w": 1,
+"skor": "106-105",
+"neden": {
+"e": "hak",
+"m": "Warriors maçı 1 önde bitirdi, çizgiyi 10,5 sayıyla geçti. Farkı 2. çeyrek belirledi (27–24).",
+"f": 10.5,
+"d": [
+[
+"Fark",
+-4.2,
+1
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -5728,37 +5758,6 @@ null,
 "ad": "Korner eşiği %67 → %72"
 }
 ],
-"yarin": [
-{
-"t": "2027-01-01T12:30Z",
-"ev": "Millwall",
-"dep": "Wolves",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.727,
-"o": 1.2,
-"q": 0.763,
-"v": 0.916,
-"o0": 1.2,
-"p0": 0.727
-},
-{
-"t": "2027-01-01T15:00Z",
-"ev": "Bristol City",
-"dep": "West Ham",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.726,
-"o": 1.2,
-"q": 0.762,
-"v": 0.915,
-"o0": 1.2,
-"p0": 0.726
-}
-],
-"guncel": "2026-12-31T07:50Z"
+"yarin": [],
+"guncel": "2026-12-31T07:53Z"
 }

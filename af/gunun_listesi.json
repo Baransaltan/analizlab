@@ -2604,17 +2604,22 @@ null,
 "w": 1,
 "skor": "123-117",
 "neden": {
-"e": "hak",
-"m": "Suns maçı 6 önde bitirdi. Farkı 4. çeyrek belirledi (33–27).",
+"e": "sans",
+"m": "Suns maçı 6 önde bitirdi. Üçlükler: Suns 21/40 (ortalaması %36), 76ers 12/36 (ortalaması %35). Ortalamalarında atsalar çizgi geçilmiyordu.",
 "f": 6.0,
 "d": [
 [
 "Fark",
 1.8,
 6
+],
+[
+"Suns üçlük %",
+36,
+52
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -2635,16 +2640,21 @@ null,
 "skor": "106-105",
 "neden": {
 "e": "hak",
-"m": "Warriors maçı 1 önde bitirdi, çizgiyi 10,5 sayıyla geçti. Farkı 2. çeyrek belirledi (27–24).",
+"m": "Warriors maçı 1 önde bitirdi, çizgiyi 10,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 10.5,
 "d": [
 [
 "Fark",
 -4.2,
 1
+],
+[
+"Rockets üçlük %",
+37,
+29
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -5843,5 +5853,5 @@ null,
 }
 ],
 "yarin": [],
-"guncel": "2026-12-31T15:24Z"
+"guncel": "2026-12-31T17:21Z"
 }

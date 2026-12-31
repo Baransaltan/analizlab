@@ -2280,7 +2280,28 @@ null,
 "p0": 0.684,
 "p_simdi": 0.672,
 "o_simdi": 1.21,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "3-2",
+"ka": 1.21,
+"neden": {
+"e": "hak",
+"m": "Middlesbrough 1 farkla kazandı. Oyunda da geride değildi (xG 2,9–1,2).",
+"f": 1.0,
+"d": [
+[
+"Fark",
+1.4,
+1
+],
+[
+"xG",
+null,
+"2,9–1,2"
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-29T20:00Z",
@@ -2298,7 +2319,28 @@ null,
 "p0": 0.691,
 "p_simdi": 0.698,
 "o_simdi": 1.22,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "3-4",
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "7 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 3,8).",
+"f": 4.5,
+"d": [
+[
+"Gol",
+3.5,
+7
+],
+[
+"xG",
+null,
+3.8
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-30T00:00Z",
@@ -2453,7 +2495,28 @@ null,
 "p0": 0.713,
 "p_simdi": 0.713,
 "o_simdi": 1.21,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "3-0",
+"ka": 1.21,
+"neden": {
+"e": "sans",
+"m": "3 gol oldu, beklenti 3,6 idi. Pozisyon azdı (toplam xG 1,7); goller fırsattan çok bitiricilikle geldi.",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.6,
+3
+],
+[
+"xG",
+null,
+1.7
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-30T19:45Z",
@@ -2471,7 +2534,28 @@ null,
 "p0": 0.688,
 "p_simdi": 0.688,
 "o_simdi": 1.22,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "1-2",
+"ka": 1.22,
+"neden": {
+"e": "hak",
+"m": "3 gol oldu, beklenti 3,5 idi. Pozisyonlar da golü destekledi (toplam xG 4,1).",
+"f": 0.5,
+"d": [
+[
+"Gol",
+3.5,
+3
+],
+[
+"xG",
+null,
+4.1
+]
+],
+"tam": 1
+}
 },
 {
 "t": "2026-12-30T19:45Z",
@@ -5759,5 +5843,5 @@ null,
 }
 ],
 "yarin": [],
-"guncel": "2026-12-31T13:39Z"
+"guncel": "2026-12-31T15:24Z"
 }

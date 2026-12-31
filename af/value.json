@@ -1,5 +1,5 @@
 {
-"t": "2026-12-31T23:07Z",
+"t": "2026-12-31T23:10Z",
 "korner": [
 {
 "t": "2027-01-01T15:00Z",
@@ -36,6 +36,20 @@
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
 "p": 0.783,
+"e": 11.6,
+"o_ust": 1.19,
+"o_alt": 2.77,
+"p_iddaa": 0.699,
+"deger_ust": 0.932,
+"deger_alt": 0.6
+},
+{
+"t": "2027-01-02T15:00Z",
+"ev": "Liverpool",
+"dep": "Coventry",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.784,
 "e": 11.6,
 "o_ust": 1.19,
 "o_alt": 2.77,
@@ -84,6 +98,20 @@
 "p_iddaa": 0.693,
 "deger_ust": 0.859,
 "deger_alt": 0.77
+},
+{
+"t": "2027-01-02T15:00Z",
+"ev": "Brentford",
+"dep": "Crystal Palace",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.702,
+"e": 10.5,
+"o_ust": 1.25,
+"o_alt": 2.47,
+"p_iddaa": 0.664,
+"deger_ust": 0.877,
+"deger_alt": 0.736
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -324,6 +352,20 @@
 "deger_alt": 0.802
 },
 {
+"t": "2027-01-02T15:00Z",
+"ev": "Sunderland",
+"dep": "Hull",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.627,
+"e": 9.7,
+"o_ust": 1.35,
+"o_alt": 2.15,
+"p_iddaa": 0.614,
+"deger_ust": 0.847,
+"deger_alt": 0.802
+},
+{
 "t": "2027-01-01T20:00Z",
 "ev": "Leeds",
 "dep": "Everton",
@@ -336,6 +378,34 @@
 "p_iddaa": 0.633,
 "deger_ust": 0.812,
 "deger_alt": 0.859
+},
+{
+"t": "2027-01-02T14:00Z",
+"ev": "Fiorentina",
+"dep": "Lazio",
+"lig": "İtalya Serie A",
+"barem": "8.5",
+"p": 0.617,
+"e": 9.7,
+"o_ust": 1.24,
+"o_alt": 2.5,
+"p_iddaa": 0.668,
+"deger_ust": 0.765,
+"deger_alt": 0.958
+},
+{
+"t": "2027-01-02T14:00Z",
+"ev": "Torino",
+"dep": "Venezia",
+"lig": "İtalya Serie A",
+"barem": "8.5",
+"p": 0.61,
+"e": 9.6,
+"o_ust": 1.36,
+"o_alt": 2.12,
+"p_iddaa": 0.609,
+"deger_ust": 0.829,
+"deger_alt": 0.827
 },
 {
 "t": "2027-01-02T14:00Z",
@@ -1038,6 +1108,57 @@
 "p_piyasa": 0.4328,
 "edge": 0.0145,
 "ev_": -0.1501,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.433 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.447; piyasadan fark +0.014. Beklenen gol 2.15, son10 Üst oranı 0.40, KG Var oranı 0.35.",
+"iddaa oranıyla model beklenen getirisi -15.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-02T15:00Z",
+"ev": "Cambridge",
+"dep": "Mansfield",
+"lig": "İng League One",
+"o": 1.62,
+"p_model": 0.5207,
+"p_piyasa": 0.5076,
+"edge": 0.0131,
+"ev_": -0.1565,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.508 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.521; piyasadan fark +0.013. Beklenen gol 2.55, son10 Üst oranı 0.45, KG Var oranı 0.40.",
+"iddaa oranıyla model beklenen getirisi -15.6% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-02T14:00Z",
+"ev": "Torino",
+"dep": "Venezia",
+"lig": "İtalya Serie A",
+"o": 1.81,
+"p_model": 0.4836,
+"p_piyasa": 0.4723,
+"edge": 0.0113,
+"ev_": -0.1247,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.472 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.484; piyasadan fark +0.011. Beklenen gol 2.45, son10 Üst oranı 0.50, KG Var oranı 0.45.",
+"iddaa oranıyla model beklenen getirisi -12.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-01T15:00Z",
+"ev": "Bristol City",
+"dep": "West Ham",
+"lig": "İngiltere Championship",
+"o": 1.63,
+"p_model": 0.5345,
+"p_piyasa": 0.5248,
+"edge": 0.0097,
+"ev_": -0.1288,
 "etiket": "HAYIR",
 "gerekce": [
 "Piyasa marjsız Üst olasılığı 0.433 (Üst+Alt oranından).",

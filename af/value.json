@@ -1,5 +1,5 @@
 {
-"t": "2026-12-31T23:10Z",
+"t": "2026-12-31T23:54Z",
 "korner": [
 {
 "t": "2027-01-01T15:00Z",
@@ -36,20 +36,6 @@
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
 "p": 0.783,
-"e": 11.6,
-"o_ust": 1.19,
-"o_alt": 2.77,
-"p_iddaa": 0.699,
-"deger_ust": 0.932,
-"deger_alt": 0.6
-},
-{
-"t": "2027-01-02T15:00Z",
-"ev": "Liverpool",
-"dep": "Coventry",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.784,
 "e": 11.6,
 "o_ust": 1.19,
 "o_alt": 2.77,
@@ -98,20 +84,6 @@
 "p_iddaa": 0.693,
 "deger_ust": 0.859,
 "deger_alt": 0.77
-},
-{
-"t": "2027-01-02T15:00Z",
-"ev": "Brentford",
-"dep": "Crystal Palace",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.702,
-"e": 10.5,
-"o_ust": 1.25,
-"o_alt": 2.47,
-"p_iddaa": 0.664,
-"deger_ust": 0.877,
-"deger_alt": 0.736
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -338,18 +310,18 @@
 "deger_alt": 0.612
 },
 {
-"t": "2027-01-02T15:00Z",
-"ev": "Sunderland",
-"dep": "Hull",
-"lig": "İngiltere Premier Lig",
+"t": "2027-01-02T15:15Z",
+"ev": "Levante",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
 "barem": "8.5",
-"p": 0.627,
+"p": 0.636,
 "e": 9.7,
-"o_ust": 1.35,
-"o_alt": 2.15,
-"p_iddaa": 0.614,
-"deger_ust": 0.847,
-"deger_alt": 0.802
+"o_ust": 1.44,
+"o_alt": 1.97,
+"p_iddaa": 0.578,
+"deger_ust": 0.916,
+"deger_alt": 0.717
 },
 {
 "t": "2027-01-02T15:00Z",
@@ -378,34 +350,6 @@
 "p_iddaa": 0.633,
 "deger_ust": 0.812,
 "deger_alt": 0.859
-},
-{
-"t": "2027-01-02T14:00Z",
-"ev": "Fiorentina",
-"dep": "Lazio",
-"lig": "İtalya Serie A",
-"barem": "8.5",
-"p": 0.617,
-"e": 9.7,
-"o_ust": 1.24,
-"o_alt": 2.5,
-"p_iddaa": 0.668,
-"deger_ust": 0.765,
-"deger_alt": 0.958
-},
-{
-"t": "2027-01-02T14:00Z",
-"ev": "Torino",
-"dep": "Venezia",
-"lig": "İtalya Serie A",
-"barem": "8.5",
-"p": 0.61,
-"e": 9.6,
-"o_ust": 1.36,
-"o_alt": 2.12,
-"p_iddaa": 0.609,
-"deger_ust": 0.829,
-"deger_alt": 0.827
 },
 {
 "t": "2027-01-02T14:00Z",
@@ -503,6 +447,20 @@
 "o_alt": 1.76,
 "p_iddaa": 0.527,
 "deger_ust": 0.937,
+"deger_alt": 0.716
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"barem": "8.5",
+"p": 0.593,
+"e": 9.3,
+"o_ust": 1.58,
+"o_alt": 1.76,
+"p_iddaa": 0.527,
+"deger_ust": 0.938,
 "deger_alt": 0.716
 },
 {
@@ -716,6 +674,20 @@
 "deger_alt": 0.923
 },
 {
+"t": "2027-01-02T15:15Z",
+"ev": "Levante",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
+"barem": "9.5",
+"p": 0.508,
+"e": 9.7,
+"o_ust": 1.78,
+"o_alt": 1.56,
+"p_iddaa": 0.467,
+"deger_ust": 0.905,
+"deger_alt": 0.767
+},
+{
 "t": "2027-01-02T14:00Z",
 "ev": "Torino",
 "dep": "Venezia",
@@ -826,6 +798,20 @@
 "p_iddaa": 0.424,
 "deger_ust": 0.91,
 "deger_alt": 0.772
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"barem": "9.5",
+"p": 0.464,
+"e": 9.3,
+"o_ust": 2.0,
+"o_alt": 1.42,
+"p_iddaa": 0.415,
+"deger_ust": 0.927,
+"deger_alt": 0.762
 },
 {
 "t": "2027-01-02T13:00Z",
@@ -1024,6 +1010,20 @@
 "deger_alt": 0.757
 },
 {
+"t": "2027-01-02T15:15Z",
+"ev": "Levante",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
+"barem": "10.5",
+"p": 0.388,
+"e": 9.7,
+"o_ust": 2.29,
+"o_alt": 1.3,
+"p_iddaa": 0.362,
+"deger_ust": 0.889,
+"deger_alt": 0.795
+},
+{
 "t": "2027-01-01T20:00Z",
 "ev": "Leeds",
 "dep": "Everton",
@@ -1078,6 +1078,20 @@
 "p_iddaa": 0.335,
 "deger_ust": 0.86,
 "deger_alt": 0.817
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"barem": "10.5",
+"p": 0.339,
+"e": 9.3,
+"o_ust": 2.63,
+"o_alt": 1.21,
+"p_iddaa": 0.315,
+"deger_ust": 0.892,
+"deger_alt": 0.8
 }
 ],
 "ust25": [
@@ -1108,57 +1122,6 @@
 "p_piyasa": 0.4328,
 "edge": 0.0145,
 "ev_": -0.1501,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.433 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.447; piyasadan fark +0.014. Beklenen gol 2.15, son10 Üst oranı 0.40, KG Var oranı 0.35.",
-"iddaa oranıyla model beklenen getirisi -15.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
-"t": "2027-01-02T15:00Z",
-"ev": "Cambridge",
-"dep": "Mansfield",
-"lig": "İng League One",
-"o": 1.62,
-"p_model": 0.5207,
-"p_piyasa": 0.5076,
-"edge": 0.0131,
-"ev_": -0.1565,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.508 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.521; piyasadan fark +0.013. Beklenen gol 2.55, son10 Üst oranı 0.45, KG Var oranı 0.40.",
-"iddaa oranıyla model beklenen getirisi -15.6% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
-"t": "2027-01-02T14:00Z",
-"ev": "Torino",
-"dep": "Venezia",
-"lig": "İtalya Serie A",
-"o": 1.81,
-"p_model": 0.4836,
-"p_piyasa": 0.4723,
-"edge": 0.0113,
-"ev_": -0.1247,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.472 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.484; piyasadan fark +0.011. Beklenen gol 2.45, son10 Üst oranı 0.50, KG Var oranı 0.45.",
-"iddaa oranıyla model beklenen getirisi -12.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
-"t": "2027-01-01T15:00Z",
-"ev": "Bristol City",
-"dep": "West Ham",
-"lig": "İngiltere Championship",
-"o": 1.63,
-"p_model": 0.5345,
-"p_piyasa": 0.5248,
-"edge": 0.0097,
-"ev_": -0.1288,
 "etiket": "HAYIR",
 "gerekce": [
 "Piyasa marjsız Üst olasılığı 0.433 (Üst+Alt oranından).",
@@ -1269,6 +1232,23 @@
 ]
 },
 {
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"o": 1.95,
+"p_model": 0.4425,
+"p_piyasa": 0.4364,
+"edge": 0.0061,
+"ev_": -0.137,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.436 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.443; piyasadan fark +0.006. Beklenen gol 2.20, son10 Üst oranı 0.40, KG Var oranı 0.50.",
+"iddaa oranıyla model beklenen getirisi -13.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
 "t": "2027-01-02T15:00Z",
 "ev": "Gillingham",
 "dep": "Exeter",
@@ -1316,6 +1296,23 @@
 "gerekce": [
 "Piyasa marjsız Üst olasılığı 0.525 (Üst+Alt oranından).",
 "Model Üst olasılığı 0.528; piyasadan fark +0.004. Beklenen gol 2.80, son10 Üst oranı 0.50, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -13.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Levante",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
+"o": 1.8,
+"p_model": 0.4782,
+"p_piyasa": 0.4752,
+"edge": 0.003,
+"ev_": -0.1392,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.475 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.478; piyasadan fark +0.003. Beklenen gol 2.50, son10 Üst oranı 0.50, KG Var oranı 0.55.",
 "iddaa oranıyla model beklenen getirisi -13.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
@@ -1719,6 +1716,22 @@
 "lig": "İng League Two",
 "o": 1.67,
 "p_piyasa": 0.492
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Levante",
+"dep": "Valencia",
+"lig": "İspanya La Liga",
+"o": 1.6,
+"p_piyasa": 0.534
+},
+{
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"o": 1.8,
+"p_piyasa": 0.474
 }
 ],
 "atlanan": 0

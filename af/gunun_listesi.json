@@ -5758,37 +5758,6 @@ null,
 "ad": "Korner eşiği %67 → %72"
 }
 ],
-"yarin": [
-{
-"t": "2027-01-01T12:30Z",
-"ev": "Millwall",
-"dep": "Wolves",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.727,
-"o": 1.2,
-"q": 0.763,
-"v": 0.916,
-"o0": 1.2,
-"p0": 0.727
-},
-{
-"t": "2027-01-01T15:00Z",
-"ev": "Bristol City",
-"dep": "West Ham",
-"lig": "İngiltere Championship",
-"spor": "fb",
-"s": "Korner 8.5 Üst",
-"k": "kor",
-"p": 0.726,
-"o": 1.2,
-"q": 0.762,
-"v": 0.915,
-"o0": 1.2,
-"p0": 0.726
-}
-],
-"guncel": "2026-12-31T09:51Z"
+"yarin": [],
+"guncel": "2026-12-31T11:36Z"
 }

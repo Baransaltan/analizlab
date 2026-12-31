@@ -1,1 +1,1 @@
-{"kaynak": "espn", "response": []}
+{"kaynak": "espn", "response": [{"date": "2026-12-31T00:00Z", "status": {"short": "FT"}, "league": {"id": 12, "name": "NBA"}, "teams": {"home": {"name": "Detroit Pistons"}, "away": {"name": "New Orleans Pelicans"}}, "scores": {"home": {"quarter_1": 31, "quarter_2": 23, "quarter_3": 34, "quarter_4": 27, "over_time": null, "total": 115}, "away": {"quarter_1": 23, "quarter_2": 34, "quarter_3": 14, "quarter_4": 26, "over_time": null, "total": 97}}}]}

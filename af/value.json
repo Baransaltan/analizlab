@@ -1,5 +1,5 @@
 {
-"t": "2026-12-31T17:21Z",
+"t": "2026-12-31T18:11Z",
 "korner": [
 {
 "t": "2027-01-01T15:00Z",
@@ -44,20 +44,6 @@
 "deger_alt": 0.73
 },
 {
-"t": "2027-01-01T12:30Z",
-"ev": "Millwall",
-"dep": "Wolves",
-"lig": "İngiltere Championship",
-"barem": "8.5",
-"p": 0.718,
-"e": 10.7,
-"o_ust": 1.2,
-"o_alt": 2.71,
-"p_iddaa": 0.693,
-"deger_ust": 0.861,
-"deger_alt": 0.765
-},
-{
 "t": "2027-01-01T15:00Z",
 "ev": "Southampton",
 "dep": "Cardiff",
@@ -72,18 +58,32 @@
 "deger_alt": 0.623
 },
 {
+"t": "2027-01-01T12:30Z",
+"ev": "Millwall",
+"dep": "Wolves",
+"lig": "İngiltere Championship",
+"barem": "8.5",
+"p": 0.716,
+"e": 10.6,
+"o_ust": 1.2,
+"o_alt": 2.71,
+"p_iddaa": 0.693,
+"deger_ust": 0.859,
+"deger_alt": 0.77
+},
+{
 "t": "2027-01-01T15:00Z",
 "ev": "Bristol City",
 "dep": "West Ham",
 "lig": "İngiltere Championship",
 "barem": "8.5",
-"p": 0.699,
+"p": 0.698,
 "e": 10.4,
 "o_ust": 1.2,
 "o_alt": 2.72,
 "p_iddaa": 0.694,
-"deger_ust": 0.839,
-"deger_alt": 0.818
+"deger_ust": 0.837,
+"deger_alt": 0.822
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -217,13 +217,13 @@
 "dep": "Everton",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.619,
+"p": 0.62,
 "e": 9.7,
 "o_ust": 1.32,
 "o_alt": 2.24,
 "p_iddaa": 0.629,
-"deger_ust": 0.816,
-"deger_alt": 0.855
+"deger_ust": 0.818,
+"deger_alt": 0.852
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -245,13 +245,13 @@
 "dep": "Wolves",
 "lig": "İngiltere Championship",
 "barem": "9.5",
-"p": 0.585,
-"e": 10.7,
+"p": 0.582,
+"e": 10.6,
 "o_ust": 1.4,
 "o_alt": 2.03,
 "p_iddaa": 0.592,
-"deger_ust": 0.819,
-"deger_alt": 0.842
+"deger_ust": 0.815,
+"deger_alt": 0.848
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -259,13 +259,13 @@
 "dep": "West Ham",
 "lig": "İngiltere Championship",
 "barem": "9.5",
-"p": 0.566,
+"p": 0.564,
 "e": 10.4,
 "o_ust": 1.4,
 "o_alt": 2.04,
 "p_iddaa": 0.593,
-"deger_ust": 0.793,
-"deger_alt": 0.885
+"deger_ust": 0.79,
+"deger_alt": 0.889
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -318,10 +318,10 @@
 "p": 0.553,
 "e": 11.5,
 "o_ust": 1.64,
-"o_alt": 1.68,
-"p_iddaa": 0.506,
+"o_alt": 1.69,
+"p_iddaa": 0.508,
 "deger_ust": 0.907,
-"deger_alt": 0.751
+"deger_alt": 0.756
 },
 {
 "t": "2027-01-01T17:30Z",
@@ -385,13 +385,13 @@
 "dep": "Everton",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.495,
+"p": 0.497,
 "e": 9.7,
 "o_ust": 1.6,
 "o_alt": 1.72,
 "p_iddaa": 0.518,
-"deger_ust": 0.792,
-"deger_alt": 0.869
+"deger_ust": 0.795,
+"deger_alt": 0.866
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -413,13 +413,13 @@
 "dep": "Wolves",
 "lig": "İngiltere Championship",
 "barem": "10.5",
-"p": 0.484,
-"e": 10.7,
+"p": 0.482,
+"e": 10.6,
 "o_ust": 1.71,
 "o_alt": 1.62,
 "p_iddaa": 0.486,
-"deger_ust": 0.827,
-"deger_alt": 0.836
+"deger_ust": 0.824,
+"deger_alt": 0.84
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -427,13 +427,13 @@
 "dep": "West Ham",
 "lig": "İngiltere Championship",
 "barem": "10.5",
-"p": 0.47,
+"p": 0.468,
 "e": 10.4,
 "o_ust": 1.7,
 "o_alt": 1.62,
 "p_iddaa": 0.488,
-"deger_ust": 0.799,
-"deger_alt": 0.858
+"deger_ust": 0.796,
+"deger_alt": 0.862
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -486,10 +486,10 @@
 "p": 0.415,
 "e": 9.9,
 "o_ust": 1.88,
-"o_alt": 1.49,
-"p_iddaa": 0.442,
+"o_alt": 1.5,
+"p_iddaa": 0.444,
 "deger_ust": 0.781,
-"deger_alt": 0.871
+"deger_alt": 0.877
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -539,13 +539,13 @@
 "dep": "Everton",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.378,
+"p": 0.38,
 "e": 9.7,
 "o_ust": 2.01,
 "o_alt": 1.42,
 "p_iddaa": 0.414,
-"deger_ust": 0.76,
-"deger_alt": 0.883
+"deger_ust": 0.763,
+"deger_alt": 0.881
 }
 ],
 "ust25": [
@@ -571,33 +571,16 @@
 "ev": "Bristol City",
 "dep": "West Ham",
 "lig": "İngiltere Championship",
-"o": 1.6,
-"p_model": 0.5433,
-"p_piyasa": 0.5322,
-"edge": 0.0111,
-"ev_": -0.1307,
+"o": 1.63,
+"p_model": 0.5345,
+"p_piyasa": 0.5248,
+"edge": 0.0097,
+"ev_": -0.1288,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.532 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.543; piyasadan fark +0.011. Beklenen gol 2.55, son10 Üst oranı 0.35, KG Var oranı 0.40.",
-"iddaa oranıyla model beklenen getirisi -13.1% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
-"t": "2027-01-01T12:30Z",
-"ev": "Millwall",
-"dep": "Wolves",
-"lig": "İngiltere Championship",
-"o": 1.65,
-"p_model": 0.5293,
-"p_piyasa": 0.519,
-"edge": 0.0104,
-"ev_": -0.1266,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.519 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.529; piyasadan fark +0.010. Beklenen gol 2.50, son10 Üst oranı 0.50, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -12.7% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.525 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.534; piyasadan fark +0.010. Beklenen gol 2.55, son10 Üst oranı 0.35, KG Var oranı 0.40.",
+"iddaa oranıyla model beklenen getirisi -12.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -615,6 +598,23 @@
 "Piyasa marjsız Üst olasılığı 0.504 (Üst+Alt oranından).",
 "Model Üst olasılığı 0.514; piyasadan fark +0.009. Beklenen gol 2.45, son10 Üst oranı 0.45, KG Var oranı 0.50.",
 "iddaa oranıyla model beklenen getirisi -13.2% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-01T12:30Z",
+"ev": "Millwall",
+"dep": "Wolves",
+"lig": "İngiltere Championship",
+"o": 1.67,
+"p_model": 0.5189,
+"p_piyasa": 0.5103,
+"edge": 0.0087,
+"ev_": -0.1334,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.510 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.519; piyasadan fark +0.009. Beklenen gol 2.50, son10 Üst oranı 0.50, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -13.3% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -690,16 +690,16 @@
 "ev": "Leeds",
 "dep": "Everton",
 "lig": "İngiltere Premier Lig",
-"o": 1.87,
-"p_model": 0.4548,
-"p_piyasa": 0.4564,
-"edge": -0.0016,
-"ev_": -0.1495,
+"o": 1.85,
+"p_model": 0.4618,
+"p_piyasa": 0.4622,
+"edge": -0.0004,
+"ev_": -0.1457,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.456 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.455; piyasadan fark -0.002. Beklenen gol 2.60, son10 Üst oranı 0.55, KG Var oranı 0.40.",
-"iddaa oranıyla model beklenen getirisi -14.9% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.462 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.462; piyasadan fark -0.000. Beklenen gol 2.60, son10 Üst oranı 0.55, KG Var oranı 0.40.",
+"iddaa oranıyla model beklenen getirisi -14.6% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -819,8 +819,8 @@
 "ev": "Bristol City",
 "dep": "West Ham",
 "lig": "İngiltere Championship",
-"o": 1.65,
-"p_piyasa": 0.519
+"o": 1.66,
+"p_piyasa": 0.513
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -891,8 +891,8 @@
 "ev": "Leeds",
 "dep": "Everton",
 "lig": "İngiltere Premier Lig",
-"o": 1.78,
-"p_piyasa": 0.481
+"o": 1.75,
+"p_piyasa": 0.488
 }
 ],
 "atlanan": 0

@@ -1,12 +1,12 @@
 """Günün listesi: programın TEK karar listesi.
 - Her gün TR saatiyle 10:30'dan sonraki ilk çalışmada kurulur ve DONDURULUR; gün içindeki güncellemeler listeyi değiştirmez,
   yalnız durum ekler. Kapsam: donma anından ertesi gün 10:30'a kadar başlayan maçlar.
-- SÜRÜM 2 (1 Ocak 2027): eski kural "simülasyon %67+" istediği için yalnız 1.20-1.40 oranlar listeye girebiliyordu. Artık üç oran bandı var:
-  sağlam 1.26-1.50, orta 1.50-1.90, yüksek 1.90-2.75; her bantta en fazla 4 futbol seçimi, pazar başına 2 (Taraf, 2.5 Alt/Üst, KG, Korner).
+- SÜRÜM 2 (1 Ocak 2027): eski kural "simülasyon %67+" istediği için yalnız 1.20-1.40 oranlar listeye girebiliyordu. Artık dört oran bandı var:
+  isabet 1.20-1.35 (tutma tahmini %65+), sağlam 1.35-1.50, orta 1.50-1.90, yüksek 1.90-2.75; her bantta en fazla 4 futbol seçimi, pazar başına 2 (Taraf, 2.5 Alt/Üst, KG, Korner).
 - İhtimal = marjsız iddaa ihtimali + modelin farkının %30'u (kornerde %0). Neden: 10 Aralık - 1 Ocak arası 538 sonuçlu maçta model iddaa'dan
   6+ puan iyimser olduğunda %56 dedi, iddaa %48 dedi, gerçekte %38 tuttu. Bu yüzden model 3+ puan iyimserse seçim listeye GİRMEZ.
 - Oranı açılıştan beri belirgin yükselen (marjsız ihtimali 5+ puan düşen) seçim de girmez.
-- Bu kural aynı günlerde denendi: 173 seçim, %51 tuttu, ortalama oran 1.82, getiri -%11 (±7). iddaa payını yenmez; kâr iddiası yoktur.
+- Sağlam/orta/yüksek bantlar aynı günlerde denendi (1.26'dan başlayan haliyle): 173 seçim, %51 tuttu, ortalama oran 1.82, getiri -%11 (±7). iddaa payını yenmez; kâr iddiası yoktur.
 - Sonuçlanan seçimlere nedeni yazılır (tools/neden.py). Geçmiş günler arşivde kalır.
 Çıktı: af/gunun_listesi.json"""
 import json, datetime as dt, os, collections
@@ -26,10 +26,11 @@ KG = (J('af/karne_gun.json', {}) or {}).get('maclar', [])
 DB = J('af/iddaa_db.json', {}) or {}
 BQ = (J('oran/base.json', {}) or {}).get('bask') or {}
 SURUM = 2
-BANT = [('saglam', 1.26, 1.50), ('orta', 1.50, 1.90), ('yuksek', 1.90, 2.76)]
+BANT = [('isabet', 1.20, 1.35), ('saglam', 1.35, 1.50), ('orta', 1.50, 1.90), ('yuksek', 1.90, 2.76)]
 BANT_MAKS, PAZAR_MAKS, BK_MAKS = 4, 2, 4
+ISABET_MIN = .65   # isabet bandına yalnız tutma tahmini %65+ olanlar girer
 W_MODEL, IYIMSER, KOTUMSER, DUSUS = .30, .03, -.05, -.05
-DEGISIM = [{'gun': '2026-12-26', 'ad': 'Korner eşiği %67 → %72'}, {'gun': '2027-01-01', 'ad': 'Üç oran bandı; modelin iddaa’dan 3+ puan iyimser olduğu seçimler çıkarıldı'}]
+DEGISIM = [{'gun': '2026-12-26', 'ad': 'Korner eşiği %67 → %72'}, {'gun': '2027-01-01', 'ad': 'Dört oran bandı; modelin iddaa’dan 3+ puan iyimser olduğu seçimler çıkarıldı'}]
 # seçim -> (pazar, iddaa_db / nes_hr sırası). Gruplar marj temizliği için birlikte okunur
 AD = ['MS 1', 'MS X', 'MS 2', '2.5 Üst', '2.5 Alt', 'KG Var', 'KG Yok', 'Korner 8.5 Üst', 'Korner 8.5 Alt', 'Korner 9.5 Üst', 'Korner 9.5 Alt', 'Korner 10.5 Üst', 'Korner 10.5 Alt']
 GRUP = [('ms', (0, 1, 2)), ('u25', (3, 4)), ('kg', (5, 6)), ('kor', (7, 8)), ('kor', (9, 10)), ('kor', (11, 12))]
@@ -70,11 +71,11 @@ def adaylar(bas, bit):
         if x and x.get('o') and x.get('pm') and bant(x['o']) and bas <= t < bit:
             C.append(dict(t=t, ev=g['ev'], dep=g['dep'], lig=g.get('lig'), spor='bk', s=x['s'], k='bk', p=x['pm'], o=x['o'], q=x['pm']))
     for c in C: c['b'] = bant(c['o']); c['v'] = c['q'] * c['o']
-    return C
+    return [c for c in C if c['b'] != 'isabet' or c['k'] == 'bk' or c['q'] >= ISABET_MIN]
 
 def kur(bas=None, bit=None):
     bas = bas or now; bit = bit or (nt + dt.timedelta(days=1)).replace(hour=10, minute=30, second=0, microsecond=0)
-    C = sorted(adaylar(iso(bas), iso(bit)), key=lambda c: -c['v'])   # aynı bantta iddaa payından en az kaybettiren üstte
+    C = sorted(adaylar(iso(bas), iso(bit)), key=lambda c: (c['b'] != 'isabet', -(c['q'] if c['b'] == 'isabet' else c['v'])))   # isabet bandı ihtimale, diğerleri iddaa payından en az kaybettirene göre
     L, mac, say = [], set(), collections.Counter()
     for c in C:
         a = (c['ev'], c['dep']); bk = c['k'] == 'bk'

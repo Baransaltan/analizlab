@@ -1,12 +1,13 @@
 """Günün listesi: programın TEK karar listesi.
 - Her gün TR saatiyle 10:30'dan sonraki ilk çalışmada kurulur ve DONDURULUR; gün içindeki güncellemeler listeyi değiştirmez,
-  yalnız durum ekler (simülasyon düştü, oran düştü). Kapsam: donma anından ertesi gün 10:30'a kadar başlayan maçlar.
-- Kurallar (karnede ölçülenler): MS favori ve 2.5 Üst simülasyon %67+, Korner 8.5 Üst simülasyon %72+ (iddaa korner bahsini açtıysa),
-  iddaa oranı zorunlu; karnesi zayıf ligler hariç. Basketbol: iddaa'nın en olası çizgisi (272 NBA maçında %71).
-- Korner eşiği 25 Aralık 2026'da %67'den %72'ye çıktı: iki sezonluk testte %67-72 arası kornerler %68, %72+ olanlar %78 tuttu;
-  liste isabeti 2025-26'da %71,1 -> %74,3, 2026-27'de %71,5 -> %75,4 (iki sezon birlikte +3,5 puan, %95 aralık +0,5..+6,8).
-- Sonuçlanan seçimlere nedeni yazılır (tools/neden.py); 19 Aralık öncesi günler 'gecmis' altında, o sabahki verilerle yeniden kurulmuştur.
-- En fazla 10 seçim, maç başına 1 seçim. Sonuçlar karne dosyalarından işlenir; geçmiş günler arşivde kalır (silinmez).
+  yalnız durum ekler. Kapsam: donma anından ertesi gün 10:30'a kadar başlayan maçlar.
+- SÜRÜM 2 (1 Ocak 2027): eski kural "simülasyon %67+" istediği için yalnız 1.20-1.40 oranlar listeye girebiliyordu. Artık üç oran bandı var:
+  sağlam 1.26-1.50, orta 1.50-1.90, yüksek 1.90-2.75; her bantta en fazla 4 futbol seçimi, pazar başına 2 (Taraf, 2.5 Alt/Üst, KG, Korner).
+- İhtimal = marjsız iddaa ihtimali + modelin farkının %30'u (kornerde %0). Neden: 10 Aralık - 1 Ocak arası 538 sonuçlu maçta model iddaa'dan
+  6+ puan iyimser olduğunda %56 dedi, iddaa %48 dedi, gerçekte %38 tuttu. Bu yüzden model 3+ puan iyimserse seçim listeye GİRMEZ.
+- Oranı açılıştan beri belirgin yükselen (marjsız ihtimali 5+ puan düşen) seçim de girmez.
+- Bu kural aynı günlerde denendi: 173 seçim, %51 tuttu, ortalama oran 1.82, getiri -%11 (±7). iddaa payını yenmez; kâr iddiası yoktur.
+- Sonuçlanan seçimlere nedeni yazılır (tools/neden.py). Geçmiş günler arşivde kalır.
 Çıktı: af/gunun_listesi.json"""
 import json, datetime as dt, os, collections
 try: import neden as ND
@@ -22,102 +23,106 @@ def J(p, d=None):
 G = J('af/gunun_listesi.json', {}) or {}
 S = (J('af/sim.json', {}) or {}).get('maclar', [])
 KG = (J('af/karne_gun.json', {}) or {}).get('maclar', [])
+DB = J('af/iddaa_db.json', {}) or {}
 BQ = (J('oran/base.json', {}) or {}).get('bask') or {}
-GIR, CIK, MAKS, OMIN = .67, .62, 10, 1.20
-GIRK, CIKK = .72, .67   # korner: giriş ve uyarı eşiği
-DEGISIM = [{'gun': '2026-12-26', 'ad': 'Korner eşiği %67 → %72'}]   # karnede gösterilen kural değişiklikleri
+SURUM = 2
+BANT = [('saglam', 1.26, 1.50), ('orta', 1.50, 1.90), ('yuksek', 1.90, 2.76)]
+BANT_MAKS, PAZAR_MAKS, BK_MAKS = 4, 2, 4
+W_MODEL, IYIMSER, KOTUMSER, DUSUS = .30, .03, -.05, -.05
+DEGISIM = [{'gun': '2026-12-26', 'ad': 'Korner eşiği %67 → %72'}, {'gun': '2027-01-01', 'ad': 'Üç oran bandı; modelin iddaa’dan 3+ puan iyimser olduğu seçimler çıkarıldı'}]
+# seçim -> (pazar, iddaa_db / nes_hr sırası). Gruplar marj temizliği için birlikte okunur
+AD = ['MS 1', 'MS X', 'MS 2', '2.5 Üst', '2.5 Alt', 'KG Var', 'KG Yok', 'Korner 8.5 Üst', 'Korner 8.5 Alt', 'Korner 9.5 Üst', 'Korner 9.5 Alt', 'Korner 10.5 Üst', 'Korner 10.5 Alt']
+GRUP = [('ms', (0, 1, 2)), ('u25', (3, 4)), ('kg', (5, 6)), ('kor', (7, 8)), ('kor', (9, 10)), ('kor', (11, 12))]
 
 def t_of(m): return m.get('t') or ((m.get('tarih') or '') + 'T' + (m.get('saat') or '12:00') + 'Z')
-def kural(l, g=''):
-    if g == 'Maç sonucu' and l in ('MS 1', 'MS 2'): return 'ms'
-    return {'2.5 Üst': 'u25', 'Korner 8.5 Üst': 'kor', 'MS 1': 'ms', 'MS 2': 'ms'}.get(l)
+def iddaa(n):
+    """bültendeki oranlar AD sırasıyla"""
+    ms = n.get('ms') or [None] * 3; ua = (n.get('ua') or {}).get('2.5') or [None, None]; kg = n.get('kg') or [None, None]; k = n.get('kor') or {}
+    return list(ms[:3]) + [ua[1], ua[0], kg[0], kg[1]] + [x for b in ('8.5', '9.5', '10.5') for x in ((k.get(b) or [None, None])[1], (k.get(b) or [None, None])[0])]
+def model(m):
+    u = (m.get('ust') or {}).get('2.5'); kg = m.get('kg'); k = (m.get('korner') or {}).get('ust') or {}; z = lambda p: None if p is None else 1 - p
+    return list(m.get('ms') or [None] * 3) + [u, z(u), kg, z(kg)] + [x for b in ('8.5', '9.5', '10.5') for x in (k.get(b), z(k.get(b)))]
+def adil(O, i, G):
+    """iddaa payı çıkarılmış ihtimal"""
+    v = [O[j] if len(O) > j else None for j in G]
+    return None if any(not x for x in v) else (1 / O[i]) / sum(1 / x for x in v)
+def bant(o): return next((b for b, a, z in BANT if a <= o < z), None)
 
-# karne: kural ve lig bazında son 21 gün (sim %65+)
-sinir = (nt - dt.timedelta(days=21)).strftime('%Y-%m-%d')
-KR = collections.defaultdict(list); KL = collections.defaultdict(list); KP = collections.defaultdict(list)
-for m in KG:
-    if (m.get('d') or '') < sinir: continue
-    for b in m.get('b') or []:
-        g, l, p, w = (list(b) + [None] * 4)[:4]
-        k = kural(l, g)
-        if not k or w is None or p is None or p < .65: continue
-        KR[k].append(w); KP[k].append(p); KL[(k, m.get('lig'))].append(w)
-oran_k = lambda L: sum(L) / len(L) if L else None
-zayif = lambda k, lig: len(KL[(k, lig)]) >= 12 and oran_k(KL[(k, lig)]) < .60
-
-_bs = (BQ.get('karne') or {}).get('secim') or {}
-BK_Q = _bs['w'] / _bs['n'] if _bs.get('n', 0) >= 50 else .65   # basketbol kuralının CANLI tutma oranı (test değil)
 def adaylar(bas, bit):
     C = []
     for m in S:
         t = t_of(m); n = m.get('nes') or {}
         if not (bas <= t < bit) or not n or not m.get('piy'): continue
-        base = dict(t=t, ev=m['ev'], dep=m['dep'], lig=m.get('lig'), spor='fb')
-        ms = m.get('ms') or [0, 0, 0]; i = 0 if ms[0] >= ms[2] else 2; li = m.get('l_ist')
-        uy = not li or (li[0] > li[1] if i == 0 else li[1] > li[0])
-        if ms[i] >= GIR and uy and n.get('ms') and n['ms'][i]: C.append(dict(base, s='MS 1' if i == 0 else 'MS 2', k='ms', p=ms[i], o=n['ms'][i]))
-        u = (m.get('ust') or {}).get('2.5'); ua = (n.get('ua') or {}).get('2.5')
-        if u is not None and u >= GIR and ua and ua[1]: C.append(dict(base, s='2.5 Üst', k='u25', p=u, o=ua[1]))
-        ko = ((m.get('korner') or {}).get('ust') or {}).get('8.5'); nk = (n.get('kor') or {}).get('8.5')
-        if ko is not None and ko >= GIRK and nk and nk[1]: C.append(dict(base, s='Korner 8.5 Üst', k='kor', p=ko, o=nk[1]))
-    C = [c for c in C if c['o'] >= OMIN and not zayif(c['k'], c['lig'])]
+        O, P, H = iddaa(n), model(m), m.get('nes_hr') or []
+        for k, G in GRUP:
+            for i in G:
+                if AD[i] == 'MS X' or P[i] is None: continue
+                f = adil(O, i, G)
+                if f is None or not bant(O[i]): continue
+                d = P[i] - f
+                if not KOTUMSER <= d <= IYIMSER or (k == 'kor' and d < -IYIMSER): continue
+                f0 = adil(H[0][1:], i, G) if H else None
+                if f0 is not None and f - f0 <= DUSUS: continue
+                q = f + (0 if k == 'kor' else W_MODEL) * d
+                C.append(dict(t=t, ev=m['ev'], dep=m['dep'], lig=m.get('lig'), spor='fb', s=AD[i], k=k, p=q, o=O[i], q=q, sim=P[i], adil=f, id=n.get('id')))
     for g in BQ.get('games') or []:
         x = g.get('secim'); t = (g.get('t') or '')[:16] + 'Z'
-        if x and x.get('o') and x['o'] >= OMIN and bas <= t < bit:
-            C.append(dict(t=t, ev=g['ev'], dep=g['dep'], lig=g.get('lig'), spor='bk', s=x['s'], k='bk', p=x.get('pm'), o=x['o']))
-    for c in C:  # karneyle düzeltilmiş ihtimal: kuralın gerçek tutma oranı / ortalama tahmini
-        if c['k'] == 'bk': c['q'] = BK_Q
-        else:
-            r = (oran_k(KR[c['k']]) / oran_k(KP[c['k']])) if len(KR[c['k']]) >= 30 else 1
-            c['q'] = min(.95, c['p'] * min(1.05, max(.85, r)))
-        c['v'] = c['q'] * c['o']   # 1'in altında: iddaa payı; en az kaybettiren en üstte
+        if x and x.get('o') and x.get('pm') and bant(x['o']) and bas <= t < bit:
+            C.append(dict(t=t, ev=g['ev'], dep=g['dep'], lig=g.get('lig'), spor='bk', s=x['s'], k='bk', p=x['pm'], o=x['o'], q=x['pm']))
+    for c in C: c['b'] = bant(c['o']); c['v'] = c['q'] * c['o']
     return C
 
 def kur(bas=None, bit=None):
     bas = bas or now; bit = bit or (nt + dt.timedelta(days=1)).replace(hour=10, minute=30, second=0, microsecond=0)
-    C = adaylar(iso(bas), iso(bit))
-    C.sort(key=lambda c: -c['v'])  # karne-düzeltilmiş ihtimal x oran: en az kaybettiren en üstte
-    L, mac = [], set(); nf = nb = 0
-    for c in C:   # futbol en fazla 10, basketbol ayrıca en fazla 4
+    C = sorted(adaylar(iso(bas), iso(bit)), key=lambda c: -c['v'])   # aynı bantta iddaa payından en az kaybettiren üstte
+    L, mac, say = [], set(), collections.Counter()
+    for c in C:
         a = (c['ev'], c['dep']); bk = c['k'] == 'bk'
-        if a in mac or (bk and nb >= 4) or (not bk and nf >= MAKS): continue
-        mac.add(a); L.append({k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()})
-        nb += bk; nf += not bk
+        if a in mac or (say['bk'] >= BK_MAKS if bk else say[c['b']] >= BANT_MAKS or say[(c['b'], c['k'])] >= PAZAR_MAKS): continue
+        mac.add(a); say['bk' if bk else c['b']] += 1; say[(c['b'], c['k'])] += 1
+        L.append({k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()})
     for c in L: c.update(o0=c['o'], p0=c['p'])
     L.sort(key=lambda c: c['t'])
-    return dict(gun=nt.strftime('%Y-%m-%d'), dondu=iso(now), bit=iso(bit), liste=L)
+    return dict(gun=nt.strftime('%Y-%m-%d'), surum=SURUM, dondu=iso(now), bit=iso(bit), liste=L)
 
+def tuttu(s, H, A, kor):
+    T = H + A
+    d = {'MS 1': H > A, 'MS X': H == A, 'MS 2': H < A, '2.5 Üst': T > 2.5, '2.5 Alt': T < 2.5, 'KG Var': H > 0 and A > 0, 'KG Yok': H == 0 or A == 0}
+    if s in d: return int(d[s])
+    if s.startswith('Korner ') and kor not in (None, '', 'None'):
+        _, cz, y = s.split(); return int((float(kor) > float(cz)) == (y == 'Üst'))
+    return None
 def sonuc(c):
     if c['spor'] == 'bk':
         for x in (BQ.get('karne') or {}).get('secim_son') or []:
             if x.get('ev') == c['ev'] and x.get('dep') == c['dep'] and x.get('s') == c['s'] and x.get('ok') is not None:
                 return x['ok'], '%d-%d' % tuple(x['fin']) if x.get('fin') else None
         return None, None
-    for m in KG:
-        if m.get('ev') == c['ev'] and m.get('dep') == c['dep']:
-            for b in m.get('b') or []:
-                if len(b) >= 4 and b[1] == c['s'] and b[3] is not None: return b[3], m.get('skor')
-            if c['s'] == 'Korner 8.5 Üst' and m.get('kor') not in (None, '', 'None'):
-                return int(int(m['kor']) > 8.5), m.get('skor')
+    K = [m for m in KG if m.get('ev') == c['ev'] and m.get('dep') == c['dep'] and m.get('d', '')[:10] >= c['t'][:10]]
+    r = (DB.get(str(c.get('id'))) or {}).get('sonuc')
+    for m in K + ([r] if r else []):
+        if not m.get('skor'): continue
+        H, A = map(int, m['skor'].split('-')); w = tuttu(c['s'], H, A, m.get('kor'))
+        if w is not None: return w, m['skor']
     return None, None
 
 def durum(c):
     """dondurulmuş seçimin şu anki hali: yalnız bilgi, seçim listeden çıkmaz"""
-    if c['t'] <= iso(now) or c['spor'] == 'bk': return
+    if c['t'] <= iso(now) or c['spor'] == 'bk' or c['s'] not in AD: return
+    i = AD.index(c['s']); G_ = next(g for _, g in GRUP if i in g)
     for m in S:
         if m['ev'] == c['ev'] and m['dep'] == c['dep']:
-            n = m.get('nes') or {}
-            if c['k'] == 'ms': i = 0 if c['s'] == 'MS 1' else 2; p = m['ms'][i]; o = (n.get('ms') or [None] * 3)[i]
-            elif c['k'] == 'u25': p = (m.get('ust') or {}).get('2.5'); o = ((n.get('ua') or {}).get('2.5') or [None, None])[1]
-            else: p = ((m.get('korner') or {}).get('ust') or {}).get('8.5'); o = ((n.get('kor') or {}).get('8.5') or [None, None])[1]
+            O, p = iddaa(m.get('nes') or {}), model(m)[i]; o = O[i]; f = adil(O, i, G_)
             c['p_simdi'] = round(p, 3) if p is not None else None; c['o_simdi'] = o
             u = []
-            if p is not None and p < (CIKK if c['k'] == 'kor' else CIK): u.append('simülasyon %' + str(round(p * 100)) + "'e düştü")
-            if o and c.get('o0') and o <= c['o0'] * .92: u.append('oran %.2f → %.2f düştü' % (c['o0'], o))
-            if o is None and c['k'] == 'kor': u.append("iddaa korner bahsini kapattı")
+            if f is not None and p is not None and p - f > IYIMSER + .02: u.append('model iddaa’dan fazla iyimser kaldı')
+            if o and c.get('o0') and abs(o / c['o0'] - 1) >= .08: u.append('oran %.2f → %.2f %s' % (c['o0'], o, 'düştü' if o < c['o0'] else 'yükseldi'))
+            if o is None: u.append('iddaa bu bahsi kapattı')
             c['uyari'] = '; '.join(u) or None
             return
 
+# kural sürümü değiştiyse ve bugünün listesi boşsa yeniden kurulur; dolu liste asla değiştirilmez
+if G.get('gun') == nt.strftime('%Y-%m-%d') and not G.get('liste') and G.get('surum') != SURUM: G.pop('gun')
 if not G.get('gun') or (G['gun'] != nt.strftime('%Y-%m-%d') and nt.strftime('%H:%M') >= '10:30'):
     A = G.get('arsiv') or {}
     if G.get('gun'): A[G['gun']] = G.get('liste') or []

@@ -60,12 +60,37 @@ def beklenti(c):
         if m.get('ev') == c['ev'] and m.get('dep') == c['dep'] and yakin(m['tarih'], c['t']): return m
 def hareket(c):
     """seçim listeye girdikten sonra iddaa oranı nereye gitti (kapanış)"""
-    i = {'MS 1': 1, 'MS 2': 3, '2.5 Üst': 4, 'Korner 8.5 Üst': 8}.get(c['s'])
+    i = {'MS 1': 1, 'MS 2': 3, '2.5 Üst': 4, '2.5 Alt': 5, 'KG Var': 6, 'KG Yok': 7, 'Korner 8.5 Üst': 8, 'Korner 8.5 Alt': 9, 'Korner 9.5 Üst': 10, 'Korner 9.5 Alt': 11, 'Korner 10.5 Üst': 12, 'Korner 10.5 Alt': 13}.get(c['s'])
     if not i: return None
     for v in (J('af/iddaa_db.json', {}) or {}).values():
         ad = v.get('sim_ad')
         if ad and ad[0] == c['ev'] and ad[1] == c['dep'] and yakin(v['t'], c['t']):
             ka = v.get('ka') or []; return ka[i] if len(ka) > i else None
+
+def genel(c, m, h, b, g, ss, so, xg, tam):
+    """KG, 2.5 Alt ve diğer korner çizgileri: destek = maç verisi seçimin yönünü destekledi mi (True / False / None = ortada)"""
+    w, s = c['w'], c['s']; D = []; top = int(g[0] + g[1]); l = (b or {}).get('l')
+    if c['k'] == 'kor':
+        kor = sum(m['c']) if m and None not in m['c'] else (h or {}).get('kor')
+        if kor is None: return None
+        _, cz, y = s.split(); ust = y == 'Üst'; f = (kor - float(cz)) * (1 if ust else -1); e = sum(((b or {}).get('korner') or {}).get('e') or [0])
+        D.append(['Korner', round(e, 1) if e else None, int(kor)]); t = f'{int(kor)} korner çıktı, çizgi {cz}.'.replace('.5', ',5'); ne = None; iyi = None
+        if ss is not None: D.append(['Şut', None, int(ss)]); ne = f'{int(ss)} şut'; iyi = ust if ss >= 26 else (not ust) if ss < 22 else None
+    elif c['k'] == 'kg':
+        var = s == 'KG Var'; f = (min(g) - .5) * (1 if var else -1); D.append(['Skor', None, f'{int(g[0])}–{int(g[1])}'])
+        sus = [a for a, x in zip((c['ev'], c['dep']), g) if x == 0]; t = 'İki takım da gol attı.' if not sus else ' ve '.join(sus) + ' gol atamadı.'; ne = None; iyi = None
+        z = min(xg) if xg else None
+        if z is not None: D.append(['Zayıf taraf xG', None, round(z, 1)]); ne = f'zayıf tarafın xG değeri {tr(z)}'; iyi = var if z >= 1.1 else (not var) if z <= .6 else None
+        elif m and None not in m['st']: z = min(m['st']); D.append(['Zayıf taraf isabetli şut', None, int(z)]); ne = f'zayıf taraf {int(z)} isabetli şut'; iyi = var if z >= 4 else (not var) if z <= 2 else None
+    else:
+        f = 2.5 - top; D.append(['Gol', round(sum(l), 1) if l else None, top]); t = f'{top} gol oldu' + (f', beklenti {tr(sum(l))} idi.' if l else '.'); ne = None; iyi = None
+        if xg: T = sum(xg); D.append(['xG', None, round(T, 1)]); ne = f'toplam xG {tr(T)}'; iyi = True if T <= 1.9 else False if T >= 3.1 else None
+        elif so is not None: D.append(['İsabetli şut', None, int(so)]); ne = f'{int(so)} isabetli şut'; iyi = True if so <= 6 else False if so >= 10 else None
+    if ne is None: return dict(e=('hak' if w else 'orta'), m=t + ' Şut verisi gelince neden kesinleşecek.', f=f, d=D, tam=0)
+    et = ('sans' if iyi is False else 'hak') if w else ('sanssiz' if iyi else 'okuma' if iyi is False else 'orta')
+    t += {'hak': f' Maçın verisi de seçime aykırı değildi ({ne}).', 'sans': f' Maçın verisi seçimi desteklemiyordu ({ne}).', 'sanssiz': f' Maçın verisi seçimi destekliyordu ({ne}), sonuç gelmedi.',
+          'okuma': f' Maç beklenenden farklı oynandı ({ne}).', 'orta': f' İki tarafa da dönebilirdi ({ne}).'}[et]
+    return dict(e=et, m=t, f=f, d=D, tam=tam)
 
 def futbol(c):
     m = istat(c); h = hizli(c) if not m else None; b = beklenti(c); w = c['w']; tam = 1 if m else 0
@@ -74,6 +99,7 @@ def futbol(c):
     D = []; top = g[0] + g[1]
     ss = sum(m['s']) if m and None not in m['s'] else None; so = sum(m['st']) if m and None not in m['st'] else None
     xg = m['x'] if m and None not in m['x'] else None
+    if c['k'] == 'kg' or c['s'] == '2.5 Alt' or (c['k'] == 'kor' and c['s'] != 'Korner 8.5 Üst'): return genel(c, m, h, b, g, ss, so, xg, tam)
     if c['k'] == 'kor':
         kor = sum(m['c']) if m and None not in m['c'] else (h or {}).get('kor')
         if kor is None: return None

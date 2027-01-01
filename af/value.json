@@ -1,5 +1,5 @@
 {
-"t": "2027-01-01T22:08Z",
+"t": "2027-01-01T22:21Z",
 "korner": [
 {
 "t": "2027-01-02T15:00Z",
@@ -12,8 +12,8 @@
 "o_ust": 1.18,
 "o_alt": 2.81,
 "p_iddaa": 0.704,
-"deger_ust": 0.924,
-"deger_alt": 0.609
+"deger_ust": 0.925,
+"deger_alt": 0.607
 },
 {
 "t": "2027-01-02T17:00Z",
@@ -54,8 +54,8 @@
 "o_ust": 1.27,
 "o_alt": 2.37,
 "p_iddaa": 0.651,
-"deger_ust": 0.914,
-"deger_alt": 0.665
+"deger_ust": 0.915,
+"deger_alt": 0.663
 },
 {
 "t": "2027-01-02T13:00Z",
@@ -77,13 +77,13 @@
 "dep": "Newcastle",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.707,
+"p": 0.708,
 "e": 10.4,
 "o_ust": 1.22,
 "o_alt": 2.6,
 "p_iddaa": 0.681,
 "deger_ust": 0.863,
-"deger_alt": 0.761
+"deger_alt": 0.76
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -111,7 +111,7 @@
 "o_alt": 2.47,
 "p_iddaa": 0.664,
 "deger_ust": 0.877,
-"deger_alt": 0.738
+"deger_alt": 0.737
 },
 {
 "t": "2027-01-02T20:30Z",
@@ -133,13 +133,13 @@
 "dep": "Man United",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.696,
+"p": 0.697,
 "e": 10.5,
 "o_ust": 1.32,
 "o_alt": 2.23,
 "p_iddaa": 0.628,
 "deger_ust": 0.919,
-"deger_alt": 0.678
+"deger_alt": 0.677
 },
 {
 "t": "2027-01-02T17:30Z",
@@ -180,8 +180,8 @@
 "o_ust": 1.39,
 "o_alt": 2.08,
 "p_iddaa": 0.599,
-"deger_ust": 0.938,
-"deger_alt": 0.677
+"deger_ust": 0.939,
+"deger_alt": 0.675
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -198,20 +198,6 @@
 "deger_alt": 0.839
 },
 {
-"t": "2027-01-02T15:00Z",
-"ev": "Nott'm Forest",
-"dep": "Fulham",
-"lig": "İngiltere Premier Lig",
-"barem": "8.5",
-"p": 0.662,
-"e": 10.0,
-"o_ust": 1.48,
-"o_alt": 1.89,
-"p_iddaa": 0.561,
-"deger_ust": 0.979,
-"deger_alt": 0.639
-},
-{
 "t": "2027-01-02T20:00Z",
 "ev": "Monaco",
 "dep": "Nice",
@@ -224,6 +210,20 @@
 "p_iddaa": 0.586,
 "deger_ust": 0.939,
 "deger_alt": 0.68
+},
+{
+"t": "2027-01-02T15:00Z",
+"ev": "Nott'm Forest",
+"dep": "Fulham",
+"lig": "İngiltere Premier Lig",
+"barem": "8.5",
+"p": 0.66,
+"e": 10.0,
+"o_ust": 1.48,
+"o_alt": 1.89,
+"p_iddaa": 0.561,
+"deger_ust": 0.977,
+"deger_alt": 0.642
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -464,6 +464,20 @@
 "deger_alt": 0.839
 },
 {
+"t": "2027-01-02T15:15Z",
+"ev": "Girona",
+"dep": "Sabadell",
+"lig": "İspanya La Liga 2",
+"barem": "8.5",
+"p": 0.595,
+"e": 9.3,
+"o_ust": 1.58,
+"o_alt": 1.76,
+"p_iddaa": 0.527,
+"deger_ust": 0.941,
+"deger_alt": 0.712
+},
+{
 "t": "2027-01-02T12:30Z",
 "ev": "Brighton",
 "dep": "Man United",
@@ -489,21 +503,7 @@
 "o_alt": 1.88,
 "p_iddaa": 0.558,
 "deger_ust": 0.886,
-"deger_alt": 0.763
-},
-{
-"t": "2027-01-02T15:15Z",
-"ev": "Girona",
-"dep": "Sabadell",
-"lig": "İspanya La Liga 2",
-"barem": "8.5",
-"p": 0.594,
-"e": 9.3,
-"o_ust": 1.58,
-"o_alt": 1.76,
-"p_iddaa": 0.527,
-"deger_ust": 0.939,
-"deger_alt": 0.714
+"deger_alt": 0.762
 },
 {
 "t": "2027-01-02T17:00Z",
@@ -525,13 +525,13 @@
 "dep": "Coventry",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.582,
+"p": 0.583,
 "e": 11.6,
 "o_ust": 1.66,
 "o_alt": 1.65,
 "p_iddaa": 0.498,
-"deger_ust": 0.966,
-"deger_alt": 0.69
+"deger_ust": 0.967,
+"deger_alt": 0.689
 },
 {
 "t": "2027-01-02T17:30Z",
@@ -544,8 +544,8 @@
 "o_ust": 1.53,
 "o_alt": 1.81,
 "p_iddaa": 0.542,
-"deger_ust": 0.89,
-"deger_alt": 0.757
+"deger_ust": 0.891,
+"deger_alt": 0.756
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -567,13 +567,13 @@
 "dep": "Newcastle",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.579,
+"p": 0.58,
 "e": 10.4,
 "o_ust": 1.45,
 "o_alt": 1.96,
 "p_iddaa": 0.575,
 "deger_ust": 0.84,
-"deger_alt": 0.825
+"deger_alt": 0.824
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -657,7 +657,7 @@
 "o_alt": 1.77,
 "p_iddaa": 0.53,
 "deger_ust": 0.873,
-"deger_alt": 0.785
+"deger_alt": 0.786
 },
 {
 "t": "2027-01-02T11:30Z",
@@ -754,8 +754,22 @@
 "o_ust": 1.86,
 "o_alt": 1.5,
 "p_iddaa": 0.446,
-"deger_ust": 0.979,
-"deger_alt": 0.711
+"deger_ust": 0.978,
+"deger_alt": 0.712
+},
+{
+"t": "2027-01-03T13:00Z",
+"ev": "Villarreal",
+"dep": "Sevilla",
+"lig": "İspanya La Liga",
+"barem": "9.5",
+"p": 0.524,
+"e": 9.9,
+"o_ust": 1.62,
+"o_alt": 1.7,
+"p_iddaa": 0.512,
+"deger_ust": 0.849,
+"deger_alt": 0.809
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -866,8 +880,8 @@
 "o_ust": 1.9,
 "o_alt": 1.47,
 "p_iddaa": 0.436,
-"deger_ust": 0.927,
-"deger_alt": 0.753
+"deger_ust": 0.928,
+"deger_alt": 0.752
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -950,8 +964,8 @@
 "o_ust": 2.01,
 "o_alt": 1.41,
 "p_iddaa": 0.412,
-"deger_ust": 0.934,
-"deger_alt": 0.755
+"deger_ust": 0.935,
+"deger_alt": 0.754
 },
 {
 "t": "2027-01-02T19:45Z",
@@ -964,8 +978,8 @@
 "o_ust": 1.98,
 "o_alt": 1.43,
 "p_iddaa": 0.419,
-"deger_ust": 0.919,
-"deger_alt": 0.766
+"deger_ust": 0.918,
+"deger_alt": 0.767
 },
 {
 "t": "2027-01-02T15:15Z",
@@ -1077,7 +1091,7 @@
 "o_alt": 1.57,
 "p_iddaa": 0.471,
 "deger_ust": 0.781,
-"deger_alt": 0.874
+"deger_alt": 0.873
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -1312,10 +1326,24 @@
 "p": 0.359,
 "e": 9.5,
 "o_ust": 2.0,
-"o_alt": 1.43,
-"p_iddaa": 0.417,
+"o_alt": 1.42,
+"p_iddaa": 0.415,
 "deger_ust": 0.718,
-"deger_alt": 0.917
+"deger_alt": 0.91
+},
+{
+"t": "2027-01-03T14:00Z",
+"ev": "Le Mans",
+"dep": "Lyon",
+"lig": "Fransa Ligue 1",
+"barem": "10.5",
+"p": 0.353,
+"e": 9.5,
+"o_ust": 2.26,
+"o_alt": 1.31,
+"p_iddaa": 0.367,
+"deger_ust": 0.797,
+"deger_alt": 0.848
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -1786,24 +1814,24 @@
 "ev": "Arsenal",
 "dep": "Ipswich",
 "lig": "İngiltere Premier Lig",
-"o": 2.04,
-"p_piyasa": 0.419
+"o": 2.03,
+"p_piyasa": 0.42
 },
 {
 "t": "2027-01-02T15:00Z",
 "ev": "Liverpool",
 "dep": "Coventry",
 "lig": "İngiltere Premier Lig",
-"o": 1.61,
-"p_piyasa": 0.531
+"o": 1.6,
+"p_piyasa": 0.534
 },
 {
 "t": "2027-01-02T15:00Z",
 "ev": "Nott'm Forest",
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
-"o": 1.71,
-"p_piyasa": 0.501
+"o": 1.69,
+"p_piyasa": 0.506
 },
 {
 "t": "2027-01-02T15:00Z",

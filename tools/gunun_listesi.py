@@ -137,6 +137,14 @@ for gun, L in (G.get('arsiv') or {}).items():
         if c.get('w') is None:
             w, sk = sonuc(c)
             if w is not None: c['w'] = w; c['skor'] = sk
+# basketbol seçimlerine iddaa maç kimliği (maçı iddaa.com'da açan düğme için): aynı saat ve iki takım adı da eşleşmeli
+def bk_kimlik(L):
+    tk = lambda s: {w for w in ''.join(x if x.isalnum() else ' ' for x in s.lower()).split() if len(w) > 2 and w not in ('basket', 'basketball', 'los', 'new', 'san')}
+    for c in L or []:
+        if c.get('spor') != 'bk' or c.get('id'): continue
+        X = [m for m in (J('af/basket_iddaa.json', {}) or {}).get('maclar', []) if m['t'] == c['t'] and tk(m['ev']) & tk(c['ev']) and tk(m['dep']) & tk(c['dep'])]
+        if len(X) == 1: c['id'] = X[0]['id']
+bk_kimlik(G.get('liste'))
 # neden tuttu / tutmadı (yalnız sonuçlananlar; hata olursa liste etkilenmez)
 if ND:
     for L in [G.get('liste') or []] + list((G.get('arsiv') or {}).values()) + list((G.get('gecmis') or {}).values()):
@@ -145,7 +153,7 @@ G['degisim'] = DEGISIM
 # yarının ön listesi: bugünkü listenin bittiği andan 24 saat; her güncellemede yeniden kurulur, yarın 10:30'da dondurulur
 try:
     yb = dt.datetime.fromisoformat(G['bit'].replace('Z', '+00:00'))
-    G['yarin'] = kur(yb, yb + dt.timedelta(days=1))['liste']
+    G['yarin'] = kur(yb, yb + dt.timedelta(days=1))['liste']; bk_kimlik(G['yarin'])
 except Exception as e: print('yarın ön listesi kurulamadı', e)
 G['guncel'] = iso(now)
 json.dump(G, open(P, 'w'), ensure_ascii=False, indent=0)

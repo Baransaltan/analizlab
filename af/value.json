@@ -1,5 +1,5 @@
 {
-"t": "2027-01-01T06:52Z",
+"t": "2027-01-01T07:39Z",
 "korner": [
 {
 "t": "2027-01-01T15:00Z",
@@ -203,13 +203,27 @@
 "dep": "Osasuna",
 "lig": "İspanya La Liga",
 "barem": "8.5",
-"p": 0.69,
+"p": 0.691,
 "e": 10.4,
 "o_ust": 1.2,
 "o_alt": 2.66,
 "p_iddaa": 0.689,
-"deger_ust": 0.828,
-"deger_alt": 0.824
+"deger_ust": 0.829,
+"deger_alt": 0.823
+},
+{
+"t": "2027-01-01T15:00Z",
+"ev": "Watford",
+"dep": "QPR",
+"lig": "İngiltere Championship",
+"barem": "8.5",
+"p": 0.684,
+"e": 10.2,
+"o_ust": 1.26,
+"o_alt": 2.41,
+"p_iddaa": 0.657,
+"deger_ust": 0.862,
+"deger_alt": 0.762
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -224,20 +238,6 @@
 "p_iddaa": 0.637,
 "deger_ust": 0.886,
 "deger_alt": 0.725
-},
-{
-"t": "2027-01-01T15:00Z",
-"ev": "Watford",
-"dep": "QPR",
-"lig": "İngiltere Championship",
-"barem": "8.5",
-"p": 0.681,
-"e": 10.2,
-"o_ust": 1.26,
-"o_alt": 2.41,
-"p_iddaa": 0.657,
-"deger_ust": 0.858,
-"deger_alt": 0.768
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -329,27 +329,13 @@
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.661,
+"p": 0.66,
 "e": 10.0,
 "o_ust": 1.48,
 "o_alt": 1.89,
 "p_iddaa": 0.561,
-"deger_ust": 0.978,
-"deger_alt": 0.641
-},
-{
-"t": "2027-01-01T17:30Z",
-"ev": "Burnley",
-"dep": "Sheffield United",
-"lig": "İngiltere Championship",
-"barem": "8.5",
-"p": 0.66,
-"e": 9.9,
-"o_ust": 1.33,
-"o_alt": 2.2,
-"p_iddaa": 0.623,
-"deger_ust": 0.878,
-"deger_alt": 0.747
+"deger_ust": 0.977,
+"deger_alt": 0.642
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -364,6 +350,20 @@
 "p_iddaa": 0.616,
 "deger_ust": 0.88,
 "deger_alt": 0.738
+},
+{
+"t": "2027-01-01T17:30Z",
+"ev": "Burnley",
+"dep": "Sheffield United",
+"lig": "İngiltere Championship",
+"barem": "8.5",
+"p": 0.655,
+"e": 9.9,
+"o_ust": 1.26,
+"o_alt": 2.41,
+"p_iddaa": 0.657,
+"deger_ust": 0.825,
+"deger_alt": 0.832
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -399,7 +399,7 @@
 "dep": "Rennes",
 "lig": "Fransa Ligue 1",
 "barem": "8.5",
-"p": 0.649,
+"p": 0.65,
 "e": 9.9,
 "o_ust": 1.39,
 "o_alt": 2.08,
@@ -698,7 +698,7 @@
 "o_ust": 1.42,
 "o_alt": 2.0,
 "p_iddaa": 0.585,
-"deger_ust": 0.816,
+"deger_ust": 0.817,
 "deger_alt": 0.85
 },
 {
@@ -726,7 +726,7 @@
 "o_ust": 1.65,
 "o_alt": 1.68,
 "p_iddaa": 0.505,
-"deger_ust": 0.939,
+"deger_ust": 0.938,
 "deger_alt": 0.724
 },
 {
@@ -735,13 +735,13 @@
 "dep": "QPR",
 "lig": "İngiltere Championship",
 "barem": "9.5",
-"p": 0.562,
+"p": 0.566,
 "e": 10.2,
 "o_ust": 1.5,
 "o_alt": 1.85,
 "p_iddaa": 0.552,
-"deger_ust": 0.843,
-"deger_alt": 0.811
+"deger_ust": 0.849,
+"deger_alt": 0.803
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -794,10 +794,10 @@
 "p": 0.555,
 "e": 10.3,
 "o_ust": 1.45,
-"o_alt": 1.95,
-"p_iddaa": 0.574,
+"o_alt": 1.96,
+"p_iddaa": 0.575,
 "deger_ust": 0.804,
-"deger_alt": 0.869
+"deger_alt": 0.873
 },
 {
 "t": "2027-01-02T11:30Z",
@@ -826,20 +826,6 @@
 "p_iddaa": 0.508,
 "deger_ust": 0.906,
 "deger_alt": 0.757
-},
-{
-"t": "2027-01-01T17:30Z",
-"ev": "Burnley",
-"dep": "Sheffield United",
-"lig": "İngiltere Championship",
-"barem": "9.5",
-"p": 0.539,
-"e": 9.9,
-"o_ust": 1.62,
-"o_alt": 1.7,
-"p_iddaa": 0.512,
-"deger_ust": 0.873,
-"deger_alt": 0.784
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -884,6 +870,34 @@
 "deger_alt": 0.739
 },
 {
+"t": "2027-01-01T17:30Z",
+"ev": "Burnley",
+"dep": "Sheffield United",
+"lig": "İngiltere Championship",
+"barem": "9.5",
+"p": 0.531,
+"e": 9.9,
+"o_ust": 1.62,
+"o_alt": 1.7,
+"p_iddaa": 0.512,
+"deger_ust": 0.861,
+"deger_alt": 0.796
+},
+{
+"t": "2027-01-02T13:00Z",
+"ev": "Eibar",
+"dep": "Sociedad B",
+"lig": "İspanya La Liga 2",
+"barem": "9.5",
+"p": 0.529,
+"e": 9.9,
+"o_ust": 1.57,
+"o_alt": 1.76,
+"p_iddaa": 0.529,
+"deger_ust": 0.83,
+"deger_alt": 0.83
+},
+{
 "t": "2027-01-02T20:00Z",
 "ev": "Troyes",
 "dep": "Rennes",
@@ -895,21 +909,7 @@
 "o_alt": 1.63,
 "p_iddaa": 0.491,
 "deger_ust": 0.894,
-"deger_alt": 0.768
-},
-{
-"t": "2027-01-02T13:00Z",
-"ev": "Eibar",
-"dep": "Sociedad B",
-"lig": "İspanya La Liga 2",
-"barem": "9.5",
-"p": 0.528,
-"e": 9.9,
-"o_ust": 1.57,
-"o_alt": 1.76,
-"p_iddaa": 0.529,
-"deger_ust": 0.83,
-"deger_alt": 0.83
+"deger_alt": 0.767
 },
 {
 "t": "2027-01-02T15:00Z",
@@ -922,7 +922,7 @@
 "o_ust": 1.86,
 "o_alt": 1.5,
 "p_iddaa": 0.446,
-"deger_ust": 0.979,
+"deger_ust": 0.978,
 "deger_alt": 0.711
 },
 {
@@ -1099,13 +1099,13 @@
 "dep": "Osasuna",
 "lig": "İspanya La Liga",
 "barem": "10.5",
-"p": 0.481,
+"p": 0.482,
 "e": 10.4,
 "o_ust": 1.73,
 "o_alt": 1.59,
 "p_iddaa": 0.479,
-"deger_ust": 0.832,
-"deger_alt": 0.825
+"deger_ust": 0.833,
+"deger_alt": 0.824
 },
 {
 "t": "2027-01-02T15:00Z",
@@ -1277,6 +1277,20 @@
 },
 {
 "t": "2027-01-01T15:00Z",
+"ev": "Watford",
+"dep": "QPR",
+"lig": "İngiltere Championship",
+"barem": "10.5",
+"p": 0.447,
+"e": 10.2,
+"o_ust": 1.88,
+"o_alt": 1.5,
+"p_iddaa": 0.444,
+"deger_ust": 0.841,
+"deger_alt": 0.829
+},
+{
+"t": "2027-01-01T15:00Z",
 "ev": "Norwich",
 "dep": "Lincoln",
 "lig": "İngiltere Championship",
@@ -1288,20 +1302,6 @@
 "p_iddaa": 0.422,
 "deger_ust": 0.875,
 "deger_alt": 0.801
-},
-{
-"t": "2027-01-01T15:00Z",
-"ev": "Watford",
-"dep": "QPR",
-"lig": "İngiltere Championship",
-"barem": "10.5",
-"p": 0.444,
-"e": 10.2,
-"o_ust": 1.88,
-"o_alt": 1.5,
-"p_iddaa": 0.444,
-"deger_ust": 0.834,
-"deger_alt": 0.834
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -1346,20 +1346,6 @@
 "deger_alt": 0.776
 },
 {
-"t": "2027-01-01T17:30Z",
-"ev": "Burnley",
-"dep": "Sheffield United",
-"lig": "İngiltere Championship",
-"barem": "10.5",
-"p": 0.415,
-"e": 9.9,
-"o_ust": 2.04,
-"o_alt": 1.4,
-"p_iddaa": 0.407,
-"deger_ust": 0.848,
-"deger_alt": 0.818
-},
-{
 "t": "2027-01-02T20:00Z",
 "ev": "Toulouse",
 "dep": "Angers",
@@ -1386,6 +1372,20 @@
 "p_iddaa": 0.424,
 "deger_ust": 0.804,
 "deger_alt": 0.849
+},
+{
+"t": "2027-01-01T17:30Z",
+"ev": "Burnley",
+"dep": "Sheffield United",
+"lig": "İngiltere Championship",
+"barem": "10.5",
+"p": 0.409,
+"e": 9.9,
+"o_ust": 1.88,
+"o_alt": 1.5,
+"p_iddaa": 0.444,
+"deger_ust": 0.769,
+"deger_alt": 0.886
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -1477,12 +1477,12 @@
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.399,
+"p": 0.398,
 "e": 10.0,
 "o_ust": 2.4,
 "o_alt": 1.26,
 "p_iddaa": 0.344,
-"deger_ust": 0.957,
+"deger_ust": 0.956,
 "deger_alt": 0.758
 },
 {
@@ -1798,37 +1798,20 @@
 ]
 },
 {
-"t": "2027-01-01T15:00Z",
-"ev": "Watford",
-"dep": "QPR",
-"lig": "İngiltere Championship",
-"o": 1.61,
-"p_model": 0.5353,
-"p_piyasa": 0.5306,
-"edge": 0.0047,
-"ev_": -0.1382,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.531 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.535; piyasadan fark +0.005. Beklenen gol 2.80, son10 Üst oranı 0.50, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -13.8% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
 "t": "2027-01-02T18:00Z",
 "ev": "Dunkerque",
 "dep": "Boulogne",
 "lig": "Fransa Ligue 2",
-"o": 1.7,
-"p_model": 0.5073,
-"p_piyasa": 0.5029,
-"edge": 0.0043,
-"ev_": -0.1377,
+"o": 1.67,
+"p_model": 0.5177,
+"p_piyasa": 0.5117,
+"edge": 0.0061,
+"ev_": -0.1354,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.503 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.507; piyasadan fark +0.004. Beklenen gol 3.05, son10 Üst oranı 0.55, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -13.8% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.512 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.518; piyasadan fark +0.006. Beklenen gol 3.05, son10 Üst oranı 0.55, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -13.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -2053,23 +2036,6 @@
 ]
 },
 {
-"t": "2027-01-01T17:30Z",
-"ev": "Burnley",
-"dep": "Sheffield United",
-"lig": "İngiltere Championship",
-"o": 1.7,
-"p_model": 0.4968,
-"p_piyasa": 0.5029,
-"edge": -0.0061,
-"ev_": -0.1554,
-"etiket": "HAYIR",
-"gerekce": [
-"Piyasa marjsız Üst olasılığı 0.503 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.497; piyasadan fark -0.006. Beklenen gol 3.00, son10 Üst oranı 0.50, KG Var oranı 0.60.",
-"iddaa oranıyla model beklenen getirisi -15.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
-]
-},
-{
 "t": "2027-01-01T15:00Z",
 "ev": "Wrexham",
 "dep": "Bolton",
@@ -2152,6 +2118,23 @@
 "Piyasa marjsız Üst olasılığı 0.478 (Üst+Alt oranından).",
 "Model Üst olasılığı 0.469; piyasadan fark -0.010. Beklenen gol 2.95, son10 Üst oranı 0.40, KG Var oranı 0.45.",
 "iddaa oranıyla model beklenen getirisi -16.1% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+]
+},
+{
+"t": "2027-01-01T17:30Z",
+"ev": "Burnley",
+"dep": "Sheffield United",
+"lig": "İngiltere Championship",
+"o": 1.78,
+"p_model": 0.4707,
+"p_piyasa": 0.481,
+"edge": -0.0104,
+"ev_": -0.1622,
+"etiket": "HAYIR",
+"gerekce": [
+"Piyasa marjsız Üst olasılığı 0.481 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.471; piyasadan fark -0.010. Beklenen gol 3.00, son10 Üst oranı 0.50, KG Var oranı 0.60.",
+"iddaa oranıyla model beklenen getirisi -16.2% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -2302,8 +2285,8 @@
 "ev": "Wigan",
 "dep": "Bradford",
 "lig": "İng League One",
-"o": 1.72,
-"p_piyasa": 0.479
+"o": 1.71,
+"p_piyasa": 0.482
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -2312,6 +2295,14 @@
 "lig": "İng League Two",
 "o": 1.64,
 "p_piyasa": 0.502
+},
+{
+"t": "2027-01-01T17:30Z",
+"ev": "Burnley",
+"dep": "Sheffield United",
+"lig": "İngiltere Championship",
+"o": 1.6,
+"p_piyasa": 0.532
 },
 {
 "t": "2027-01-01T20:00Z",
@@ -2351,7 +2342,7 @@
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
 "o": 1.68,
-"p_piyasa": 0.507
+"p_piyasa": 0.509
 },
 {
 "t": "2027-01-02T15:00Z",
@@ -2462,8 +2453,8 @@
 "ev": "Sp Lisbon",
 "dep": "Santa Clara",
 "lig": "Portekiz Liga",
-"o": 1.81,
-"p_piyasa": 0.472
+"o": 1.8,
+"p_piyasa": 0.474
 }
 ],
 "atlanan": 0

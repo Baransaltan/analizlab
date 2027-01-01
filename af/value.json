@@ -1,5 +1,5 @@
 {
-"t": "2026-12-31T23:54Z",
+"t": "2027-01-01T01:07Z",
 "korner": [
 {
 "t": "2027-01-01T15:00Z",
@@ -10,10 +10,10 @@
 "p": 0.814,
 "e": 12.0,
 "o_ust": 1.15,
-"o_alt": 2.98,
+"o_alt": 2.99,
 "p_iddaa": 0.722,
 "deger_ust": 0.936,
-"deger_alt": 0.554
+"deger_alt": 0.556
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -41,7 +41,7 @@
 "o_alt": 2.77,
 "p_iddaa": 0.699,
 "deger_ust": 0.932,
-"deger_alt": 0.6
+"deger_alt": 0.601
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -100,18 +100,32 @@
 "deger_alt": 0.628
 },
 {
+"t": "2027-01-02T17:00Z",
+"ev": "Roma",
+"dep": "Frosinone",
+"lig": "İtalya Serie A",
+"barem": "9.5",
+"p": 0.704,
+"e": 11.9,
+"o_ust": 1.23,
+"o_alt": 2.53,
+"p_iddaa": 0.673,
+"deger_ust": 0.867,
+"deger_alt": 0.748
+},
+{
 "t": "2027-01-02T15:00Z",
 "ev": "Brentford",
 "dep": "Crystal Palace",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.702,
+"p": 0.701,
 "e": 10.5,
 "o_ust": 1.25,
 "o_alt": 2.47,
 "p_iddaa": 0.664,
-"deger_ust": 0.877,
-"deger_alt": 0.736
+"deger_ust": 0.876,
+"deger_alt": 0.739
 },
 {
 "t": "2027-01-02T12:30Z",
@@ -124,8 +138,8 @@
 "o_ust": 1.3,
 "o_alt": 2.29,
 "p_iddaa": 0.638,
-"deger_ust": 0.904,
-"deger_alt": 0.698
+"deger_ust": 0.903,
+"deger_alt": 0.699
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -195,7 +209,7 @@
 "o_alt": 2.07,
 "p_iddaa": 0.598,
 "deger_ust": 0.938,
-"deger_alt": 0.673
+"deger_alt": 0.674
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -250,8 +264,8 @@
 "o_ust": 1.48,
 "o_alt": 1.89,
 "p_iddaa": 0.561,
-"deger_ust": 0.979,
-"deger_alt": 0.64
+"deger_ust": 0.978,
+"deger_alt": 0.641
 },
 {
 "t": "2027-01-01T17:30Z",
@@ -310,6 +324,20 @@
 "deger_alt": 0.612
 },
 {
+"t": "2027-01-02T17:00Z",
+"ev": "Roma",
+"dep": "Frosinone",
+"lig": "İtalya Serie A",
+"barem": "10.5",
+"p": 0.639,
+"e": 11.9,
+"o_ust": 1.45,
+"o_alt": 1.95,
+"p_iddaa": 0.574,
+"deger_ust": 0.926,
+"deger_alt": 0.705
+},
+{
 "t": "2027-01-02T15:15Z",
 "ev": "Levante",
 "dep": "Valencia",
@@ -322,6 +350,20 @@
 "p_iddaa": 0.578,
 "deger_ust": 0.916,
 "deger_alt": 0.717
+},
+{
+"t": "2027-01-02T16:00Z",
+"ev": "Brest",
+"dep": "Marseille",
+"lig": "Fransa Ligue 1",
+"barem": "8.5",
+"p": 0.63,
+"e": 9.7,
+"o_ust": 1.5,
+"o_alt": 1.87,
+"p_iddaa": 0.555,
+"deger_ust": 0.945,
+"deger_alt": 0.692
 },
 {
 "t": "2027-01-02T15:00Z",
@@ -427,27 +469,13 @@
 "dep": "Crystal Palace",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.596,
+"p": 0.595,
 "e": 10.5,
 "o_ust": 1.49,
 "o_alt": 1.88,
 "p_iddaa": 0.558,
-"deger_ust": 0.888,
-"deger_alt": 0.76
-},
-{
-"t": "2027-01-02T12:30Z",
-"ev": "Brighton",
-"dep": "Man United",
-"lig": "İngiltere Premier Lig",
-"barem": "9.5",
-"p": 0.593,
-"e": 10.4,
-"o_ust": 1.58,
-"o_alt": 1.76,
-"p_iddaa": 0.527,
-"deger_ust": 0.937,
-"deger_alt": 0.716
+"deger_ust": 0.886,
+"deger_alt": 0.762
 },
 {
 "t": "2027-01-02T15:15Z",
@@ -464,6 +492,20 @@
 "deger_alt": 0.716
 },
 {
+"t": "2027-01-02T12:30Z",
+"ev": "Brighton",
+"dep": "Man United",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.592,
+"e": 10.4,
+"o_ust": 1.58,
+"o_alt": 1.76,
+"p_iddaa": 0.527,
+"deger_ust": 0.936,
+"deger_alt": 0.718
+},
+{
 "t": "2027-01-02T15:00Z",
 "ev": "Liverpool",
 "dep": "Coventry",
@@ -475,7 +517,7 @@
 "o_alt": 1.64,
 "p_iddaa": 0.494,
 "deger_ust": 0.978,
-"deger_alt": 0.685
+"deger_alt": 0.686
 },
 {
 "t": "2027-01-01T12:30Z",
@@ -637,13 +679,13 @@
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.527,
+"p": 0.526,
 "e": 10.0,
 "o_ust": 1.86,
 "o_alt": 1.5,
 "p_iddaa": 0.446,
-"deger_ust": 0.98,
-"deger_alt": 0.709
+"deger_ust": 0.979,
+"deger_alt": 0.711
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -658,6 +700,20 @@
 "p_iddaa": 0.552,
 "deger_ust": 0.79,
 "deger_alt": 0.876
+},
+{
+"t": "2027-01-02T16:00Z",
+"ev": "Brest",
+"dep": "Marseille",
+"lig": "Fransa Ligue 1",
+"barem": "9.5",
+"p": 0.521,
+"e": 9.7,
+"o_ust": 1.88,
+"o_alt": 1.49,
+"p_iddaa": 0.442,
+"deger_ust": 0.979,
+"deger_alt": 0.714
 },
 {
 "t": "2027-01-02T14:00Z",
@@ -796,7 +852,7 @@
 "o_ust": 1.96,
 "o_alt": 1.44,
 "p_iddaa": 0.424,
-"deger_ust": 0.91,
+"deger_ust": 0.909,
 "deger_alt": 0.772
 },
 {
@@ -833,13 +889,13 @@
 "dep": "Crystal Palace",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.455,
+"p": 0.454,
 "e": 10.5,
 "o_ust": 1.84,
 "o_alt": 1.51,
 "p_iddaa": 0.451,
-"deger_ust": 0.837,
-"deger_alt": 0.823
+"deger_ust": 0.835,
+"deger_alt": 0.825
 },
 {
 "t": "2027-01-01T15:00Z",
@@ -996,6 +1052,20 @@
 "deger_alt": 0.813
 },
 {
+"t": "2027-01-02T16:00Z",
+"ev": "Brest",
+"dep": "Marseille",
+"lig": "Fransa Ligue 1",
+"barem": "10.5",
+"p": 0.4,
+"e": 9.7,
+"o_ust": 2.44,
+"o_alt": 1.26,
+"p_iddaa": 0.341,
+"deger_ust": 0.976,
+"deger_alt": 0.756
+},
+{
 "t": "2027-01-02T15:00Z",
 "ev": "Nott'm Forest",
 "dep": "Fulham",
@@ -1006,8 +1076,8 @@
 "o_ust": 2.4,
 "o_alt": 1.26,
 "p_iddaa": 0.344,
-"deger_ust": 0.958,
-"deger_alt": 0.757
+"deger_ust": 0.957,
+"deger_alt": 0.758
 },
 {
 "t": "2027-01-02T15:15Z",
@@ -1101,15 +1171,15 @@
 "dep": "Barnet",
 "lig": "İng League Two",
 "o": 1.6,
-"p_model": 0.5324,
-"p_piyasa": 0.5137,
-"edge": 0.0187,
-"ev_": -0.1482,
+"p_model": 0.5341,
+"p_piyasa": 0.5152,
+"edge": 0.019,
+"ev_": -0.1454,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.514 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.532; piyasadan fark +0.019. Beklenen gol 2.55, son10 Üst oranı 0.50, KG Var oranı 0.55.",
-"iddaa oranıyla model beklenen getirisi -14.8% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.515 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.534; piyasadan fark +0.019. Beklenen gol 2.55, son10 Üst oranı 0.50, KG Var oranı 0.55.",
+"iddaa oranıyla model beklenen getirisi -14.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -1474,16 +1544,16 @@
 "ev": "Nott'm Forest",
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
-"o": 1.79,
-"p_model": 0.4694,
-"p_piyasa": 0.4781,
-"edge": -0.0087,
-"ev_": -0.1598,
+"o": 1.8,
+"p_model": 0.4659,
+"p_piyasa": 0.4752,
+"edge": -0.0093,
+"ev_": -0.1613,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.478 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.469; piyasadan fark -0.009. Beklenen gol 2.75, son10 Üst oranı 0.50, KG Var oranı 0.65.",
-"iddaa oranıyla model beklenen getirisi -16.0% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.475 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.466; piyasadan fark -0.009. Beklenen gol 2.75, son10 Üst oranı 0.50, KG Var oranı 0.65.",
+"iddaa oranıyla model beklenen getirisi -16.1% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -1682,16 +1752,16 @@
 "ev": "Arsenal",
 "dep": "Ipswich",
 "lig": "İngiltere Premier Lig",
-"o": 1.94,
-"p_piyasa": 0.439
+"o": 1.98,
+"p_piyasa": 0.431
 },
 {
 "t": "2027-01-02T15:00Z",
 "ev": "Nott'm Forest",
 "dep": "Fulham",
 "lig": "İngiltere Premier Lig",
-"o": 1.67,
-"p_piyasa": 0.51
+"o": 1.68,
+"p_piyasa": 0.507
 },
 {
 "t": "2027-01-02T15:00Z",

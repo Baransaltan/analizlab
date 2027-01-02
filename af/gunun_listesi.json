@@ -1,7 +1,7 @@
 {
 "gun": "2027-01-02",
 "surum": 2,
-"dondu": "2027-01-02T07:42Z",
+"dondu": "2027-01-02T07:50Z",
 "bit": "2027-01-03T07:30Z",
 "liste": [
 {
@@ -27,28 +27,6 @@
 "uyari": null
 },
 {
-"t": "2027-01-02T12:30Z",
-"ev": "Brighton",
-"dep": "Man United",
-"lig": "İngiltere Premier Lig",
-"spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.628,
-"o": 1.36,
-"q": 0.628,
-"sim": 0.625,
-"adil": 0.629,
-"id": 3423252,
-"b": "saglam",
-"v": 0.854,
-"o0": 1.36,
-"p0": 0.628,
-"p_simdi": 0.625,
-"o_simdi": 1.36,
-"uyari": null
-},
-{
 "t": "2027-01-02T14:00Z",
 "ev": "Fiorentina",
 "dep": "Lazio",
@@ -56,18 +34,18 @@
 "spor": "fb",
 "s": "2.5 Alt",
 "k": "u25",
-"p": 0.384,
-"o": 2.27,
-"q": 0.384,
+"p": 0.388,
+"o": 2.24,
+"q": 0.388,
 "sim": 0.403,
-"adil": 0.376,
+"adil": 0.381,
 "id": 3423119,
 "b": "yuksek",
-"v": 0.873,
-"o0": 2.27,
-"p0": 0.384,
+"v": 0.869,
+"o0": 2.24,
+"p0": 0.388,
 "p_simdi": 0.403,
-"o_simdi": 2.27,
+"o_simdi": 2.24,
 "uyari": null
 },
 {
@@ -137,6 +115,28 @@
 "uyari": null
 },
 {
+"t": "2027-01-02T15:00Z",
+"ev": "Brentford",
+"dep": "Crystal Palace",
+"lig": "İngiltere Premier Lig",
+"spor": "fb",
+"s": "2.5 Üst",
+"k": "u25",
+"p": 0.588,
+"o": 1.47,
+"q": 0.588,
+"sim": 0.608,
+"adil": 0.58,
+"id": 3423256,
+"b": "saglam",
+"v": 0.865,
+"o0": 1.47,
+"p0": 0.588,
+"p_simdi": 0.608,
+"o_simdi": 1.47,
+"uyari": null
+},
+{
 "t": "2027-01-02T15:15Z",
 "ev": "Levante",
 "dep": "Valencia",
@@ -188,18 +188,18 @@
 "spor": "fb",
 "s": "KG Var",
 "k": "kg",
-"p": 0.607,
-"o": 1.41,
-"q": 0.607,
+"p": 0.606,
+"o": 1.42,
+"q": 0.606,
 "sim": 0.613,
-"adil": 0.605,
+"adil": 0.603,
 "id": 3423269,
 "b": "saglam",
-"v": 0.856,
-"o0": 1.41,
-"p0": 0.607,
+"v": 0.861,
+"o0": 1.42,
+"p0": 0.606,
 "p_simdi": 0.613,
-"o_simdi": 1.41,
+"o_simdi": 1.42,
 "uyari": null
 },
 {
@@ -298,18 +298,18 @@
 "spor": "fb",
 "s": "KG Var",
 "k": "kg",
-"p": 0.467,
-"o": 1.86,
-"q": 0.467,
+"p": 0.466,
+"o": 1.87,
+"q": 0.466,
 "sim": 0.484,
-"adil": 0.459,
+"adil": 0.458,
 "id": 3423271,
 "b": "orta",
-"v": 0.868,
-"o0": 1.86,
-"p0": 0.467,
+"v": 0.871,
+"o0": 1.87,
+"p0": 0.466,
 "p_simdi": 0.484,
-"o_simdi": 1.86,
+"o_simdi": 1.87,
 "uyari": null
 },
 {
@@ -342,19 +342,87 @@
 "spor": "fb",
 "s": "MS 1",
 "k": "ms",
-"p": 0.695,
+"p": 0.696,
 "o": 1.22,
-"q": 0.695,
+"q": 0.696,
 "sim": 0.688,
-"adil": 0.698,
+"adil": 0.699,
 "id": 3432611,
 "b": "isabet",
-"v": 0.848,
+"v": 0.849,
 "o0": 1.22,
-"p0": 0.695,
+"p0": 0.696,
 "p_simdi": 0.688,
 "o_simdi": 1.22,
 "uyari": null
+},
+{
+"t": "2027-01-03T00:00Z",
+"ev": "Indiana Pacers",
+"dep": "Minnesota Timberwolves",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Indiana Pacers +6.5",
+"k": "bk",
+"p": 0.606,
+"o": 1.35,
+"q": 0.606,
+"b": "saglam",
+"v": 0.818,
+"o0": 1.35,
+"p0": 0.606,
+"id": 3426160
+},
+{
+"t": "2027-01-03T00:30Z",
+"ev": "Atlanta Hawks",
+"dep": "Dallas Mavericks",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Atlanta Hawks -3.5",
+"k": "bk",
+"p": 0.593,
+"o": 1.38,
+"q": 0.593,
+"b": "saglam",
+"v": 0.818,
+"o0": 1.38,
+"p0": 0.593,
+"id": 3426164
+},
+{
+"t": "2027-01-03T01:00Z",
+"ev": "Chicago Bulls",
+"dep": "Los Angeles Lakers",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Los Angeles Lakers -4.5",
+"k": "bk",
+"p": 0.592,
+"o": 1.38,
+"q": 0.592,
+"b": "saglam",
+"v": 0.817,
+"o0": 1.38,
+"p0": 0.592,
+"id": 3426163
+},
+{
+"t": "2027-01-03T03:00Z",
+"ev": "Portland Trail Blazers",
+"dep": "Boston Celtics",
+"lig": "NBA",
+"spor": "bk",
+"s": "Handikap: Portland Trail Blazers +4.5",
+"k": "bk",
+"p": 0.588,
+"o": 1.39,
+"q": 0.588,
+"b": "saglam",
+"v": 0.817,
+"o0": 1.39,
+"p0": 0.588,
+"id": 3426168
 }
 ],
 "arsiv": {
@@ -3413,7 +3481,22 @@ null,
 "v": 0.817,
 "o0": 1.39,
 "p0": 0.588,
-"id": 3420788
+"id": 3420788,
+"w": 0,
+"skor": "101-120",
+"neden": {
+"e": "okuma",
+"m": "Wizards maçı 19 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (20–37). Maç beklenenden farklı oynandı.",
+"f": -3.5,
+"d": [
+[
+"Fark",
+-13.4,
+-19
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2027-01-02T01:00Z",
@@ -3430,7 +3513,22 @@ null,
 "v": 0.818,
 "o0": 1.38,
 "p0": 0.593,
-"id": 3423721
+"id": 3423721,
+"w": 1,
+"skor": "101-113",
+"neden": {
+"e": "hak",
+"m": "76ers maçı 12 önde bitirdi, çizgiyi 3,5 sayıyla geçti. Farkı 1. çeyrek belirledi (29–19).",
+"f": 3.5,
+"d": [
+[
+"Fark",
+6.4,
+12
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2027-01-02T01:30Z",
@@ -3447,7 +3545,22 @@ null,
 "v": 0.817,
 "o0": 1.37,
 "p0": 0.596,
-"id": 3423722
+"id": 3423722,
+"w": 1,
+"skor": "104-114",
+"neden": {
+"e": "hak",
+"m": "Mavericks maçı 10 önde bitirdi, çizgiyi 29,5 sayıyla geçti. Farkı 2. çeyrek belirledi (38–27).",
+"f": 29.5,
+"d": [
+[
+"Fark",
+-3.5,
+10
+]
+],
+"tam": 0
+}
 },
 {
 "t": "2027-01-02T02:30Z",
@@ -3464,7 +3577,22 @@ null,
 "v": 0.817,
 "o0": 1.35,
 "p0": 0.605,
-"id": 3423724
+"id": 3423724,
+"w": 0,
+"skor": "107-121",
+"neden": {
+"e": "orta",
+"m": "Jazz maçı 14 geride bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (28–35). Kıl payı; iki tarafa da dönebilirdi.",
+"f": -2.5,
+"d": [
+[
+"Fark",
+-11.4,
+-14
+]
+],
+"tam": 0
+}
 }
 ]
 },
@@ -6826,35 +6954,16 @@ null,
 "spor": "fb",
 "s": "MS 1",
 "k": "ms",
-"p": 0.704,
+"p": 0.703,
 "o": 1.21,
-"q": 0.704,
+"q": 0.703,
 "sim": 0.701,
 "adil": 0.705,
 "id": 3425886,
 "b": "isabet",
-"v": 0.852,
+"v": 0.851,
 "o0": 1.21,
-"p0": 0.704
-},
-{
-"t": "2027-01-03T16:30Z",
-"ev": "Man City",
-"dep": "Tottenham",
-"lig": "İngiltere Premier Lig",
-"spor": "fb",
-"s": "KG Var",
-"k": "kg",
-"p": 0.587,
-"o": 1.46,
-"q": 0.587,
-"sim": 0.59,
-"adil": 0.585,
-"id": 3425883,
-"b": "saglam",
-"v": 0.857,
-"o0": 1.46,
-"p0": 0.587
+"p0": 0.703
 },
 {
 "t": "2027-01-03T17:00Z",
@@ -6933,6 +7042,25 @@ null,
 "p0": 0.5
 },
 {
+"t": "2027-01-03T19:45Z",
+"ev": "Lens",
+"dep": "Paris SG",
+"lig": "Fransa Ligue 1",
+"spor": "fb",
+"s": "KG Var",
+"k": "kg",
+"p": 0.625,
+"o": 1.37,
+"q": 0.625,
+"sim": 0.632,
+"adil": 0.623,
+"id": 3425885,
+"b": "saglam",
+"v": 0.857,
+"o0": 1.37,
+"p0": 0.625
+},
+{
 "t": "2027-01-03T20:00Z",
 "ev": "Mallorca",
 "dep": "Sp Gijon",
@@ -6971,5 +7099,5 @@ null,
 "p0": 0.606
 }
 ],
-"guncel": "2027-01-02T07:42Z"
+"guncel": "2027-01-02T07:50Z"
 }

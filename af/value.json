@@ -1,5 +1,5 @@
 {
-"t": "2027-01-02T15:50Z",
+"t": "2027-01-02T16:07Z",
 "korner": [
 {
 "t": "2027-01-02T17:00Z",
@@ -294,20 +294,6 @@
 "p_iddaa": 0.549,
 "deger_ust": 0.975,
 "deger_alt": 0.652
-},
-{
-"t": "2027-01-02T16:00Z",
-"ev": "Brest",
-"dep": "Marseille",
-"lig": "Fransa Ligue 1",
-"barem": "8.5",
-"p": 0.635,
-"e": 9.8,
-"o_ust": 1.5,
-"o_alt": 1.87,
-"p_iddaa": 0.555,
-"deger_ust": 0.953,
-"deger_alt": 0.682
 },
 {
 "t": "2027-01-03T15:15Z",
@@ -756,20 +742,6 @@
 "p_iddaa": 0.439,
 "deger_ust": 1.011,
 "deger_alt": 0.689
-},
-{
-"t": "2027-01-02T16:00Z",
-"ev": "Brest",
-"dep": "Marseille",
-"lig": "Fransa Ligue 1",
-"barem": "9.5",
-"p": 0.527,
-"e": 9.8,
-"o_ust": 1.88,
-"o_alt": 1.49,
-"p_iddaa": 0.442,
-"deger_ust": 0.991,
-"deger_alt": 0.704
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -1274,20 +1246,6 @@
 "p_iddaa": 0.383,
 "deger_ust": 0.881,
 "deger_alt": 0.793
-},
-{
-"t": "2027-01-02T16:00Z",
-"ev": "Brest",
-"dep": "Marseille",
-"lig": "Fransa Ligue 1",
-"barem": "10.5",
-"p": 0.406,
-"e": 9.8,
-"o_ust": 2.44,
-"o_alt": 1.26,
-"p_iddaa": 0.341,
-"deger_ust": 0.99,
-"deger_alt": 0.749
 },
 {
 "t": "2027-01-03T16:15Z",

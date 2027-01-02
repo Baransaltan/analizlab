@@ -1,5 +1,5 @@
 {
-"t": "2027-01-02T16:07Z",
+"t": "2027-01-02T16:29Z",
 "korner": [
 {
 "t": "2027-01-02T17:00Z",
@@ -7,13 +7,13 @@
 "dep": "Frosinone",
 "lig": "İtalya Serie A",
 "barem": "8.5",
-"p": 0.799,
-"e": 12.0,
+"p": 0.795,
+"e": 11.9,
 "o_ust": 1.12,
 "o_alt": 3.24,
 "p_iddaa": 0.743,
-"deger_ust": 0.895,
-"deger_alt": 0.652
+"deger_ust": 0.891,
+"deger_alt": 0.663
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -49,27 +49,13 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.716,
+"p": 0.719,
 "e": 10.6,
 "o_ust": 1.28,
 "o_alt": 2.35,
 "p_iddaa": 0.647,
-"deger_ust": 0.916,
-"deger_alt": 0.668
-},
-{
-"t": "2027-01-02T17:00Z",
-"ev": "Roma",
-"dep": "Frosinone",
-"lig": "İtalya Serie A",
-"barem": "9.5",
-"p": 0.712,
-"e": 12.0,
-"o_ust": 1.27,
-"o_alt": 2.37,
-"p_iddaa": 0.651,
-"deger_ust": 0.905,
-"deger_alt": 0.681
+"deger_ust": 0.92,
+"deger_alt": 0.66
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -77,13 +63,27 @@
 "dep": "Newcastle",
 "lig": "İngiltere Premier Lig",
 "barem": "8.5",
-"p": 0.707,
+"p": 0.708,
 "e": 10.4,
 "o_ust": 1.22,
 "o_alt": 2.6,
 "p_iddaa": 0.681,
-"deger_ust": 0.863,
-"deger_alt": 0.761
+"deger_ust": 0.864,
+"deger_alt": 0.76
+},
+{
+"t": "2027-01-02T17:00Z",
+"ev": "Roma",
+"dep": "Frosinone",
+"lig": "İtalya Serie A",
+"barem": "9.5",
+"p": 0.706,
+"e": 11.9,
+"o_ust": 1.27,
+"o_alt": 2.37,
+"p_iddaa": 0.651,
+"deger_ust": 0.897,
+"deger_alt": 0.697
 },
 {
 "t": "2027-01-03T16:30Z",
@@ -124,7 +124,7 @@
 "o_ust": 1.37,
 "o_alt": 2.1,
 "p_iddaa": 0.605,
-"deger_ust": 0.955,
+"deger_ust": 0.956,
 "deger_alt": 0.635
 },
 {
@@ -133,13 +133,13 @@
 "dep": "Osasuna",
 "lig": "İspanya La Liga",
 "barem": "8.5",
-"p": 0.687,
-"e": 10.4,
-"o_ust": 1.19,
-"o_alt": 2.77,
-"p_iddaa": 0.699,
-"deger_ust": 0.817,
-"deger_alt": 0.868
+"p": 0.682,
+"e": 10.3,
+"o_ust": 1.2,
+"o_alt": 2.7,
+"p_iddaa": 0.692,
+"deger_ust": 0.819,
+"deger_alt": 0.857
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -147,13 +147,13 @@
 "dep": "Andorra",
 "lig": "İspanya La Liga 2",
 "barem": "8.5",
-"p": 0.681,
-"e": 10.1,
+"p": 0.677,
+"e": 10.0,
 "o_ust": 1.25,
 "o_alt": 2.47,
 "p_iddaa": 0.664,
-"deger_ust": 0.852,
-"deger_alt": 0.787
+"deger_ust": 0.846,
+"deger_alt": 0.797
 },
 {
 "t": "2027-01-03T17:00Z",
@@ -164,10 +164,10 @@
 "p": 0.672,
 "e": 10.5,
 "o_ust": 1.23,
-"o_alt": 2.53,
-"p_iddaa": 0.673,
-"deger_ust": 0.826,
-"deger_alt": 0.831
+"o_alt": 2.52,
+"p_iddaa": 0.672,
+"deger_ust": 0.827,
+"deger_alt": 0.826
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -223,7 +223,7 @@
 "o_alt": 1.85,
 "p_iddaa": 0.552,
 "deger_ust": 0.993,
-"deger_alt": 0.626
+"deger_alt": 0.625
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -259,13 +259,13 @@
 "dep": "Atalanta",
 "lig": "İtalya Serie A",
 "barem": "8.5",
-"p": 0.655,
+"p": 0.654,
 "e": 10.1,
 "o_ust": 1.26,
 "o_alt": 2.4,
 "p_iddaa": 0.656,
 "deger_ust": 0.825,
-"deger_alt": 0.828
+"deger_alt": 0.829
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -278,8 +278,8 @@
 "o_ust": 1.42,
 "o_alt": 2.01,
 "p_iddaa": 0.586,
-"deger_ust": 0.922,
-"deger_alt": 0.704
+"deger_ust": 0.923,
+"deger_alt": 0.703
 },
 {
 "t": "2027-01-02T17:00Z",
@@ -287,13 +287,13 @@
 "dep": "Frosinone",
 "lig": "İtalya Serie A",
 "barem": "10.5",
-"p": 0.646,
-"e": 12.0,
+"p": 0.64,
+"e": 11.9,
 "o_ust": 1.51,
 "o_alt": 1.84,
 "p_iddaa": 0.549,
-"deger_ust": 0.975,
-"deger_alt": 0.652
+"deger_ust": 0.966,
+"deger_alt": 0.663
 },
 {
 "t": "2027-01-03T15:15Z",
@@ -303,11 +303,11 @@
 "barem": "8.5",
 "p": 0.633,
 "e": 9.8,
-"o_ust": 1.17,
-"o_alt": 2.86,
-"p_iddaa": 0.71,
-"deger_ust": 0.741,
-"deger_alt": 1.049
+"o_ust": 1.16,
+"o_alt": 2.89,
+"p_iddaa": 0.714,
+"deger_ust": 0.735,
+"deger_alt": 1.06
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -343,13 +343,13 @@
 "dep": "Ath Bilbao",
 "lig": "İspanya La Liga",
 "barem": "9.5",
-"p": 0.62,
+"p": 0.622,
 "e": 10.9,
 "o_ust": 1.25,
 "o_alt": 2.46,
 "p_iddaa": 0.663,
-"deger_ust": 0.775,
-"deger_alt": 0.934
+"deger_ust": 0.777,
+"deger_alt": 0.931
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -357,13 +357,13 @@
 "dep": "Auxerre",
 "lig": "Fransa Ligue 1",
 "barem": "8.5",
-"p": 0.619,
+"p": 0.618,
 "e": 9.7,
 "o_ust": 1.49,
 "o_alt": 1.89,
 "p_iddaa": 0.559,
-"deger_ust": 0.922,
-"deger_alt": 0.721
+"deger_ust": 0.921,
+"deger_alt": 0.722
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -371,7 +371,7 @@
 "dep": "Barcelona",
 "lig": "İspanya La Liga",
 "barem": "9.5",
-"p": 0.615,
+"p": 0.614,
 "e": 10.6,
 "o_ust": 1.44,
 "o_alt": 1.98,
@@ -427,13 +427,13 @@
 "dep": "Strasbourg",
 "lig": "Fransa Ligue 1",
 "barem": "8.5",
-"p": 0.604,
+"p": 0.605,
 "e": 9.5,
 "o_ust": 1.5,
 "o_alt": 1.87,
 "p_iddaa": 0.555,
 "deger_ust": 0.907,
-"deger_alt": 0.74
+"deger_alt": 0.739
 },
 {
 "t": "2027-01-03T15:30Z",
@@ -489,7 +489,7 @@
 "o_alt": 2.32,
 "p_iddaa": 0.643,
 "deger_ust": 0.765,
-"deger_alt": 0.943
+"deger_alt": 0.944
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -511,27 +511,13 @@
 "dep": "Paris SG",
 "lig": "Fransa Ligue 1",
 "barem": "9.5",
-"p": 0.585,
+"p": 0.584,
 "e": 10.4,
 "o_ust": 1.68,
 "o_alt": 1.65,
 "p_iddaa": 0.495,
 "deger_ust": 0.982,
-"deger_alt": 0.685
-},
-{
-"t": "2027-01-03T14:00Z",
-"ev": "Chelsea",
-"dep": "Newcastle",
-"lig": "İngiltere Premier Lig",
-"barem": "9.5",
-"p": 0.579,
-"e": 10.4,
-"o_ust": 1.45,
-"o_alt": 1.96,
-"p_iddaa": 0.575,
-"deger_ust": 0.839,
-"deger_alt": 0.825
+"deger_alt": 0.686
 },
 {
 "t": "2027-01-02T17:30Z",
@@ -539,13 +525,27 @@
 "dep": "Aston Villa",
 "lig": "İngiltere Premier Lig",
 "barem": "9.5",
-"p": 0.576,
+"p": 0.58,
 "e": 10.6,
-"o_ust": 1.54,
-"o_alt": 1.8,
-"p_iddaa": 0.539,
-"deger_ust": 0.887,
-"deger_alt": 0.764
+"o_ust": 1.53,
+"o_alt": 1.81,
+"p_iddaa": 0.542,
+"deger_ust": 0.888,
+"deger_alt": 0.76
+},
+{
+"t": "2027-01-03T14:00Z",
+"ev": "Chelsea",
+"dep": "Newcastle",
+"lig": "İngiltere Premier Lig",
+"barem": "9.5",
+"p": 0.58,
+"e": 10.4,
+"o_ust": 1.45,
+"o_alt": 1.96,
+"p_iddaa": 0.575,
+"deger_ust": 0.84,
+"deger_alt": 0.824
 },
 {
 "t": "2027-01-03T16:30Z",
@@ -581,27 +581,13 @@
 "dep": "Osasuna",
 "lig": "İspanya La Liga",
 "barem": "9.5",
-"p": 0.571,
-"e": 10.4,
-"o_ust": 1.39,
-"o_alt": 2.07,
-"p_iddaa": 0.598,
-"deger_ust": 0.794,
-"deger_alt": 0.888
-},
-{
-"t": "2027-01-03T13:00Z",
-"ev": "Cordoba",
-"dep": "Andorra",
-"lig": "İspanya La Liga 2",
-"barem": "9.5",
-"p": 0.563,
-"e": 10.1,
-"o_ust": 1.49,
-"o_alt": 1.89,
-"p_iddaa": 0.559,
-"deger_ust": 0.839,
-"deger_alt": 0.825
+"p": 0.566,
+"e": 10.3,
+"o_ust": 1.41,
+"o_alt": 2.02,
+"p_iddaa": 0.589,
+"deger_ust": 0.798,
+"deger_alt": 0.877
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -616,6 +602,20 @@
 "p_iddaa": 0.569,
 "deger_ust": 0.82,
 "deger_alt": 0.847
+},
+{
+"t": "2027-01-03T13:00Z",
+"ev": "Cordoba",
+"dep": "Andorra",
+"lig": "İspanya La Liga 2",
+"barem": "9.5",
+"p": 0.557,
+"e": 10.0,
+"o_ust": 1.49,
+"o_alt": 1.89,
+"p_iddaa": 0.559,
+"deger_ust": 0.83,
+"deger_alt": 0.837
 },
 {
 "t": "2027-01-03T15:15Z",
@@ -643,7 +643,7 @@
 "o_alt": 1.77,
 "p_iddaa": 0.53,
 "deger_ust": 0.867,
-"deger_alt": 0.793
+"deger_alt": 0.792
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -651,13 +651,13 @@
 "dep": "Atalanta",
 "lig": "İtalya Serie A",
 "barem": "9.5",
-"p": 0.55,
+"p": 0.549,
 "e": 10.1,
-"o_ust": 1.51,
-"o_alt": 1.84,
-"p_iddaa": 0.549,
-"deger_ust": 0.83,
-"deger_alt": 0.829
+"o_ust": 1.52,
+"o_alt": 1.83,
+"p_iddaa": 0.546,
+"deger_ust": 0.835,
+"deger_alt": 0.825
 },
 {
 "t": "2027-01-03T17:00Z",
@@ -670,8 +670,8 @@
 "o_ust": 1.46,
 "o_alt": 1.92,
 "p_iddaa": 0.568,
-"deger_ust": 0.801,
-"deger_alt": 0.866
+"deger_ust": 0.802,
+"deger_alt": 0.865
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -740,8 +740,22 @@
 "o_ust": 1.89,
 "o_alt": 1.48,
 "p_iddaa": 0.439,
-"deger_ust": 1.011,
-"deger_alt": 0.689
+"deger_ust": 1.012,
+"deger_alt": 0.688
+},
+{
+"t": "2027-01-03T17:30Z",
+"ev": "Santander",
+"dep": "Ath Bilbao",
+"lig": "İspanya La Liga",
+"barem": "10.5",
+"p": 0.527,
+"e": 10.9,
+"o_ust": 1.48,
+"o_alt": 1.9,
+"p_iddaa": 0.562,
+"deger_ust": 0.78,
+"deger_alt": 0.898
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -756,20 +770,6 @@
 "p_iddaa": 0.512,
 "deger_ust": 0.852,
 "deger_alt": 0.806
-},
-{
-"t": "2027-01-03T17:30Z",
-"ev": "Santander",
-"dep": "Ath Bilbao",
-"lig": "İspanya La Liga",
-"barem": "10.5",
-"p": 0.526,
-"e": 10.9,
-"o_ust": 1.48,
-"o_alt": 1.9,
-"p_iddaa": 0.562,
-"deger_ust": 0.779,
-"deger_alt": 0.9
 },
 {
 "t": "2027-01-03T11:30Z",
@@ -791,13 +791,13 @@
 "dep": "Nice",
 "lig": "Fransa Ligue 1",
 "barem": "9.5",
-"p": 0.518,
+"p": 0.519,
 "e": 9.9,
 "o_ust": 1.74,
 "o_alt": 1.58,
 "p_iddaa": 0.476,
-"deger_ust": 0.901,
-"deger_alt": 0.762
+"deger_ust": 0.903,
+"deger_alt": 0.76
 },
 {
 "t": "2027-01-03T15:15Z",
@@ -807,11 +807,11 @@
 "barem": "9.5",
 "p": 0.505,
 "e": 9.8,
-"o_ust": 1.36,
-"o_alt": 2.13,
-"p_iddaa": 0.61,
-"deger_ust": 0.687,
-"deger_alt": 1.055
+"o_ust": 1.35,
+"o_alt": 2.14,
+"p_iddaa": 0.613,
+"deger_ust": 0.682,
+"deger_alt": 1.06
 },
 {
 "t": "2027-01-03T17:30Z",
@@ -840,6 +840,20 @@
 "p_iddaa": 0.509,
 "deger_ust": 0.796,
 "deger_alt": 0.865
+},
+{
+"t": "2027-01-02T17:30Z",
+"ev": "Bournemouth",
+"dep": "Aston Villa",
+"lig": "İngiltere Premier Lig",
+"barem": "10.5",
+"p": 0.487,
+"e": 10.6,
+"o_ust": 1.92,
+"o_alt": 1.46,
+"p_iddaa": 0.432,
+"deger_ust": 0.934,
+"deger_alt": 0.75
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -880,8 +894,22 @@
 "o_ust": 1.75,
 "o_alt": 1.58,
 "p_iddaa": 0.474,
-"deger_ust": 0.848,
+"deger_ust": 0.847,
 "deger_alt": 0.815
+},
+{
+"t": "2027-01-03T16:15Z",
+"ev": "Lille",
+"dep": "Strasbourg",
+"lig": "Fransa Ligue 1",
+"barem": "9.5",
+"p": 0.483,
+"e": 9.5,
+"o_ust": 1.88,
+"o_alt": 1.49,
+"p_iddaa": 0.442,
+"deger_ust": 0.907,
+"deger_alt": 0.771
 },
 {
 "t": "2027-01-03T17:00Z",
@@ -894,36 +922,8 @@
 "o_ust": 1.8,
 "o_alt": 1.54,
 "p_iddaa": 0.461,
-"deger_ust": 0.869,
+"deger_ust": 0.87,
 "deger_alt": 0.796
-},
-{
-"t": "2027-01-02T17:30Z",
-"ev": "Bournemouth",
-"dep": "Aston Villa",
-"lig": "İngiltere Premier Lig",
-"barem": "10.5",
-"p": 0.482,
-"e": 10.6,
-"o_ust": 1.92,
-"o_alt": 1.46,
-"p_iddaa": 0.432,
-"deger_ust": 0.926,
-"deger_alt": 0.756
-},
-{
-"t": "2027-01-03T16:15Z",
-"ev": "Lille",
-"dep": "Strasbourg",
-"lig": "Fransa Ligue 1",
-"barem": "9.5",
-"p": 0.482,
-"e": 9.5,
-"o_ust": 1.88,
-"o_alt": 1.49,
-"p_iddaa": 0.442,
-"deger_ust": 0.907,
-"deger_alt": 0.771
 },
 {
 "t": "2027-01-03T19:45Z",
@@ -955,34 +955,6 @@
 },
 {
 "t": "2027-01-02T17:30Z",
-"ev": "Sociedad",
-"dep": "Osasuna",
-"lig": "İspanya La Liga",
-"barem": "10.5",
-"p": 0.478,
-"e": 10.4,
-"o_ust": 1.68,
-"o_alt": 1.65,
-"p_iddaa": 0.495,
-"deger_ust": 0.803,
-"deger_alt": 0.861
-},
-{
-"t": "2027-01-03T19:45Z",
-"ev": "Bologna",
-"dep": "Juventus",
-"lig": "İtalya Serie A",
-"barem": "9.5",
-"p": 0.477,
-"e": 9.6,
-"o_ust": 1.56,
-"o_alt": 1.78,
-"p_iddaa": 0.533,
-"deger_ust": 0.744,
-"deger_alt": 0.931
-},
-{
-"t": "2027-01-02T17:30Z",
 "ev": "Valladolid",
 "dep": "Burgos",
 "lig": "İspanya La Liga 2",
@@ -994,6 +966,20 @@
 "p_iddaa": 0.495,
 "deger_ust": 0.801,
 "deger_alt": 0.863
+},
+{
+"t": "2027-01-03T19:45Z",
+"ev": "Bologna",
+"dep": "Juventus",
+"lig": "İtalya Serie A",
+"barem": "9.5",
+"p": 0.476,
+"e": 9.6,
+"o_ust": 1.56,
+"o_alt": 1.78,
+"p_iddaa": 0.533,
+"deger_ust": 0.743,
+"deger_alt": 0.932
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -1020,8 +1006,22 @@
 "o_ust": 1.76,
 "o_alt": 1.57,
 "p_iddaa": 0.471,
-"deger_ust": 0.835,
+"deger_ust": 0.836,
 "deger_alt": 0.825
+},
+{
+"t": "2027-01-02T17:30Z",
+"ev": "Sociedad",
+"dep": "Osasuna",
+"lig": "İspanya La Liga",
+"barem": "10.5",
+"p": 0.474,
+"e": 10.3,
+"o_ust": 1.68,
+"o_alt": 1.65,
+"p_iddaa": 0.495,
+"deger_ust": 0.796,
+"deger_alt": 0.869
 },
 {
 "t": "2027-01-02T19:45Z",
@@ -1043,7 +1043,7 @@
 "dep": "Tottenham",
 "lig": "İngiltere Premier Lig",
 "barem": "10.5",
-"p": 0.456,
+"p": 0.455,
 "e": 10.4,
 "o_ust": 1.64,
 "o_alt": 1.69,
@@ -1076,22 +1076,8 @@
 "o_ust": 1.76,
 "o_alt": 1.57,
 "p_iddaa": 0.471,
-"deger_ust": 0.781,
-"deger_alt": 0.874
-},
-{
-"t": "2027-01-03T13:00Z",
-"ev": "Cordoba",
-"dep": "Andorra",
-"lig": "İspanya La Liga 2",
-"barem": "10.5",
-"p": 0.442,
-"e": 10.1,
-"o_ust": 1.83,
-"o_alt": 1.51,
-"p_iddaa": 0.452,
-"deger_ust": 0.809,
-"deger_alt": 0.843
+"deger_ust": 0.782,
+"deger_alt": 0.873
 },
 {
 "t": "2027-01-03T15:15Z",
@@ -1106,6 +1092,20 @@
 "p_iddaa": 0.426,
 "deger_ust": 0.86,
 "deger_alt": 0.81
+},
+{
+"t": "2027-01-03T13:00Z",
+"ev": "Cordoba",
+"dep": "Andorra",
+"lig": "İspanya La Liga 2",
+"barem": "10.5",
+"p": 0.437,
+"e": 10.0,
+"o_ust": 1.83,
+"o_alt": 1.51,
+"p_iddaa": 0.452,
+"deger_ust": 0.799,
+"deger_alt": 0.851
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -1155,13 +1155,13 @@
 "dep": "Nice",
 "lig": "Fransa Ligue 1",
 "barem": "10.5",
-"p": 0.42,
+"p": 0.421,
 "e": 9.9,
 "o_ust": 2.24,
 "o_alt": 1.32,
 "p_iddaa": 0.371,
-"deger_ust": 0.941,
-"deger_alt": 0.765
+"deger_ust": 0.943,
+"deger_alt": 0.764
 },
 {
 "t": "2027-01-03T14:00Z",
@@ -1253,13 +1253,13 @@
 "dep": "Le Havre",
 "lig": "Fransa Ligue 1",
 "barem": "10.5",
-"p": 0.397,
+"p": 0.398,
 "e": 10.0,
 "o_ust": 2.46,
 "o_alt": 1.25,
 "p_iddaa": 0.337,
-"deger_ust": 0.977,
-"deger_alt": 0.754
+"deger_ust": 0.978,
+"deger_alt": 0.753
 },
 {
 "t": "2027-01-03T19:45Z",
@@ -1272,8 +1272,8 @@
 "o_ust": 1.95,
 "o_alt": 1.45,
 "p_iddaa": 0.426,
-"deger_ust": 0.769,
-"deger_alt": 0.878
+"deger_ust": 0.768,
+"deger_alt": 0.879
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -1370,7 +1370,7 @@
 "o_ust": 2.44,
 "o_alt": 1.26,
 "p_iddaa": 0.341,
-"deger_ust": 0.867,
+"deger_ust": 0.868,
 "deger_alt": 0.812
 },
 {
@@ -1396,10 +1396,10 @@
 "p": 0.315,
 "e": 9.0,
 "o_ust": 2.61,
-"o_alt": 1.22,
-"p_iddaa": 0.319,
+"o_alt": 1.21,
+"p_iddaa": 0.317,
 "deger_ust": 0.823,
-"deger_alt": 0.835
+"deger_alt": 0.828
 },
 {
 "t": "2027-01-03T17:30Z",
@@ -1490,16 +1490,16 @@
 "ev": "Dijon",
 "dep": "Nantes",
 "lig": "Fransa Ligue 2",
-"o": 1.85,
-"p_model": 0.4696,
-"p_piyasa": 0.4622,
-"edge": 0.0074,
-"ev_": -0.1312,
+"o": 1.87,
+"p_model": 0.4626,
+"p_piyasa": 0.4564,
+"edge": 0.0062,
+"ev_": -0.1349,
 "etiket": "HAYIR",
 "gerekce": [
-"Piyasa marjsız Üst olasılığı 0.462 (Üst+Alt oranından).",
-"Model Üst olasılığı 0.470; piyasadan fark +0.007. Beklenen gol 2.55, son10 Üst oranı 0.45, KG Var oranı 0.55.",
-"iddaa oranıyla model beklenen getirisi -13.1% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
+"Piyasa marjsız Üst olasılığı 0.456 (Üst+Alt oranından).",
+"Model Üst olasılığı 0.463; piyasadan fark +0.006. Beklenen gol 2.55, son10 Üst oranı 0.45, KG Var oranı 0.55.",
+"iddaa oranıyla model beklenen getirisi -13.5% (kâr için > 0 gerekir; iddaa marjı ~%17 olduğundan nadiren olur)."
 ]
 },
 {
@@ -1729,8 +1729,8 @@
 "ev": "Dijon",
 "dep": "Nantes",
 "lig": "Fransa Ligue 2",
-"o": 1.65,
-"p_piyasa": 0.519
+"o": 1.66,
+"p_piyasa": 0.513
 },
 {
 "t": "2027-01-02T18:00Z",
@@ -1745,8 +1745,8 @@
 "ev": "Lorient",
 "dep": "Auxerre",
 "lig": "Fransa Ligue 1",
-"o": 1.85,
-"p_piyasa": 0.461
+"o": 1.84,
+"p_piyasa": 0.464
 },
 {
 "t": "2027-01-02T20:30Z",
@@ -1777,8 +1777,8 @@
 "ev": "Real Madrid",
 "dep": "Getafe",
 "lig": "İspanya La Liga",
-"o": 2.27,
-"p_piyasa": 0.376
+"o": 2.19,
+"p_piyasa": 0.39
 },
 {
 "t": "2027-01-03T15:30Z",
@@ -1801,8 +1801,8 @@
 "ev": "Paris FC",
 "dep": "Le Havre",
 "lig": "Fransa Ligue 1",
-"o": 1.7,
-"p_piyasa": 0.503
+"o": 1.69,
+"p_piyasa": 0.504
 },
 {
 "t": "2027-01-03T17:00Z",
@@ -1825,8 +1825,8 @@
 "ev": "Bologna",
 "dep": "Juventus",
 "lig": "İtalya Serie A",
-"o": 1.74,
-"p_piyasa": 0.49
+"o": 1.75,
+"p_piyasa": 0.488
 },
 {
 "t": "2027-01-03T20:00Z",

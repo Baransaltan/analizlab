@@ -1,1 +1,1 @@
-{"kaynak": "espn", "response": []}
+{"kaynak": "espn", "response": [{"date": "2027-01-01T22:00Z", "status": {"short": "FT"}, "league": {"id": 12, "name": "NBA"}, "teams": {"home": {"name": "Washington Wizards"}, "away": {"name": "San Antonio Spurs"}}, "scores": {"home": {"quarter_1": 31, "quarter_2": 22, "quarter_3": 20, "quarter_4": 28, "over_time": null, "total": 101}, "away": {"quarter_1": 38, "quarter_2": 24, "quarter_3": 37, "quarter_4": 21, "over_time": null, "total": 120}}}]}

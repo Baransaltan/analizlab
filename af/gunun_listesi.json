@@ -24,7 +24,9 @@
 "p0": 0.601,
 "p_simdi": 0.609,
 "o_simdi": 1.5,
-"uyari": null
+"uyari": null,
+"w": 1,
+"skor": "2-2"
 },
 {
 "t": "2027-01-02T14:00Z",
@@ -221,7 +223,7 @@
 "o0": 1.2,
 "p0": 0.692,
 "p_simdi": 0.665,
-"o_simdi": 1.2,
+"o_simdi": 1.19,
 "uyari": null
 },
 {
@@ -265,7 +267,7 @@
 "o0": 1.75,
 "p0": 0.495,
 "p_simdi": 0.512,
-"o_simdi": 1.72,
+"o_simdi": 1.67,
 "uyari": null
 },
 {
@@ -287,8 +289,8 @@
 "o0": 2.6,
 "p0": 0.336,
 "p_simdi": 0.352,
-"o_simdi": 2.35,
-"uyari": "oran 2.60 → 2.35 düştü"
+"o_simdi": 2.48,
+"uyari": null
 },
 {
 "t": "2027-01-02T20:00Z",
@@ -330,8 +332,8 @@
 "v": 0.862,
 "o0": 1.49,
 "p0": 0.579,
-"p_simdi": 0.586,
-"o_simdi": 1.46,
+"p_simdi": 0.585,
+"o_simdi": 1.43,
 "uyari": null
 },
 {
@@ -353,7 +355,7 @@
 "o0": 1.22,
 "p0": 0.696,
 "p_simdi": 0.688,
-"o_simdi": 1.23,
+"o_simdi": 1.21,
 "uyari": null
 },
 {
@@ -3485,17 +3487,22 @@ null,
 "w": 0,
 "skor": "101-120",
 "neden": {
-"e": "okuma",
-"m": "Wizards maçı 19 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Farkı 3. çeyrek belirledi (20–37). Maç beklenenden farklı oynandı.",
+"e": "sanssiz",
+"m": "Wizards maçı 19 geride bitirdi, çizgiyi 3,5 sayıyla kaçırdı. Üçlükler: Wizards 12/43 (ortalaması %35), Spurs 11/31 (ortalaması %34). Ortalamalarında atsalar seçim tutuyordu.",
 "f": -3.5,
 "d": [
 [
 "Fark",
 -13.4,
 -19
+],
+[
+"Wizards üçlük %",
+35,
+28
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -3517,17 +3524,22 @@ null,
 "w": 1,
 "skor": "101-113",
 "neden": {
-"e": "hak",
-"m": "76ers maçı 12 önde bitirdi, çizgiyi 3,5 sayıyla geçti. Farkı 1. çeyrek belirledi (29–19).",
+"e": "sans",
+"m": "76ers maçı 12 önde bitirdi, çizgiyi 3,5 sayıyla geçti. Üçlükler: Bucks 12/44 (ortalaması %35), 76ers 8/28 (ortalaması %35). Ortalamalarında atsalar çizgi geçilmiyordu.",
 "f": 3.5,
 "d": [
 [
 "Fark",
 6.4,
 12
+],
+[
+"Bucks üçlük %",
+35,
+27
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -3550,16 +3562,21 @@ null,
 "skor": "104-114",
 "neden": {
 "e": "hak",
-"m": "Mavericks maçı 10 önde bitirdi, çizgiyi 29,5 sayıyla geçti. Farkı 2. çeyrek belirledi (38–27).",
+"m": "Mavericks maçı 10 önde bitirdi, çizgiyi 29,5 sayıyla geçti. Üçlük şansı çıkarılınca da çizgi geçiliyor.",
 "f": 29.5,
 "d": [
 [
 "Fark",
 -3.5,
 10
+],
+[
+"Mavericks üçlük %",
+35,
+25
 ]
 ],
-"tam": 0
+"tam": 1
 }
 },
 {
@@ -3582,16 +3599,21 @@ null,
 "skor": "107-121",
 "neden": {
 "e": "orta",
-"m": "Jazz maçı 14 geride bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Farkı 1. çeyrek belirledi (28–35). Kıl payı; iki tarafa da dönebilirdi.",
+"m": "Jazz maçı 14 geride bitirdi, çizgiyi 2,5 sayıyla kaçırdı. Kıl payı; iki tarafa da dönebilirdi.",
 "f": -2.5,
 "d": [
 [
 "Fark",
 -11.4,
 -14
+],
+[
+"Celtics üçlük %",
+38,
+33
 ]
 ],
-"tam": 0
+"tam": 1
 }
 }
 ]
@@ -6802,16 +6824,16 @@ null,
 "spor": "fb",
 "s": "KG Var",
 "k": "kg",
-"p": 0.608,
-"o": 1.42,
-"q": 0.608,
+"p": 0.61,
+"o": 1.41,
+"q": 0.61,
 "sim": 0.618,
-"adil": 0.603,
+"adil": 0.607,
 "id": 3425731,
 "b": "saglam",
-"v": 0.863,
-"o0": 1.42,
-"p0": 0.608
+"v": 0.861,
+"o0": 1.41,
+"p0": 0.61
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -6819,18 +6841,18 @@ null,
 "dep": "Andorra",
 "lig": "İspanya La Liga 2",
 "spor": "fb",
-"s": "2.5 Alt",
-"k": "u25",
-"p": 0.366,
-"o": 2.38,
-"q": 0.366,
-"sim": 0.385,
-"adil": 0.358,
+"s": "KG Yok",
+"k": "kg",
+"p": 0.355,
+"o": 2.46,
+"q": 0.355,
+"sim": 0.371,
+"adil": 0.347,
 "id": 3425741,
 "b": "yuksek",
 "v": 0.872,
-"o0": 2.38,
-"p0": 0.366
+"o0": 2.46,
+"p0": 0.355
 },
 {
 "t": "2027-01-03T13:00Z",
@@ -6909,6 +6931,25 @@ null,
 "p0": 0.461
 },
 {
+"t": "2027-01-03T14:00Z",
+"ev": "Le Mans",
+"dep": "Lyon",
+"lig": "Fransa Ligue 1",
+"spor": "fb",
+"s": "Korner 8.5 Üst",
+"k": "kor",
+"p": 0.582,
+"o": 1.43,
+"q": 0.582,
+"sim": 0.573,
+"adil": 0.582,
+"id": 3425887,
+"b": "saglam",
+"v": 0.832,
+"o0": 1.43,
+"p0": 0.582
+},
+{
 "t": "2027-01-03T15:15Z",
 "ev": "Real Madrid",
 "dep": "Getafe",
@@ -6935,16 +6976,16 @@ null,
 "spor": "fb",
 "s": "MS 1",
 "k": "ms",
-"p": 0.706,
-"o": 1.21,
-"q": 0.706,
-"sim": 0.701,
-"adil": 0.709,
+"p": 0.71,
+"o": 1.2,
+"q": 0.71,
+"sim": 0.7,
+"adil": 0.714,
 "id": 3425886,
 "b": "isabet",
-"v": 0.855,
-"o0": 1.21,
-"p0": 0.706
+"v": 0.852,
+"o0": 1.2,
+"p0": 0.71
 },
 {
 "t": "2027-01-03T16:30Z",
@@ -6971,18 +7012,18 @@ null,
 "dep": "Napoli",
 "lig": "İtalya Serie A",
 "spor": "fb",
-"s": "2.5 Üst",
-"k": "u25",
-"p": 0.574,
-"o": 1.49,
-"q": 0.574,
-"sim": 0.57,
-"adil": 0.575,
+"s": "MS 2",
+"k": "ms",
+"p": 0.676,
+"o": 1.26,
+"q": 0.676,
+"sim": 0.67,
+"adil": 0.678,
 "id": 3425686,
-"b": "saglam",
-"v": 0.855,
-"o0": 1.49,
-"p0": 0.574
+"b": "isabet",
+"v": 0.851,
+"o0": 1.26,
+"p0": 0.676
 },
 {
 "t": "2027-01-03T17:30Z",
@@ -7002,25 +7043,6 @@ null,
 "v": 0.868,
 "o0": 2.44,
 "p0": 0.356
-},
-{
-"t": "2027-01-03T17:30Z",
-"ev": "Las Palmas",
-"dep": "Tenerife",
-"lig": "İspanya La Liga 2",
-"spor": "fb",
-"s": "MS 1",
-"k": "ms",
-"p": 0.449,
-"o": 1.93,
-"q": 0.449,
-"sim": 0.464,
-"adil": 0.442,
-"id": 3425734,
-"b": "yuksek",
-"v": 0.866,
-"o0": 1.93,
-"p0": 0.449
 },
 {
 "t": "2027-01-03T17:30Z",
@@ -7047,18 +7069,18 @@ null,
 "dep": "Paris SG",
 "lig": "Fransa Ligue 1",
 "spor": "fb",
-"s": "2.5 Üst",
+"s": "2.5 Alt",
 "k": "u25",
-"p": 0.673,
-"o": 1.25,
-"q": 0.673,
-"sim": 0.653,
-"adil": 0.682,
+"p": 0.327,
+"o": 2.68,
+"q": 0.327,
+"sim": 0.347,
+"adil": 0.318,
 "id": 3425885,
-"b": "isabet",
-"v": 0.842,
-"o0": 1.25,
-"p0": 0.673
+"b": "yuksek",
+"v": 0.876,
+"o0": 2.68,
+"p0": 0.327
 },
 {
 "t": "2027-01-03T20:00Z",
@@ -7099,5 +7121,5 @@ null,
 "p0": 0.612
 }
 ],
-"guncel": "2027-01-02T11:39Z"
+"guncel": "2027-01-02T15:20Z"
 }
